@@ -97,6 +97,91 @@
   .cta.dark { background:var(--green); color:#FFFFFF; }
   .cta.dark:hover { background:#25755A; }
 
+
+  
+  section.paper { background:var(--paper); }
+  .process { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:0;
+             counter-reset:none; }
+  .process li { display:grid; grid-template-columns:2.6rem 1fr; column-gap:1rem; row-gap:.3rem;
+                padding:1.2rem 0; border-top:2px solid var(--rgreen); align-content:start; }
+  .process .num { grid-row:span 2; font-family:var(--head); font-weight:500; font-size:2rem;
+                  line-height:1; color:var(--green); }
+  .process b { font-family:var(--head); font-weight:500; font-size:1.12rem; color:var(--ink); }
+  .process li > span:last-child { color:var(--ink-2); }
+  @media (min-width:60rem) {
+    .process { grid-template-columns:repeat(5,1fr); gap:1.6rem; }
+    .process li { grid-template-columns:1fr; padding:1.1rem 0 0; }
+    .process .num { grid-row:auto; font-size:2.4rem; margin-bottom:.5rem; }
+    .process b { min-height:2.7em; line-height:1.35; }
+  }
+  .teams { margin-top:3.6rem; background:var(--ground); border-left:4px solid var(--green);
+           padding:1.5rem 1.2rem 1.7rem; }
+  @media (min-width:48rem) { .teams { padding:2rem 2rem 2.2rem; } }
+  .teams .head { margin-bottom:1.6rem; }
+  .teams h3.sub { font-family:var(--head); font-weight:500; font-size:1.35rem; color:var(--ink); }
+  .three { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  @media (min-width:48rem) { .three { grid-template-columns:repeat(3,1fr); gap:2rem; } }
+  .three .eyebrow { color:var(--green); margin-bottom:.4rem; font-weight:700; }
+  .onpage { margin-top:2.6rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.6rem 3rem; }
+  .onpage .next .eyebrow { margin-bottom:.45rem; }
+  .onpage .next p:last-child { display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; }
+  .onpage .next a { font-family:var(--head); font-weight:500; color:var(--ink); text-decoration:none;
+                    border-bottom:1px solid var(--rgreen); padding-bottom:1px; white-space:nowrap; }
+  .onpage .next a::after { content:" ↓"; color:var(--green); }
+  .onpage .next a:hover { color:var(--green); }
+  section[id] { scroll-margin-top:1rem; }
+
+  
+  #where-you-are .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
+  #where-you-are .stat b { color:var(--green); }
+  #building .tools { gap:1.4rem; }
+  #building .tools .col { background:var(--ground); border-left:4px solid var(--green);
+                          padding:1.5rem 1.3rem 1.4rem; }
+  @media (min-width:48rem) { #building .tools .col { padding:1.7rem 1.8rem 1.6rem; } }
+  #building .tools .col .rule { display:none; }
+  #building .tools .eyebrow { color:var(--green); font-weight:700; }
+  #building .tools h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
+  .asks { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  @media (min-width:56rem) { .asks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; } }
+  .asks > div { display:flex; flex-direction:column; gap:.7rem; background:var(--navy-2);
+                border-top:2px solid var(--rgreen); padding:1.5rem 1.4rem 1.6rem; }
+  .asks .eyebrow { color:#FFFFFF; font-weight:700; }
+  .asks .links { margin-top:auto; padding-top:.3rem; }
+  .asks .links .src { white-space:normal; }
+  #building .tools .links { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
+  #building .tools .links .sep { display:none; }
+  .closer { margin-top:2.6rem; }
+  .closer p { color:#FFFFFF; font-size:1.08rem; }
+
+  
+  .panels { gap:1.4rem; }
+  .panels .col { background:var(--ground); border-left:4px solid var(--green); padding:1.5rem 1.3rem 1.5rem; }
+  @media (min-width:48rem) { .panels .col { padding:1.7rem 1.7rem 1.6rem; } }
+  .panels .col .rule { display:none; }
+  .panels .col h3 { font-family:var(--head); font-weight:500; font-size:1.15rem; }
+  .panels .col .eyebrow { color:var(--green); font-weight:700; }
+  .band .panels .col { background:var(--navy-2); border-left:0; border-top:2px solid var(--rgreen); }
+  .band .panels .col .eyebrow { color:#FFFFFF; }
+  .paper .panels .col { background:var(--ground); }
+  section:not(.paper):not(.band) .panels .col { background:var(--paper); }
+  
+  .steps .step.panel { display:grid; grid-template-columns:2.4rem minmax(0,1fr); column-gap:1.1rem;
+                       background:var(--ground); border-left:4px solid var(--green);
+                       padding:1.5rem 1.2rem 1.5rem 1rem; margin-top:1.4rem; }
+  @media (min-width:48rem) { .steps .step.panel { grid-template-columns:3.4rem minmax(0,1fr); padding:1.9rem 2rem 1.9rem 1.4rem; } }
+  @media (max-width:47.99rem) { .steps .step.panel { grid-template-columns:minmax(0,1fr); }
+                                .steps .step.panel .num { margin-bottom:.4rem; }
+                                .steps .step.panel .links a { display:inline; } }
+  @media (min-width:48rem) { .cols.months.panels { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .cols.panels .col { min-width:0; grid-template-columns:minmax(0,1fr); }
+  @media (min-width:48rem) and (max-width:59.99rem) { .cols.months.panels { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:47.99rem) { .steps .step.panel .links { display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; }
+                                .steps .step.panel .links .sep { display:none; }
+                                .steps .step.panel .links a { white-space:normal; } }
+  .steps .step.panel .num { font-family:var(--head); font-weight:500; font-size:2.2rem; line-height:1; color:var(--green); }
+  @media (min-width:48rem) { .steps .step.panel .num { font-size:2.8rem; } }
+  .steps .step.panel h3 { font-family:var(--head); font-weight:500; font-size:1.3rem; margin:.1rem 0 .7rem; }
+
   
   .cols { display:grid; grid-template-columns:1fr; gap:2rem; }
   @media (min-width:48rem) { .cols { grid-template-columns:repeat(3,1fr); gap:2.4rem; } }
@@ -264,15 +349,16 @@
 </svg></a>
     <h1>How the work&nbsp;gets done.</h1>
     <p>Lean, value streams and Conway's law are not new. Agents work inside whatever you have
-       organized, so start with one thing your customers ask for and the path it takes. Here is the
-       pattern, what to decide in the first ninety days, and the part of it three agent teams test.</p>
+       organized, so start with one thing your customers ask for and the path it takes. Here are steps
+       1 and 2 of adopting AI in detail, ninety days that take one path through the steps, and the
+       part of it three agent teams test.</p>
   </div>
 </header>
 
 <main>
 
 
-<section>
+<section class="paper">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">The pattern</p>
@@ -330,7 +416,7 @@
 </svg></div>
     <p class="note figcap">Illustrative; your steps will differ. Controls stay, and stay independent.
        What you take out is the re-entering and the checking between copies.</p>
-    <div class="cols four" style="margin-top:3.2rem">
+    <div class="cols four panels" style="margin-top:3.2rem">
       <div class="col"><div class="rule"></div>
         <h3>Value stream: follow one request</h3>
         <p>List every team, system and wait between the request and the customer getting it, and
@@ -350,7 +436,7 @@
            If nobody can say why a step is there, find out before you&nbsp;cut&nbsp;it.</p></div>
       <div class="col"><div class="rule"></div>
         <h3>Then the agents</h3>
-        <p>Answer the <a class="src" href="/">five questions</a> for each agent team, the ones
+        <p>Answer the <a class="src" href="/adoption/#questions">five questions</a> for each agent team, the ones
            already running included. Then set what it can reach, and what is checked before
            anything goes live.</p></div>
     </div>
@@ -366,7 +452,7 @@
          with the people you have, and it shows whether to fund
          the next one. Each month ends with something you can show whoever approves the money.</p>
     </div>
-    <div class="cols months">
+    <div class="cols months panels">
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Days 1 to 30</p>
         <h3>Who owns the path?</h3>
@@ -388,7 +474,7 @@
         <div>
         <p class="links"><a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a></p>
         <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/engineering-platform/">Platform requirements</a></p>
-        <p class="links"><a class="src" href="/what-you-already-have/">Start from what you have</a></p></div></div>
+        <p class="links"><a class="src" href="/what-you-already-have/">What you already have</a></p></div></div>
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Days 61 to 90</p>
         <h3>Do we fund the next one?</h3>
@@ -417,7 +503,7 @@
          owner stays. None of them tests a path across departments, or the ninety days. The
          marketplace is public, so you can read its&nbsp;history.</p>
     </div>
-    <div class="cols">
+    <div class="cols panels">
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Private</p><h3>The AI-SDLC reference</h3><p>Delivery end to end on an agentic model, across teams rather than inside one: what gets asked for, how it is built, how you know it shipped. Worked into patterns another team can pick up. It has an agent team of its own, in a private project you cannot open, so that team is not set out here.</p></div>
       <div class="col"><div class="rule"></div>
@@ -429,7 +515,7 @@
     
     <p class="note">The marketplace is kept by six agent definitions in a private repository, so you
        cannot read them: an architect, a deployment&nbsp;auditor, a gate&nbsp;keeper, a docs&nbsp;steward, a release&nbsp;manager and a delivery&nbsp;verifier. None of them writes features; they check and
-       maintain what is already there. What they maintain is public: today, three plugins carrying seventeen installable agents,
+       maintain what is already there. What they maintain is public: today, three plugins carrying eighteen installable agents,
        their documentation, and a version history you can walk back. That is one product run
        this way, not an organization.</p>
     
@@ -440,19 +526,20 @@
 </section>
 
 
-<section id="planned">
+<section id="planned" class="paper">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">Planned, not built</p>
+      
+      <p class="eyebrow">Planned, not released</p>
       <h2>Being designed now.</h2>
-      <p>These plugins are planned for the marketplace above. None is built, and none has been tried
-         in any organization. The ninety days need none of&nbsp;them.</p>
+      <p>These plugins are planned for the marketplace above. None is released: AI readiness is being
+         built now, and the other two are not built yet. None has been tried in any organization. The ninety days need none of&nbsp;them.</p>
     </div>
-    <div class="cols planned">
+    <div class="cols planned panels">
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">For the executive</p>
         <h3>AI readiness</h3>
-        <p>This is the first to be built. It would help with the first two months above. A technical
+        <p>This is the first being built. It would help with the first two months above. A technical
            executive, your own lead or an advisor would run an interview about one customer request.
            It would cover who owns each step, what is duplicated, which agents people name as already
            running, whether people can reach customer data in production systems from a laptop, and
@@ -526,7 +613,8 @@
     <div class="head narrow">
       <p class="eyebrow">Back</p>
       <h2>Where this sits.</h2>
-      <p>Why costs can rise when agents go in is on the <a class="src" href="/">home page</a>.
+      <p>Why costs can rise when agents go in is on the <a class="src" href="/#where-you-are">home page</a>, and
+         the five steps for the whole organization are on <a class="src" href="/adoption/">Adopting AI</a>.
          Ownership and duplication are worked out at length <a class="src" href="/notes/">in the
          notes</a>. If a step
          here does not hold in your organization, that is the mail worth sending:

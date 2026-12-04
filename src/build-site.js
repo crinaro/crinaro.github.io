@@ -690,6 +690,87 @@ const CSS = `${FONTS}
   .cta.dark { background:var(--green); color:#FFFFFF; }
   .cta.dark:hover { background:#25755A; }
 
+
+  section.paper { background:var(--paper); }
+  .process { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:0;
+             counter-reset:none; }
+  .process li { display:grid; grid-template-columns:2.6rem 1fr; column-gap:1rem; row-gap:.3rem;
+                padding:1.2rem 0; border-top:2px solid var(--rgreen); align-content:start; }
+  .process .num { grid-row:span 2; font-family:var(--head); font-weight:500; font-size:2rem;
+                  line-height:1; color:var(--green); }
+  .process b { font-family:var(--head); font-weight:500; font-size:1.12rem; color:var(--ink); }
+  .process li > span:last-child { color:var(--ink-2); }
+  @media (min-width:60rem) {
+    .process { grid-template-columns:repeat(5,1fr); gap:1.6rem; }
+    .process li { grid-template-columns:1fr; padding:1.1rem 0 0; }
+    .process .num { grid-row:auto; font-size:2.4rem; margin-bottom:.5rem; }
+    .process b { min-height:2.7em; line-height:1.35; }
+  }
+  .teams { margin-top:3.6rem; background:var(--ground); border-left:4px solid var(--green);
+           padding:1.5rem 1.2rem 1.7rem; }
+  @media (min-width:48rem) { .teams { padding:2rem 2rem 2.2rem; } }
+  .teams .head { margin-bottom:1.6rem; }
+  .teams h3.sub { font-family:var(--head); font-weight:500; font-size:1.35rem; color:var(--ink); }
+  .three { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  @media (min-width:48rem) { .three { grid-template-columns:repeat(3,1fr); gap:2rem; } }
+  .three .eyebrow { color:var(--green); margin-bottom:.4rem; font-weight:700; }
+  .onpage { margin-top:2.6rem; display:flex; flex-wrap:wrap; align-items:center; gap:1.6rem 3rem; }
+  .onpage .next .eyebrow { margin-bottom:.45rem; }
+  .onpage .next p:last-child { display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; }
+  .onpage .next a { font-family:var(--head); font-weight:500; color:var(--ink); text-decoration:none;
+                    border-bottom:1px solid var(--rgreen); padding-bottom:1px; white-space:nowrap; }
+  .onpage .next a::after { content:" ↓"; color:var(--green); }
+  .onpage .next a:hover { color:var(--green); }
+  section[id] { scroll-margin-top:1rem; }
+
+  #where-you-are .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
+  #where-you-are .stat b { color:var(--green); }
+  #building .tools { gap:1.4rem; }
+  #building .tools .col { background:var(--ground); border-left:4px solid var(--green);
+                          padding:1.5rem 1.3rem 1.4rem; }
+  @media (min-width:48rem) { #building .tools .col { padding:1.7rem 1.8rem 1.6rem; } }
+  #building .tools .col .rule { display:none; }
+  #building .tools .eyebrow { color:var(--green); font-weight:700; }
+  #building .tools h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
+  .asks { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  @media (min-width:56rem) { .asks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; } }
+  .asks > div { display:flex; flex-direction:column; gap:.7rem; background:var(--navy-2);
+                border-top:2px solid var(--rgreen); padding:1.5rem 1.4rem 1.6rem; }
+  .asks .eyebrow { color:#FFFFFF; font-weight:700; }
+  .asks .links { margin-top:auto; padding-top:.3rem; }
+  .asks .links .src { white-space:normal; }
+  #building .tools .links { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
+  #building .tools .links .sep { display:none; }
+  .closer { margin-top:2.6rem; }
+  .closer p { color:#FFFFFF; font-size:1.08rem; }
+
+  .panels { gap:1.4rem; }
+  .panels .col { background:var(--ground); border-left:4px solid var(--green); padding:1.5rem 1.3rem 1.5rem; }
+  @media (min-width:48rem) { .panels .col { padding:1.7rem 1.7rem 1.6rem; } }
+  .panels .col .rule { display:none; }
+  .panels .col h3 { font-family:var(--head); font-weight:500; font-size:1.15rem; }
+  .panels .col .eyebrow { color:var(--green); font-weight:700; }
+  .band .panels .col { background:var(--navy-2); border-left:0; border-top:2px solid var(--rgreen); }
+  .band .panels .col .eyebrow { color:#FFFFFF; }
+  .paper .panels .col { background:var(--ground); }
+  section:not(.paper):not(.band) .panels .col { background:var(--paper); }
+  .steps .step.panel { display:grid; grid-template-columns:2.4rem minmax(0,1fr); column-gap:1.1rem;
+                       background:var(--ground); border-left:4px solid var(--green);
+                       padding:1.5rem 1.2rem 1.5rem 1rem; margin-top:1.4rem; }
+  @media (min-width:48rem) { .steps .step.panel { grid-template-columns:3.4rem minmax(0,1fr); padding:1.9rem 2rem 1.9rem 1.4rem; } }
+  @media (max-width:47.99rem) { .steps .step.panel { grid-template-columns:minmax(0,1fr); }
+                                .steps .step.panel .num { margin-bottom:.4rem; }
+                                .steps .step.panel .links a { display:inline; } }
+  @media (min-width:48rem) { .cols.months.panels { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .cols.panels .col { min-width:0; grid-template-columns:minmax(0,1fr); }
+  @media (min-width:48rem) and (max-width:59.99rem) { .cols.months.panels { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:47.99rem) { .steps .step.panel .links { display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; }
+                                .steps .step.panel .links .sep { display:none; }
+                                .steps .step.panel .links a { white-space:normal; } }
+  .steps .step.panel .num { font-family:var(--head); font-weight:500; font-size:2.2rem; line-height:1; color:var(--green); }
+  @media (min-width:48rem) { .steps .step.panel .num { font-size:2.8rem; } }
+  .steps .step.panel h3 { font-family:var(--head); font-weight:500; font-size:1.3rem; margin:.1rem 0 .7rem; }
+
   .cols { display:grid; grid-template-columns:1fr; gap:2rem; }
   @media (min-width:48rem) { .cols { grid-template-columns:repeat(3,1fr); gap:2.4rem; } }
   @media (min-width:48rem) { .cols.four { grid-template-columns:repeat(2,1fr); } }
@@ -1446,7 +1527,7 @@ const NOTE_CADENCE = {
 };
 
 const WORK_SECTIONS = `
-<section>
+<section class="paper">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">The pattern</p>
@@ -1463,7 +1544,7 @@ const WORK_SECTIONS = `
     <div class="flow stream">${streamThen}</div>
     <p class="note figcap">Illustrative; your steps will differ. Controls stay, and stay independent.
        What you take out is the re-entering and the checking between copies.</p>
-    <div class="cols four" style="margin-top:3.2rem">
+    <div class="cols four panels" style="margin-top:3.2rem">
       <div class="col"><div class="rule"></div>
         <h3>Value stream: follow one request</h3>
         <p>List every team, system and wait between the request and the customer getting it, and
@@ -1483,7 +1564,7 @@ const WORK_SECTIONS = `
            If nobody can say why a step is there, find out before you&nbsp;cut&nbsp;it.</p></div>
       <div class="col"><div class="rule"></div>
         <h3>Then the agents</h3>
-        <p>Answer the <a class="src" href="/">five questions</a> for each agent team, the ones
+        <p>Answer the <a class="src" href="/adoption/#questions">five questions</a> for each agent team, the ones
            already running included. Then set what it can reach, and what is checked before
            anything goes live.</p></div>
     </div>
@@ -1499,7 +1580,7 @@ const WORK_SECTIONS = `
          with the people you have, and it shows whether to fund
          the next one. Each month ends with something you can show whoever approves the money.</p>
     </div>
-    <div class="cols months">
+    <div class="cols months panels">
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Days 1 to 30</p>
         <h3>Who owns the path?</h3>
@@ -1521,7 +1602,7 @@ const WORK_SECTIONS = `
         <div>
         <p class="links"><a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a></p>
         <p class="links"><a class="src" href="${CATALOG_PLATFORM}">Platform requirements</a></p>
-        <p class="links"><a class="src" href="/what-you-already-have/">Start from what you have</a></p></div></div>
+        <p class="links"><a class="src" href="/what-you-already-have/">What you already have</a></p></div></div>
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Days 61 to 90</p>
         <h3>Do we fund the next one?</h3>
@@ -1550,14 +1631,14 @@ const WORK_SECTIONS = `
          owner stays. None of them tests a path across departments, or the ninety days. The
          marketplace is public, so you can read its&nbsp;history.</p>
     </div>
-    <div class="cols">
+    <div class="cols panels">
       ${assets.map(([n, role, b, href, cta]) => `<div class="col"><div class="rule"></div>
         <p class="eyebrow">${role}</p><h3>${n}</h3><p>${b}</p>${href ? `
         <p><a class="src" href="${href}">${cta}</a></p>` : ''}</div>`).join('\n      ')}
     </div>
     <p class="note">The marketplace is kept by six agent definitions in a private repository, so you
        cannot read them: ${factoryRoles}. None of them writes features; they check and
-       maintain what is already there. What they maintain is public: today, three plugins carrying seventeen installable agents,
+       maintain what is already there. What they maintain is public: today, three plugins carrying eighteen installable agents,
        their documentation, and a version history you can walk back. That is one product run
        this way, not an organization.</p>
     <p class="note">The reference is on no schedule, and this page does not say it is current. The
@@ -1566,19 +1647,19 @@ const WORK_SECTIONS = `
   </div>
 </section>
 
-<section id="planned">
+<section id="planned" class="paper">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">Planned, not built</p>
+      <p class="eyebrow">Planned, not released</p>
       <h2>Being designed now.</h2>
-      <p>These plugins are planned for the marketplace above. None is built, and none has been tried
-         in any organization. The ninety days need none of&nbsp;them.</p>
+      <p>These plugins are planned for the marketplace above. None is released: AI readiness is being
+         built now, and the other two are not built yet. None has been tried in any organization. The ninety days need none of&nbsp;them.</p>
     </div>
-    <div class="cols planned">
+    <div class="cols planned panels">
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">For the executive</p>
         <h3>AI readiness</h3>
-        <p>This is the first to be built. It would help with the first two months above. A technical
+        <p>This is the first being built. It would help with the first two months above. A technical
            executive, your own lead or an advisor would run an interview about one customer request.
            It would cover who owns each step, what is duplicated, which agents people name as already
            running, whether people can reach customer data in production systems from a laptop, and
@@ -1642,6 +1723,20 @@ const WORK_SECTIONS = `
 </section>
 `;
 
+const ANTHROPIC_EI = 'https://www.anthropic.com/research/anthropic-economic-index-september-2025-report';
+const ADOPTION_STEPS = [
+  ['Draw the work',
+   'Follow one customer request, or one change to a product you build, and mark every handoff, every wait, every decision, and every place two teams decide the same thing.'],
+  ['Name who decides',
+   'One owner for each decision (a person, a team or an agent team), with the information it needs. Where two teams decide the same thing, keep one.'],
+  ['Build on what you have',
+   'Find what the tools you already pay for cover, and close the gaps in stages.'],
+  ['Choose how AI spreads',
+   'Start on staff computers with AI services you have approved and no customer data, share what works, and move what others rely on to a shared platform.'],
+  ['Watch the decisions',
+   'Record who decided, on what, why, and what happened next.'],
+];
+
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -1677,7 +1772,44 @@ ${CSS}
 </header>
 
 <main>
-<section>
+<section id="adoption" class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Adopting AI</p>
+      <h2>Adopting AI is an organizational change.</h2>
+      <p>AI does the work it is given. If nobody has decided who owns each decision, and what the owner
+         needs to know to make it, AI speeds up the confusion. Five steps. The first two come before you scale
+         anything, and the third builds on what you already pay&nbsp;for.</p>
+    </div>
+    <ol class="process">
+      ${ADOPTION_STEPS.map(([t, l], i) => `<li><span class="num">${i + 1}</span><b>${t}</b><span>${l}</span></li>`).join('\n      ')}
+    </ol>
+    <div class="teams">
+      <div class="head narrow">
+        <h3 class="sub">Design agent teams the way you design any&nbsp;team.</h3>
+        <p>AI work often starts in IT and engineering, and stays there. The value is in bringing it to the
+           whole organization: service, operations, finance, every team that handles a request. You would not
+           stand up a team of people without deciding what it owns, what it needs and where it sits. A
+           team of agents needs the same&nbsp;answers.</p>
+      </div>
+      <div class="three">
+        <div><p class="eyebrow">What it owns</p><p>The decisions you name in step 2. While you are learning, people keep them and agents take the lookups and&nbsp;handoffs.</p></div>
+        <div><p class="eyebrow">What it needs</p><p>The information each of those decisions rests on, kept where an agent can&nbsp;read&nbsp;it.</p></div>
+        <div><p class="eyebrow">Where it runs</p><p>You run a platform for what you sell; your agents need one too. They can start on staff computers, with no customer data, but to scale, they need a shared place with&nbsp;controls.</p></div>
+      </div>
+    </div>
+    <div class="onpage">
+      <a class="cta dark" href="/adoption/">The five steps, in full</a>
+      <div class="next">
+        <p class="eyebrow">Then, on this page</p>
+        <p><a href="#where-you-are">Why costs can rise without the steps</a>
+           <a href="#building">What we are building to help</a>
+           <a href="#start">What the steps take from you</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="where-you-are">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">Where you are</p>
@@ -1721,47 +1853,43 @@ ${CSS}
          reason somebody wrote down. In a business organized around its value streams, that means
          cutting the handoffs that only carry information between people, and redrawing who owns
          what. Staying organized that way is still a decision about ownership and funding.</p>
-      <p>That starts with five questions you already answer for every team of people you run.
-         Ask them of each agent team you have stood up. Unanswered, they stay nobody's job.</p>
-    </div>
-    <div class="verts">
-      ${ANSWERS.map((a, i) => `<div class="vert"><b>${QUESTIONS[i]}</b><span>${a}</span></div>`).join('\n      ')}
-    </div>
-    <div class="head narrow" style="margin-top:2.6rem">
-      <p>If your agent teams are working, the number of systems you have to change to deliver one thing the
-         business asked for goes down, year&nbsp;over&nbsp;year. That is the measure.
-         <a class="src" href="/notes/${NOTE_COUNT.slug}/">${NOTE_COUNT.title}</a></p>
+      <p>That is what the five steps are for. They ask of your agents the five questions you already
+         answer for every team of people you run.
+         <a class="src" href="/adoption/#questions">The five questions</a></p>
     </div>
   </div>
 </section>
 
-<section>
+<section id="building" class="paper">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">What we are building</p>
       <h2>Tools to help you get&nbsp;there.</h2>
-      <p>Of the four below, the first three come from one reference, AI-SDLC, for delivering work with agents. A delivery
-         lifecycle used to be an engineering practice. Once agents do the work, it is how the whole
-         organization delivers, so the reference covers the tools, the platform they run on, and
-         where shared work lives. The reference itself is private; those three parts are open to
-         read now, and each keeps changing.</p>
+      <p>For whoever runs your technology. The first three come from AI-SDLC, a reference for how a
+         whole organization delivers work once agents do it, not only its engineers. The reference
+         is private; those three parts are open to read now, each keeps changing, and each card
+         names the step it&nbsp;serves.</p>
     </div>
     <div class="cols four tools">
       <div class="col"><div class="rule"></div>
+        <p class="eyebrow">Steps 1 and 3</p>
         <h3>What exists, layer by layer</h3>
         <p>The tools at each layer of an agent setup, what each one covers, and the compliance its
            maker states, such as HIPAA or ISO 27001, with the date every row was read. It is a list, not&nbsp;a&nbsp;review.</p>
         <p class="links"><a class="src" href="${CATALOG_LAYERS}">See the catalog</a></p></div>
       <div class="col"><div class="rule"></div>
+        <p class="eyebrow">Steps 3 and 4</p>
         <h3>A platform for your agent teams</h3>
         <p>You fund your products and your people. The place your agent teams run needs funding
            too: where they work, the models they reach, the company knowledge they read, the checks
            before anything goes live. The requirements set out what that platform has to do.</p>
         <p class="links"><a class="src" href="${CATALOG_PLATFORM}">The requirements</a>
-           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="/what-you-already-have/">Start from what you have</a></span></p></div>
+           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_ENVIRONMENT}">Why AI work needs an environment</a></span>
+           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="/what-you-already-have/">What you already have</a></span></p></div>
       <div class="col"><div class="rule"></div>
+        <p class="eyebrow">Step 4</p>
         <h3>Where shared AI work should live</h3>
-        <p>Work people build with an AI assistant can stay on the laptop that made it, even once
+        <p>Work people build with an AI assistant often stays on the laptop that made it, even once
            others rely on it: colleagues see a picture of it in a slide, and it leaves with its
            owner. One question shows whether customer data could be in it: can people reach
            customer data in your production systems from their laptops? The catalog's walkthrough
@@ -1769,43 +1897,56 @@ ${CSS}
         <p class="links"><a class="src" href="${CATALOG_ENVIRONMENT}">The walkthrough</a>
            <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_CUSTOMER_DATA}">Customer data, by cloud and model</a></span></p></div>
       <div class="col"><div class="rule"></div>
+        <p class="eyebrow">The approach</p>
         <h3>How we test it</h3>
-        <p>Three agent teams keep this approach under test: one curates AI-SDLC, one maintains this site, and one runs a public marketplace of agents. Three
-           different problems on purpose, so the approach gets challenged rather than
-           confirmed.</p>
-        <p class="links"><a class="src" href="/how-the-work-gets-done/#teams">The three teams</a></p></div>
+        <p>We run this approach on our own work first. Three agent teams use it: one curates AI-SDLC
+           and builds the public catalog from it, one maintains this site, and one runs a public
+           marketplace of agents, three plugins today, with AI readiness being built as the next.
+           They test how work gets built and published; none yet tests a request that crosses
+           departments.</p>
+        <p class="links"><a class="src" href="/how-the-work-gets-done/#teams">The three teams</a>
+           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_LAYERS}">The catalog</a></span></p></div>
     </div>
-    <p class="note">Planned for the marketplace, and not built: AI&nbsp;readiness, on who owns each step
-       of one customer request; AI environment readiness, on where your data can reach an AI model
-       and who approved that; and Publish, for sharing the work AI helped you
-       make, not a picture of it, through a service we would run and&nbsp;sell.
+    <p class="note">Planned for the marketplace: AI&nbsp;readiness, on who owns each step of one customer
+       request, is being built now and not yet released. Not built yet: AI environment readiness, on
+       where your data can reach an AI model and who approved that, and Publish, for sharing the work
+       AI helped you make, not a picture of it, through a service we would run and&nbsp;sell.
        <a class="src" href="/how-the-work-gets-done/#planned">What is planned</a></p>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="start">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">Where to start</p>
+      <p class="eyebrow">What the steps take from you</p>
       <h2>Own what is&nbsp;nobody's job.</h2>
       <p>If you can maintain the platform you have and keep building on it while you hit your
-         financial goals, keep going. If you cannot, this is where to start.</p>
-      <p>Decide who owns what. Only about a third of the
-         <a class="src" href="https://kpmg.com/content/dam/kpmgsites/xx/pdf/2026/06/global-ai-pulse-q2.pdf">2,145 leaders KPMG asked</a>
-         for its June 2026 report said the roles for running AI day to day were very clear and well
-         managed. An executive who owns AI and its controls is the start. Somebody also has to own
-         the design: each process, each system and the data behind it.
-         <a class="src" href="/how-the-work-gets-done/#ninety-days">The first ninety days</a></p>
-      <p>Then fund the answers to the five questions and the platform your agent teams run on.
-         The tools above support the answers; none of them is somebody answerable for one. The cost
-         includes the people who build the agent teams, the work of removing what is already
-         duplicated, and delivery dates that now depend on other teams' queues. Treating any of it
-         as free only moves the cost somewhere harder to see.</p>
+         financial goals, keep going. If you cannot, the five steps take three things from&nbsp;you.</p>
+    </div>
+    <div class="asks">
+      <div><p class="eyebrow">An owner</p>
+        <p>Only about a third of the
+           <a class="src" href="https://kpmg.com/content/dam/kpmgsites/xx/pdf/2026/06/global-ai-pulse-q2.pdf">2,145 leaders KPMG asked</a>
+           for its June 2026 report said the roles for running AI day to day were very clear and well
+           managed. An executive who owns AI and its controls is the start. Somebody also has to own the
+           design: each process, each system and the data behind&nbsp;it.</p>
+        <p class="links"><a class="src" href="/how-the-work-gets-done/#ninety-days">The first ninety days</a></p></div>
+      <div><p class="eyebrow">A budget</p>
+        <p>For the people who build the agent teams, the platform they run on, the work of removing
+           what is already duplicated, and delivery dates that now depend on other teams' queues. The
+           tools above support the steps; none of them is somebody answerable for one. Treating any of
+           it as free only moves the cost somewhere harder to&nbsp;see.</p></div>
+      <div><p class="eyebrow">One number</p>
+        <p>How many systems you have to change to deliver one thing the business asked for. If your
+           agent teams are working, it goes down, year&nbsp;over&nbsp;year.</p>
+        <p class="links"><a class="src" href="/notes/${NOTE_COUNT.slug}/">${NOTE_COUNT.title}</a></p></div>
+    </div>
+    <div class="head narrow closer">
       <p>The agents are already going in: 74% of
          <a class="src" href="https://www.deloitte.com/us/en/insights/topics/emerging-technologies/ai-agents-scaling-faster.html">the 3,235 leaders Deloitte asked</a>,
          as it reported in April 2026, expected at least moderate use by 2027. Designed first, the
          system around them can take cost out. Left as it is, they amplify the organization you run
-         today, costs included, and that is a hard result to take to a board.</p>
+         today, costs included, and that is a hard result to take to a&nbsp;board.</p>
     </div>
   </div>
 </section>
@@ -1873,8 +2014,9 @@ ${CSS}
     <a class="note-home" href="/">${svg('crinaro-ai-horizontal-reversed.svg')}</a>
     <h1>How the work&nbsp;gets done.</h1>
     <p>Lean, value streams and Conway's law are not new. Agents work inside whatever you have
-       organized, so start with one thing your customers ask for and the path it takes. Here is the
-       pattern, what to decide in the first ninety days, and the part of it three agent teams test.</p>
+       organized, so start with one thing your customers ask for and the path it takes. Here are steps
+       1 and 2 of adopting AI in detail, ninety days that take one path through the steps, and the
+       part of it three agent teams test.</p>
   </div>
 </header>
 
@@ -1887,7 +2029,8 @@ ${WORK_SECTIONS}
     <div class="head narrow">
       <p class="eyebrow">Back</p>
       <h2>Where this sits.</h2>
-      <p>Why costs can rise when agents go in is on the <a class="src" href="/">home page</a>.
+      <p>Why costs can rise when agents go in is on the <a class="src" href="/#where-you-are">home page</a>, and
+         the five steps for the whole organization are on <a class="src" href="/adoption/">Adopting AI</a>.
          Ownership and duplication are worked out at length <a class="src" href="/notes/">in the
          notes</a>. If a step
          here does not hold in your organization, that is the mail worth sending:
@@ -1913,6 +2056,7 @@ ${WORK_SECTIONS}
 fs.mkdirSync(path.join(DIST, 'how-the-work-gets-done'), { recursive: true });
 writePage(path.join(DIST, 'how-the-work-gets-done', 'index.html'), workHtml);
 console.log('       dist/how-the-work-gets-done/ — the pattern, the first ninety days, the three teams');
+
 
 const NOTE_ANSWER = {
   slug: 'who-owns-the-answer',
@@ -2266,21 +2410,25 @@ writePage(path.join(DIST, 'what-you-already-have', 'index.html'), `${pageHead(
   'Start from what you already have',
   `${SPELLED[LAYERS.length]} things an agent setup can have, in the order they stop being optional, what leaving each one empty costs, and where to see the options.`,
   'https://crinaro.ai/what-you-already-have/', `
-  .rows { counter-reset:lay; }
-  .row { margin:0 0 2.2rem; padding-left:2.4rem; position:relative; counter-increment:lay; }
-  .row::before { content:counter(lay); position:absolute; left:0; top:.2rem;
-                 font-family:var(--mono); font-size:.78rem; color:var(--muted); }
-  .row h3 { font-family:var(--head); font-weight:500; font-size:1.05rem; color:var(--ink);
-            margin:0 0 .6rem; line-height:1.3; }
+  .rows { counter-reset:lay; display:flex; flex-direction:column; gap:1.1rem; margin:0 0 2.4rem; }
+  .row { margin:0; padding:1.4rem 1.3rem 1.2rem 4rem; position:relative; counter-increment:lay;
+         background:var(--paper); border-left:4px solid var(--green); }
+  .row::before { content:counter(lay); position:absolute; left:1.1rem; top:1.15rem;
+                 font-family:var(--head); font-weight:500; font-size:2rem; line-height:1; color:var(--green); }
+  .row h3 { font-family:var(--head); font-weight:500; font-size:1.15rem; color:var(--ink);
+            margin:0 0 .7rem; line-height:1.3; }
+  .row .lbl { color:var(--green); font-weight:700; }
+  .row p:last-child { margin-bottom:0; }
   .row p { margin:0 0 .6rem; color:var(--ink-2); }
   .lbl { font-family:var(--mono); font-size:.68rem; letter-spacing:.13em;
          text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.2rem; }`)}
   <h1>Start from what you already have</h1>
   <p class="standfirst"><b>Owning a capability decides who is answerable. On its own it does not
      put the facts where anyone can reach them, record why a call was made, route a question to
-     the team that owns it, or build the team that does the work</b>. Those are the five the
-     <a class="src" href="/">home page</a> sets out, and the argument behind them is
-     <a class="src" href="/notes/">in the notes</a>. This page is the machinery they run on. Some
+     the team that owns it, or build the team that does the work</b>. Those are the five questions the
+     <a class="src" href="/adoption/#questions">adoption page</a> sets out, and the argument behind them is
+     <a class="src" href="/notes/">in the notes</a>. This page is step 3 of
+     <a class="src" href="/adoption/">adopting AI</a>: the machinery they run on. Some
      of it you will already have, and the useful question is not what a greenfield build would
      look like, it is what the gaps are costing you.</p>
   <p class="written">Read down the list. <b>Stop at the first one you answer no to</b>, and follow
@@ -2789,7 +2937,7 @@ ${MATRIX_CSS}
   ${ATTRIB}
 
   <div class="foot">
-    <p class="linkrow"><a class="src" href="/what-you-already-have/">Back to where to start</a>
+    <p class="linkrow"><a class="src" href="/what-you-already-have/">Back to what you already have</a>
        <span class="sep">&middot;</span><a class="src" href="/notes/">Read the notes</a>
        <span class="sep">&middot;</span><a class="src" href="/">Crinaro.AI</a></p>
   </div>
@@ -2808,7 +2956,7 @@ writePage(path.join(DIST, 'what-you-already-have', 'options', 'index.html'), `${
   <p>This list has moved into the catalog:
      <a class="src" href="${CATALOG_LAYERS}">the products at each layer</a>.</p>
   <div class="foot">
-    <p class="linkrow"><a class="src" href="/what-you-already-have/">Back to where to start</a>
+    <p class="linkrow"><a class="src" href="/what-you-already-have/">Back to what you already have</a>
        <span class="sep">&middot;</span><a class="src" href="/">Crinaro.AI</a></p>
   </div>
 </div>
@@ -2970,13 +3118,140 @@ const customerDataHtml = `${pageHead(
 
   <div class="foot">
     <p class="linkrow"><a class="src" href="${CATALOG_LAYERS}">The products at each layer</a>
-       <span class="sep">&middot;</span><a class="src" href="/what-you-already-have/">Back to where to start</a>
+       <span class="sep">&middot;</span><a class="src" href="/what-you-already-have/">Back to what you already have</a>
        <span class="sep">&middot;</span><a class="src" href="/">Crinaro.AI</a></p>
   </div>
 </div>
 </body>
 </html>`;
 console.log('       customer data — built, not written: it lives in the catalog');
+
+const ADOPTION_BODY = [
+  [`Pick one thing your customers ask for: a claim, a permit, a booking change. Follow it from the
+    request to the result, and mark every handoff, every wait and every point where someone decides.
+    Mark too where the same kind of request goes to different teams that decide it differently. Draw
+    the way you build and change your own products as well: for software, that is its delivery
+    lifecycle. That map is what the other four steps&nbsp;change.`,
+   `Of the 6% of respondents McKinsey counts as getting significant value from AI, nearly three in
+    four report redesigning the work itself. One in four of the rest&nbsp;do.`,
+   [[SOAI, "McKinsey, The state of AI in 2026, p.&nbsp;18"], ['/how-the-work-gets-done/', 'How to draw one path'], [CATALOG_LAYERS, 'What exists at each layer']]],
+  [`At each decision point, name who decides: a person, a team, or a team of agents that a named
+    person answers for. Where step 1 found two teams deciding the same thing, each in a way that works
+    for its own project, pick one owner and retire the other way. That happens in software, and in operations too. While you are learning, people keep the decisions and agents take the lookups
+    and&nbsp;handoffs.`,
+   `Then list what each decision needs to know, and where that information lives today. A decision
+    made without the facts is a guess, whoever makes it. Anthropic's study of how businesses use its
+    models suggests that complex work may be held back more by access to information than by what the
+    model can&nbsp;do.`,
+   [[ANTHROPIC_EI, "Anthropic Economic Index, September 2025"],
+    ['/notes/' + NOTE_ANSWER.slug + '/', NOTE_ANSWER.title], ['/how-the-work-gets-done/#ninety-days', 'The first ninety days']]],
+  [`Take stock of the tools you already pay for. Find what each one already covers for your agent teams,
+    close the gaps one at a time, and move the work over in&nbsp;stages.`,
+   `The catalog lists tools for each part of an agent setup. The platform requirements set out what the shared
+    place in step 4 has to&nbsp;do.`,
+   [['/what-you-already-have/', 'What you already have'], [CATALOG_LAYERS, 'See the catalog'],
+    [CATALOG_PLATFORM, 'Platform requirements']]],
+  [`Letting people try AI on services you have approved is a quick way to find uses, and it can leave
+    the best work on one laptop.
+    Decide early how good work gets shared: a library where people publish what works for others to
+    reuse, a small central team that makes the best of it reliable and keeps it safe, or&nbsp;both.`,
+   `At first, work that uses no customer data can stay on staff computers. Once others rely on
+    the work, the work runs on a schedule, or it needs customer data, it needs a shared place
+    with&nbsp;controls.`,
+   [[CATALOG_ENVIRONMENT, 'Why AI work needs an environment']]],
+  [`Record each decision as a request moves: who made it, on what information, why, and what
+    happened next. That shows where AI helped and where it did not. Counting licenses shows&nbsp;neither.`,
+   `Start where an agent prepares a decision, and later where it makes one: without the record, nobody can say who
+    answered for the outcome. To know whether a change paid off, time and count the same request
+    before and&nbsp;after.`,
+   [['/how-the-work-gets-done/#ninety-days', 'The first ninety days']]],
+];
+const adoptionHtml = workHtml.split('<main>')[0]
+  .replace('<title>How the work gets done · Crinaro.AI</title>', '<title>Adopting AI · Crinaro.AI</title>')
+  .replace(/content="Draw one path through your organization[^"]*"/g,
+    'content="Adopting AI is an organizational change. Five steps for an executive: draw the work, name who decides, build on what you have, choose how AI spreads, and watch the decisions."')
+  .replace('<meta property="og:title" content="How the work gets done">', '<meta property="og:title" content="Adopting AI">')
+  .replace('https://crinaro.ai/how-the-work-gets-done/', 'https://crinaro.ai/adoption/')
+  .replace(/<h1>How the work&nbsp;gets done\.<\/h1>\s*<p>[\s\S]*?<\/p>/,
+`<h1>Adopting AI is an organizational change.</h1>
+    <p>AI does the work it is given. If nobody has decided who owns each decision, and what the owner
+       needs to know to make it, AI speeds up the confusion. Five steps. The first two come before you
+       scale anything, and the third builds on what you already pay for.</p>`)
+  + `<main>
+
+<section class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Five steps</p>
+      <h2>Run it like any change to how you&nbsp;work.</h2>
+      <p>Design agent teams the way you design any team: decide what each one owns and what it needs
+         (step 2) and where it runs (steps 3 and&nbsp;4).</p>
+    </div>
+    <div class="narrow steps">
+      ${ADOPTION_STEPS.map(([t], i) => { const [a, b, links] = ADOPTION_BODY[i]; return `<div class="step panel">
+        <span class="num" aria-hidden="true">${i + 1}</span>
+        <div>
+        <p class="eyebrow">Step ${i + 1}</p>
+        <h3>${t}</h3>
+        <p>${a}</p>
+        <p>${b}</p>
+        <p class="links">${links.map(([h, l]) => `<a class="src" href="${h}">${l}</a>`).join(' <span class="sep">&middot;</span> ')}</p>
+        </div>
+      </div>`; }).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">The five questions</p>
+      <h2>Asked of every team, people or&nbsp;agents.</h2>
+      <p>You already answer these for every team of people you run. Ask them of each agent team as
+         well. The steps answer them for the whole organization: who owns each decision, where its
+         facts come from and who does the work (step 2), who builds the team (step 4), and how a
+         decision gets made (step 5).</p>
+    </div>
+    <div class="verts">
+      ${ANSWERS.map((a, i) => `<div class="vert"><b>${QUESTIONS[i]}</b><span>${a}</span></div>`).join('\n      ')}
+    </div>
+    <div class="head narrow" style="margin-top:2.6rem">
+      <p>The measure: the number of systems you change to deliver one thing the business asked for
+         goes down, year&nbsp;over&nbsp;year.
+         <a class="src" href="/notes/${NOTE_COUNT.slug}/">${NOTE_COUNT.title}</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">The detail</p>
+      <h2>Where to go&nbsp;next.</h2>
+      <p>Why costs can rise when agents go in, with McKinsey's figures, is on the
+         <a class="src" href="/#where-you-are">home page</a>. How to draw one path and what to decide in the first
+         ninety days is on <a class="src" href="/how-the-work-gets-done/">How the work gets done</a>.
+         If a step here does not hold in your organization, write and say why:
+         <a class="src" href="mailto:${EMAIL}?subject=Crinaro">${EMAIL}</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+` + '<footer>' + workHtml.split('<footer>')[1];
+fs.mkdirSync(path.join(DIST, 'adoption'), { recursive: true });
+writePage(path.join(DIST, 'adoption', 'index.html'), adoptionHtml.replace('</style>',
+  `  .steps .step { margin-top:2.4rem; }
+  .steps .step h3 { margin:.2rem 0 .6rem; }
+  .steps .step p + p { margin-top:.7rem; }
+  .steps .links a { white-space:nowrap; }
+  .verts { display:grid; grid-template-columns:1fr; gap:0; border-top:1px solid var(--navy-2); }
+  .vert { display:grid; grid-template-columns:1fr; gap:.2rem; padding:1.15rem 0; border-bottom:1px solid var(--navy-2); }
+  @media (min-width:44rem) { .vert { grid-template-columns:12rem 1fr; gap:2rem; align-items:baseline; } }
+  .vert > b { font-family:var(--head); font-size:1.15rem; font-weight:500; color:#FFFFFF; text-wrap:balance; }
+  .vert span { color:var(--rblue); }
+</style>`));
+console.log('       dist/adoption/ — the five steps for the whole organization');
 
 fs.writeFileSync(path.join(DIST, 'CNAME'), 'crinaro.ai\n');
 
@@ -2991,6 +3266,7 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
   '  <url><loc>https://crinaro.ai/</loc><changefreq>monthly</changefreq></url>\n' +
   `  <url><loc>https://crinaro.ai/notes/</loc><changefreq>monthly</changefreq></url>\n` +
   `  <url><loc>https://crinaro.ai/how-the-work-gets-done/</loc><changefreq>monthly</changefreq></url>\n` +
+  `  <url><loc>https://crinaro.ai/adoption/</loc><changefreq>monthly</changefreq></url>\n` +
   `  <url><loc>https://crinaro.ai/what-you-already-have/</loc><changefreq>monthly</changefreq></url>\n` +
   NOTES.map(n =>
     `  <url><loc>https://crinaro.ai/notes/${n.slug}/</loc><lastmod>${n.date}</lastmod></url>\n`).join('') +
@@ -3014,6 +3290,7 @@ fs.writeFileSync(path.join(DIST, 'README.md'), [
   '| `index.html` | The claim, the question the page answers, and the routes into the rest |',
   '| `notes/` | The written pieces, each argued at length |',
   '| `what-you-already-have/` | Where to start, and what an empty layer costs |',
+  '| `adoption/` | Adopting AI: five steps for the whole organization |',
   '| `how-the-work-gets-done/` | The pattern for putting agents to work, the first ninety days, and the agent teams that test part of it |',
   '| `email/` | The email signature images |',
   '| `src/` | The generators and the logo SVGs |',

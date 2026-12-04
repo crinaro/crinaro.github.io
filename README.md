@@ -10,11 +10,12 @@ GitHub Pages serves this repo root as it stands, and the pages fetch nothing fro
 | `index.html` | The claim, the question the page answers, and the routes into the rest |
 | `notes/` | The written pieces, each argued at length |
 | `what-you-already-have/` | Where to start, and what an empty layer costs |
+| `adoption/` | Adopting AI: five steps for the whole organization |
 | `how-the-work-gets-done/` | The pattern for putting agents to work, the first ninety days, and the agent teams that test part of it |
 | `email/` | The email signature images |
 | `src/` | The generators and the logo SVGs |
 
-Fourteen pages in all. Everything at the repo root is generated output.
+Fifteen pages in all. Everything at the repo root is generated output.
 **Edit `src/build-site.js`, never `index.html`.** The next build overwrites it.
 
 ## Rebuild
