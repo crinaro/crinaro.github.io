@@ -105,8 +105,8 @@ const factoryRoles = factory.map(([n]) => `${/^[aeiou]/i.test(n) ? 'an' : 'a'} $
 const assets = [
   ['The AI-SDLC reference', 'Private',
    'Delivery end to end on an agentic model, across teams rather than inside one: what gets asked for, how it is built, how you know it shipped. Worked into patterns another team can pick up. It has an agent team of its own, in a private project you cannot open, so that team is not set out here.'],
-  ['This brand', 'Internal · seven agents',
-   'The page you are reading, the deck, the identity and the rules that govern them. One agent each for the claim, the voice, the render, the argument against, the contradictions with what is already published, the path a reader actually takes, and whether the whole thing still says what its sources say.'],
+  ['This brand', 'Internal · eight agents',
+   'The page you are reading, the deck, the identity and the rules that govern them. One agent each for the claim, the voice, the render, the argument against, the contradictions with what is already published, the path a reader actually takes, whether the whole thing still says what its sources say, and whether it makes its case to the executives it is for.'],
   ['The plugin marketplace', 'Public · installable',
   'One of the places the AI-SDLC reference is tested, and the one in public. Plugins are ' +
    'added as problems are worked through. So far: an agent team that helps whoever installs it ' +
@@ -116,6 +116,7 @@ const assets = [
 ];
 
 const SOAI = 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai';
+const CFO_GARTNER = 'https://www.cfo.com/news/most-ai-initiatives-produce-unclear-returns-finance-execs-say/832638/';
 const MANIFESTO = 'https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-ai-transformation-manifesto';
 
 const ROWS = [
@@ -155,13 +156,13 @@ const ANSWERS = [
 
 const stats = [
   ['44%', 'say AI is scaling across the enterprise, up from 38% a year earlier.',
-   'McKinsey, 1,719 respondents, p.&nbsp;5', SOAI],
-  ['37%', 'say it reached EBIT, essentially unchanged from a year earlier. A survey answer, not an audited line.',
-   'Of respondents, not of companies, p.&nbsp;12', SOAI],
-  ['6%', 'attribute 5% or more of EBIT to it, unchanged from a year earlier.',
+   'Of those whose organizations use AI, p.&nbsp;5', SOAI],
+  ['45%', 'of finance AI projects with a clear result lost money. 42% made money.',
+   'Gartner, 160 finance leaders, early 2026, via CFO.com', CFO_GARTNER],
+  ['6%', 'attribute 5% or more of EBIT to AI, unchanged from a year earlier.',
    'And report significant value. McKinsey\'s AI high performers, p.&nbsp;17', SOAI],
-  ['3 in 4', 'of that 6% report redesigning the work itself. One in four of the rest do.',
-   'Nearly three-quarters, and n = 92 against 1,429 others, p.&nbsp;18', SOAI],
+  ['75%', 'of that 6% redesigned their process flows to reach 5% or more of EBIT.',
+   'Nearly three-quarters, up from 55% a year earlier, p.&nbsp;18', SOAI],
 ];
 
 const OWN_TEAMS = ['Billing', 'Support', 'Sales'];
@@ -1726,7 +1727,7 @@ const WORK_SECTIONS = `
 const ANTHROPIC_EI = 'https://www.anthropic.com/research/anthropic-economic-index-september-2025-report';
 const ADOPTION_STEPS = [
   ['Draw the work',
-   'Follow one customer request, or one change to a product you build, and mark every handoff, every wait, every decision, and every place two teams decide the same thing.'],
+   'Follow one customer request (a claim, a permit, a booking change) or one change to a product you build, and mark every handoff, every wait, every decision, and every place two teams decide the same thing.'],
   ['Name who decides',
    'One owner for each decision (a person, a team or an agent team), with the information it needs. Where two teams decide the same thing, keep one.'],
   ['Build on what you have',
@@ -1777,9 +1778,13 @@ ${CSS}
     <div class="head narrow">
       <p class="eyebrow">Adopting AI</p>
       <h2>Adopting AI is an organizational change.</h2>
-      <p>AI does the work it is given. If nobody has decided who owns each decision, and what the owner
-         needs to know to make it, AI speeds up the confusion. Five steps. The first two come before you scale
-         anything, and the third builds on what you already pay&nbsp;for.</p>
+      <p>Done as an organizational change, adopting AI is the chance to reach the plan you committed
+       to, its budget and its dates, or to beat it. Done as a tool rollout, it speeds up the
+       organization you run today, waste and duplication included. The organizations getting real
+       value from AI <a class="src" href="${SOAI}">redesigned the work nearly three times as often as
+       the rest</a>; it does not guarantee the result, but it is the part you control. The five steps
+       below are how: the first two come before you scale anything, and the third builds on what you
+       already pay for.</p>
     </div>
     <ol class="process">
       ${ADOPTION_STEPS.map(([t, l], i) => `<li><span class="num">${i + 1}</span><b>${t}</b><span>${l}</span></li>`).join('\n      ')}
@@ -1795,15 +1800,15 @@ ${CSS}
       <div class="three">
         <div><p class="eyebrow">What it owns</p><p>The decisions you name in step 2. While you are learning, people keep them and agents take the lookups and&nbsp;handoffs.</p></div>
         <div><p class="eyebrow">What it needs</p><p>The information each of those decisions rests on, kept where an agent can&nbsp;read&nbsp;it.</p></div>
-        <div><p class="eyebrow">Where it runs</p><p>You run a platform for what you sell; your agents need one too. They can start on staff computers, with no customer data, but to scale, they need a shared place with&nbsp;controls.</p></div>
+        <div><p class="eyebrow">Where it runs</p><p>You run a platform for what you sell. Your agents need one too. They can start on staff computers if people there cannot reach customer data in production; to scale, they need that platform, with&nbsp;controls.</p></div>
       </div>
     </div>
     <div class="onpage">
       <a class="cta dark" href="/adoption/">The five steps, in full</a>
       <div class="next">
         <p class="eyebrow">Then, on this page</p>
-        <p><a href="#where-you-are">Why costs can rise without the steps</a>
-           <a href="#building">What we are building to help</a>
+        <p><a href="#where-you-are">Why the results split</a>
+           <a href="#building">Tools for the steps</a>
            <a href="#start">What the steps take from you</a></p>
       </div>
     </div>
@@ -1813,9 +1818,10 @@ ${CSS}
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">Where you are</p>
-      <h2>Agents went in,<br>your costs went up. Why?</h2>
-      <p>It is not just you. McKinsey asked 1,719 people across 97 nations for its August 2026
-         report.</p>
+      <h2>Agents went in,<br>the results split. Why?</h2>
+      <p>Some organizations now see AI on the bottom line, and many AI projects
+         lose money. The figures come from McKinsey's August 2026 report, which asked 1,719 people
+         across 97 nations, and from Gartner, which asked 160 finance&nbsp;leaders.</p>
     </div>
     <div class="stats">
       ${stats.map(([n, claim, base, href]) => `<div class="stat">
@@ -1824,20 +1830,18 @@ ${CSS}
       </div>`).join('\n      ')}
     </div>
     <div class="head narrow">
-      <p>AI can make the work you already do faster. On its own it does not change how that work
-         is organized, and the 6% who report significant value redesigned it three times as often
-         as everyone else. The AI often
-         changes nothing, <a class="src" href="${MANIFESTO}">McKinsey's advice says</a>, when the
-         work on either side of it is left as it was. A model can predict a machine failure days
-         ahead, and maintenance still runs on the calendar.</p>
-      <p>If your organization has done lean or value-stream work, was it for a project? When the
-         project ended, did the organization keep working that way? If not, each team adopts AI
-         the way it already works, and AI amplifies the organization it lands in, duplicates and
-         handoffs included.
-         <a class="src" href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf">DORA found the amplification in AI generally</a>,
-         across nearly five thousand practitioners, most of whom were not yet using agents.</p>
-      <p>Projects and acquisitions leave the same shape behind: three teams with three versions of
-         the same thing, and agents that read all three and answer with confidence.
+      <p>AI speeds up the step it is given, not the work around it. A model can predict a machine
+         failure days ahead, and maintenance still runs on the calendar. Leave the rest of the process
+         as it was, <a class="src" href="${MANIFESTO}">McKinsey's advice says</a>, and the AI often
+         changes&nbsp;nothing.</p>
+      <p>AI amplifies the organization it lands in,
+         <a class="src" href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf">DORA found</a>
+         across nearly five thousand software practitioners. Without redesign, that includes the
+         duplication and waste you already have. Two teams doing the same work now do it faster, and
+         you still pay for&nbsp;both.</p>
+      <p>And redesign cannot stop when the project does. If the old way comes back, the new AI process
+         runs beside it: one more duplicate to pay for, and nothing gained on the bottom line. The
+         redesign has to change how the organization runs every&nbsp;day.
          <a class="src" href="/notes/${NOTE.slug}/">Why do we have five user APIs</a></p>
     </div>
   </div>
@@ -1848,14 +1852,13 @@ ${CSS}
     <div class="head narrow">
       <p class="eyebrow">What changes</p>
       <h2>The methods are not new.<br>The capability is.</h2>
-      <p>Given one owner and one maintained source, agents can now carry work that has always been
-         expensive to keep straight by hand: following one fact across the systems that hold it, reading the procedures, tracing a decision back to the
-         reason somebody wrote down. In a business organized around its value streams, that means
-         cutting the handoffs that only carry information between people, and redrawing who owns
-         what. Staying organized that way is still a decision about ownership and funding.</p>
-      <p>That is what the five steps are for. They ask of your agents the five questions you already
-         answer for every team of people you run.
-         <a class="src" href="/adoption/#questions">The five questions</a></p>
+      <p>Given one owner for each decision and one place its facts are kept, agents can now carry work
+         that has been expensive to keep straight by hand: following one fact across the systems that
+         hold it, reading the procedures, tracing a decision to the reason somebody wrote down. That
+         makes it affordable to cut the handoffs that only carry information between people, and to
+         redraw who owns what. Staying organized that way is still a decision about ownership and
+         funding, which is what the steps take from&nbsp;you.</p>
+
     </div>
   </div>
 </section>
@@ -1864,11 +1867,12 @@ ${CSS}
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">What we are building</p>
-      <h2>Tools to help you get&nbsp;there.</h2>
-      <p>For whoever runs your technology. The first three come from AI-SDLC, a reference for how a
-         whole organization delivers work once agents do it, not only its engineers. The reference
-         is private; those three parts are open to read now, each keeps changing, and each card
-         names the step it&nbsp;serves.</p>
+      <h2>Tools for the&nbsp;steps.</h2>
+      <p>Before you buy anything, read three things: what already exists at each layer, what the
+         platform your agents run on has to do, and where shared AI work should live. Each card names
+         the step it serves. All three come from AI-SDLC, a private reference for how a whole
+         organization, not only its engineers, delivers work once agents do it. These three parts are
+         published.</p>
     </div>
     <div class="cols four tools">
       <div class="col"><div class="rule"></div>
@@ -1880,9 +1884,9 @@ ${CSS}
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Steps 3 and 4</p>
         <h3>A platform for your agent teams</h3>
-        <p>You fund your products and your people. The place your agent teams run needs funding
-           too: where they work, the models they reach, the company knowledge they read, the checks
-           before anything goes live. The requirements set out what that platform has to do.</p>
+        <p>The platform your agent teams run on needs a budget line: where they work, the models they
+           reach, the company knowledge they read, the checks before anything goes live. The
+           requirements set out what it has to&nbsp;do.</p>
         <p class="links"><a class="src" href="${CATALOG_PLATFORM}">The requirements</a>
            <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_ENVIRONMENT}">Why AI work needs an environment</a></span>
            <span class="nb"><span class="sep">&middot;</span> <a class="src" href="/what-you-already-have/">What you already have</a></span></p></div>
@@ -1907,11 +1911,6 @@ ${CSS}
         <p class="links"><a class="src" href="/how-the-work-gets-done/#teams">The three teams</a>
            <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_LAYERS}">The catalog</a></span></p></div>
     </div>
-    <p class="note">Planned for the marketplace: AI&nbsp;readiness, on who owns each step of one customer
-       request, is being built now and not yet released. Not built yet: AI environment readiness, on
-       where your data can reach an AI model and who approved that, and Publish, for sharing the work
-       AI helped you make, not a picture of it, through a service we would run and&nbsp;sell.
-       <a class="src" href="/how-the-work-gets-done/#planned">What is planned</a></p>
   </div>
 </section>
 
@@ -1937,16 +1936,18 @@ ${CSS}
            tools above support the steps; none of them is somebody answerable for one. Treating any of
            it as free only moves the cost somewhere harder to&nbsp;see.</p></div>
       <div><p class="eyebrow">One number</p>
-        <p>How many systems you have to change to deliver one thing the business asked for. If your
-           agent teams are working, it goes down, year&nbsp;over&nbsp;year.</p>
+        <p>How many systems you have to change to deliver one thing the business asked for. Report it
+           beside the plan: faster delivery at the same count is today's organization running faster;
+           a count that falls, year over year, is the redesign&nbsp;working.</p>
         <p class="links"><a class="src" href="/notes/${NOTE_COUNT.slug}/">${NOTE_COUNT.title}</a></p></div>
     </div>
     <div class="head narrow closer">
       <p>The agents are already going in: 74% of
          <a class="src" href="https://www.deloitte.com/us/en/insights/topics/emerging-technologies/ai-agents-scaling-faster.html">the 3,235 leaders Deloitte asked</a>,
-         as it reported in April 2026, expected at least moderate use by 2027. Designed first, the
-         system around them can take cost out. Left as it is, they amplify the organization you run
-         today, costs included, and that is a hard result to take to a&nbsp;board.</p>
+         as it reported in April 2026, expected at least moderate use by 2027. Rolled out as tools,
+         they make the organization you run today faster, costs included. Adopted as an organizational
+         change, with what is already duplicated funded for removal, they are the chance to reach the
+         plan you committed to, or to beat&nbsp;it.</p>
     </div>
   </div>
 </section>
@@ -1955,9 +1956,11 @@ ${CSS}
   <div class="wrap">
     <div class="narrow stack">
       <p class="eyebrow">If any of this is useful</p>
-      <h2>Say where it breaks.</h2>
-      <p>These are patterns, not prescriptions. The most useful mail says where a piece of it does
-         not hold: in your architecture, at your size, with the constraints you actually have.</p>
+      <h2>Compare notes.</h2>
+      <p>If you are weighing the five steps against your own plan, write with where your organization
+         stands and where it has to be: your size, your sector, the constraints you actually have.
+         These are patterns, not prescriptions, and where one would not hold for you is part of
+         the&nbsp;conversation.</p>
       <p style="margin-top:.8rem">
         <a class="src" href="mailto:${EMAIL}?subject=Crinaro">${EMAIL}</a>
       </p>
@@ -3155,7 +3158,8 @@ const ADOPTION_BODY = [
     the best work on one laptop.
     Decide early how good work gets shared: a library where people publish what works for others to
     reuse, a small central team that makes the best of it reliable and keeps it safe, or&nbsp;both.`,
-   `At first, work that uses no customer data can stay on staff computers. Once others rely on
+   `At first, work that uses no customer data can stay on staff computers, provided people there
+    cannot reach customer data in production. Once others rely on
     the work, the work runs on a schedule, or it needs customer data, it needs a shared place
     with&nbsp;controls.`,
    [[CATALOG_ENVIRONMENT, 'Why AI work needs an environment']]],
@@ -3174,9 +3178,12 @@ const adoptionHtml = workHtml.split('<main>')[0]
   .replace('https://crinaro.ai/how-the-work-gets-done/', 'https://crinaro.ai/adoption/')
   .replace(/<h1>How the work&nbsp;gets done\.<\/h1>\s*<p>[\s\S]*?<\/p>/,
 `<h1>Adopting AI is an organizational change.</h1>
-    <p>AI does the work it is given. If nobody has decided who owns each decision, and what the owner
-       needs to know to make it, AI speeds up the confusion. Five steps. The first two come before you
-       scale anything, and the third builds on what you already pay for.</p>`)
+    <p>Done as an organizational change, adopting AI is the chance to reach the plan you committed
+       to, its budget and its dates, or to beat it. Done as a tool rollout, it speeds up the
+       organization you run today, waste and duplication included. The difference is redesigning
+       the work: <a class="src" href="${SOAI}">three in four of the organizations getting real value
+       from AI did</a>. Five steps do it; the first two come before you scale anything, and the
+       third builds on what you already pay for.</p>`)
   + `<main>
 
 <section class="paper">
