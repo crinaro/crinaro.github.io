@@ -59,7 +59,7 @@
   .eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.2em;
              text-transform:uppercase; color:var(--muted); margin:0; }
 
-  section { padding:5.5rem 0; border-top:1px solid var(--hair); }
+  section { padding:3.6rem 0; border-top:1px solid var(--hair); }
   .stack { display:flex; flex-direction:column; gap:1.1rem; }
   .head { display:flex; flex-direction:column; gap:.75rem; margin-bottom:2.6rem; }
   
@@ -131,8 +131,17 @@
   section[id] { scroll-margin-top:1rem; }
 
   
-  #where-you-are .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
-  #where-you-are .stat b { color:var(--green); }
+  .pick .links { margin-top:auto; padding-top:.5rem; }
+  .pick .links .src { white-space:normal; }
+  .pair { display:grid; grid-template-columns:1fr; gap:.9rem; padding:1.5rem 0; border-top:2px solid var(--rgreen); }
+  @media (min-width:52rem) { .pair { grid-template-columns:12rem minmax(0,1fr) minmax(0,1fr); gap:2rem; } }
+  .pair h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
+  .pair .eyebrow { color:var(--green); font-weight:700; margin-bottom:.4rem; }
+  .pair .links { margin-top:.6rem; }
+  .pair .links .src { white-space:normal; }
+  .lbl2 { font-weight:700; color:var(--ink); }
+  #evidence .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
+  #evidence .stat b { color:var(--green); }
   #building .tools { gap:1.4rem; }
   #building .tools .col { background:var(--ground); border-left:4px solid var(--green);
                           padding:1.5rem 1.3rem 1.4rem; }
@@ -142,6 +151,8 @@
   #building .tools h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
   .asks { display:grid; grid-template-columns:1fr; gap:1.4rem; }
   @media (min-width:56rem) { .asks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; } }
+  .paper .asks > div { background:#FFFFFF; border-top-color:var(--green); }
+  .paper .asks .eyebrow { color:var(--green); }
   .asks > div { display:flex; flex-direction:column; gap:.7rem; background:var(--navy-2);
                 border-top:2px solid var(--rgreen); padding:1.5rem 1.4rem 1.6rem; }
   .asks .eyebrow { color:#FFFFFF; font-weight:700; }
@@ -149,6 +160,47 @@
   .asks .links .src { white-space:normal; }
   #building .tools .links { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
   #building .tools .links .sep { display:none; }
+    
+  .hero .brandrow { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .hero:has(.brandrow) .wrap { padding-top:2.4rem; padding-bottom:.6rem; }
+  .hero .brandrow svg { max-width:15rem; }
+  .hero .brandrow h1 { font-size:1.5rem; margin:0 0 .4rem; }
+  .hero .brandrow p { font-size:1rem; margin:0; }
+  @media (min-width:52rem) { .hero .brandrow { grid-template-columns:15rem 1fr; gap:2.6rem; align-items:center; } }
+    .hero:has(.brandrow) + main .shock { border-top:0; margin-top:-2px; position:relative; }
+  .shock { padding-top:3rem; }
+  .shock h2 { font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.1; max-width:18ch; }
+  .shock .big { display:grid; grid-template-columns:1fr; gap:.6rem; margin-top:2.2rem; height:auto; }
+  @media (min-width:52rem) { .shock .big { grid-template-columns:auto 1fr; gap:2.4rem; align-items:center; } }
+  #evidence .big { border-top:0; padding-top:0; }
+  #evidence .big b { font-size:clamp(6rem,15vw,11rem); line-height:.9; color:#FFFFFF; }
+  #evidence .big p { font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.35; color:#FFFFFF; max-width:24ch; margin:0; font-family:var(--head); }
+  .shock .stat p { color:#FFFFFF; }
+  #evidence.shock .stats .stat b { color:var(--rgreen); }
+  .shock .stat .base a, .shock .src-note { color:var(--rblue); border-color:rgba(147,184,212,.45); }
+  .shock .stat .base a:hover { color:#FFFFFF; }
+  .shock .src-note { font-size:.85rem; margin-top:1.6rem; max-width:none; }
+  @media (min-width:52rem) { .shock .three-up { grid-template-columns:repeat(3,1fr); } }
+  .angles { display:grid; grid-template-columns:1fr; gap:1.2rem; }
+  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col:nth-child(-n+2) { grid-column:span 3; } }
+  .angles .col { display:flex; flex-direction:column; gap:.6rem; background:#FFFFFF; border-left:4px solid var(--green); padding:1.5rem 1.6rem; }
+  .angles .eyebrow { color:var(--green); font-weight:700; margin:0; }
+  .angles h3 { font-family:var(--head); font-weight:500; font-size:1.25rem; line-height:1.35; text-wrap:balance; }
+  .angles .col p { margin:0; }
+  .angles .links { margin-top:auto; padding-top:.4rem; }
+  
+        .steps .step.panel { margin-top:1rem; padding-top:1.4rem; padding-bottom:1.4rem; }
+  .steps .sides { display:grid; grid-template-columns:1fr; gap:.7rem; }
+    .steps .step .sides p + p { margin-top:0; }
+  .steps .step .sides p + p + p { grid-column:1 / -1; margin-top:.4rem; }
+  @media (min-width:60rem) {
+    .steps .sides { grid-template-columns:1fr 1fr; gap:2.2rem; }
+    #steps .steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    #steps .steps .step.panel { margin-top:0; }
+  }
+  .pair { padding:1.1rem 0; }
+  section:not(.band):not(.paper) .asks > div { background:var(--ground); border-top-color:var(--green); }
+  section:not(.band) .asks .eyebrow { color:var(--green); }
   .closer { margin-top:2.6rem; }
   .closer p { color:#FFFFFF; font-size:1.08rem; }
 
@@ -327,8 +379,6 @@
   :focus-visible { outline:2px solid var(--rgreen); outline-offset:3px; }
   
   .note-wrap { max-width:62rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
-  .note-home { display:inline-block; margin-bottom:3rem; }
-  .note-home svg { width:11rem; height:auto; display:block; }
   article h1 { font-family:var(--head); font-weight:500; font-size:clamp(1.8rem,4vw,2.6rem);
                 line-height:1.12; letter-spacing:.005em; margin:0 0 1rem; text-wrap:balance; }
   article .standfirst { font-size:1.12rem; color:var(--ink-2); margin:0 0 1.6rem; }
@@ -368,29 +418,73 @@
     article .flow svg { min-width:0; }
   }
 </style>
+<link rel="canonical" href="https://crinaro.ai/notes/same-request-same-answer/">
 <style>.ext-m { font-size:.78em; margin-left:.1em; vertical-align:.08em; text-decoration:none; }
   .ext-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }</style>
+<style>.menu { background:#0B2545; border-bottom:1px solid #29466B; position:relative; }
+  .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
+  .menu .home { margin-right:auto; display:block; }
+  .menu .home svg { display:block; width:13rem; height:auto; }
+  .menu .bar a, .menu button { font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
+  .menu .bar .to { padding:.35rem 0; border-bottom:2px solid transparent; }
+  .menu .to:hover, .menu .to[aria-current] { border-bottom-color:#4FA98A; }
+  .menu button { background:#143456; border:1px solid #4FA98A; border-radius:0; padding:.5rem 1rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
+  .menu button:hover, .menu button.here { background:#1F6047; }
+  .menu button::after { content:""; width:.42rem; height:.42rem; border:solid #FFFFFF; border-width:0 2px 2px 0; transform:translateY(-.12rem) rotate(45deg); }
+  .menu:has(:popover-open) button::after { transform:translateY(.1rem) rotate(225deg); }
+  .menu .short { display:none; }
+  .menu a:focus-visible, .menu button:focus-visible { outline:2px solid #4FA98A; outline-offset:3px; }
+  .menu .panel { box-sizing:border-box; width:100%; max-width:none; margin:0; border:0; padding:1.8rem 0 2rem; background:#FFFFFF; color:#0B2545; }
+  @supports selector(:popover-open) {
+    .menu .panel { position:absolute; inset:4.25rem 0 auto 0; height:auto; overflow:visible; border-bottom:3px solid #1F6047; box-shadow:0 1.2rem 2.4rem rgba(11,37,69,.28); }
+  }
+  .menu .panel ul { list-style:none; margin:0 auto; padding:0 1.5rem; max-width:62rem; box-sizing:border-box; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; }
+  .menu .panel li { grid-column:span 2; }
+  .menu .panel li:nth-child(-n+2) { grid-column:span 3; }
+  .menu .panel li { margin:0; }
+  .menu .panel a { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; padding:1rem 1.1rem; background:#F2F6F8; border-left:4px solid #1F6047; color:#0B2545; text-decoration:none; }
+  .menu .panel a:hover, .menu .panel a[aria-current] { background:#DDEBE5; }
+  .menu .panel b { font-family:var(--head); font-weight:500; font-size:1.02rem; line-height:1.4; text-wrap:balance; }
+  .menu .panel span { font-size:.88rem; color:#1F6047; }
+  .menu .panel .extra { display:none; }
+  @media (max-width:52rem) {
+    .menu .bar .to, .menu .long { display:none; }
+    .menu .short { display:inline; }
+    .menu .bar { gap:1rem; }
+    .menu .panel { padding:1rem 0 1.4rem; }
+    .menu .panel ul { grid-template-columns:1fr; gap:.5rem; }
+    .menu .panel li, .menu .panel li:nth-child(-n+2) { grid-column:auto; }
+    .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
+    .menu .panel .extra { display:block; }
+  }</style>
 </head>
 <body>
-<div class="note-wrap">
-  <a class="note-home" href="/" aria-label="Crinaro.AI"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 86" role="img" aria-label="Crinaro">
-  <title>Crinaro.AI · horizontal</title>
+<nav class="menu" aria-label="Main"><div class="bar"><a class="home" href="/" aria-label="Crinaro.AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 10 610 64" role="img" aria-label="Crinaro">
+  <title>Crinaro.AI · horizontal, reversed</title>
+  <rect width="680" height="86" fill="#0B2545"/>
   <g transform="translate(10,4) scale(0.46)">
-    <path d="M52 132 L150 132 L212 86 L252 104 L320 38 L376 106 L416 84 L466 132 L568 132" fill="none" stroke="#1B5C46" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="212" cy="86" r="9.1" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
-  <circle cx="320" cy="38" r="13.65" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
-  <circle cx="416" cy="84" r="9.1" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
+    <path d="M52 132 L150 132 L212 86 L252 104 L320 38 L376 106 L416 84 L466 132 L568 132" fill="none" stroke="#4FA98A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="212" cy="86" r="9.1" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
+  <circle cx="320" cy="38" r="13.65" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
+  <circle cx="416" cy="84" r="9.1" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
   </g>
-  <text x="300" y="66" fill="#0B2545" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#1B5C46">.AI</tspan></text>
+  <text x="300" y="66" fill="#F2F6F8" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#4FA98A">.AI</tspan></text>
 </svg></a>
+  <button type="button" popovertarget="problems"><span class="long">Start from your problem</span><span class="short">Menu</span></button>
+  <a class="to" href="/adoption/">AI adoption</a>
+  <a class="to" href="https://crinaro.ai/catalog/">Catalog</a>
+  <a class="to" href="/notes/">Notes</a></div>
+<div class="panel" id="problems" popover><ul><li><a href="/adoption/"><b>We've spent on AI and can't see the&nbsp;return.</b><span>AI adoption</span></a></li><li><a href="/integration/"><b>We're paying for the same thing&nbsp;twice.</b><span>Integration</span></a></li><li><a href="/velocity/"><b>We're building faster but not delivering&nbsp;sooner.</b><span>Velocity</span></a></li><li><a href="/risks/"><b>I can't tell you where our customer data&nbsp;goes.</b><span>Risks</span></a></li><li><a href="https://crinaro.ai/catalog/"><b>I need to know what to&nbsp;buy.</b><span>Catalog</span></a></li>
+  <li class="extra"><a href="/notes/"><b>I want to read the thinking behind&nbsp;it.</b><span>Notes</span></a></li></ul></div></nav>
+<div class="note-wrap">
   <article>
     <h1>Same request, same answer</h1>
     <p class="standfirst">How you scope a team used to be a question about coordination cost. It now decides whether you can hand that team a specification at all, and a team you can only prompt gives you nothing to test the answer against.</p>
 
     <p class="byline">John Kelly &nbsp;·&nbsp; <time datetime="2026-09-02">2 September 2026</time></p>
     <div class="gist"><p>The argument</p><div>
-      <p>In an estate other teams already own, a change that crosses their systems cannot be specified by one team alone: the spec would describe things it does not own. A team scoped to something it owns can be handed a spec.</p>
-      <p>That is not a matter of taste. A prompt is a conversation, and the answer can differ every time it is run, with nothing to check the difference against. Systems a business depends on need the same request to land somewhere you can test.</p>
+      <p>In an estate other teams already own, a change that crosses their systems can't be specified by one team alone: the spec would describe things it doesn't own. A team scoped to something it owns can be handed a spec.</p>
+      <p>That's not a matter of taste. A prompt is a conversation, and the answer can differ every time it's run, with nothing to check the difference against. Systems a business depends on need the same request to land somewhere you can test.</p>
     </div></div>
 <p>For a long time the argument about how to shape delivery teams was an argument about
    coordination. Split people by feature and one team carries a change from end to end, paying for
@@ -399,21 +493,19 @@
    people to get something from another group of people.</p>
 
 <p>That argument assumed a person on each end. The receiving team could be told roughly what was
-   wanted and work the rest out, because working the rest out is what people do. It is why the
-   handoff was expensive, and it is also why it was survivable.</p>
+   wanted and work the rest out, because working the rest out is what people do. It's why the
+   handoff was expensive, and it's also why it was survivable.</p>
 
 <h3>What an agent team can be given</h3>
 
 <p>An agent team is scoped to what it can be pointed at, and the question is whether that scope has
    an edge. A team whose remit is everything a request might touch has nothing to write a
-   specification against. Not because breaking the request into parts is impossible: people do it
-   every day. Because there is no reason to. A team that owns the whole surface can always absorb
+   specification against. It's possible to break the request into parts, and people do it every day. There's just no reason to. A team that owns the whole surface can always absorb
    the work, so the decomposition happens only when a boundary makes it happen. What gets handed
    over instead is a description of intent, refined by asking again.</p>
 
-<p>This is not an argument about vertical against horizontal. A team aligned to a stream of work,
-   owning one bounded context end to end, has an edge and passes the same test. The failing case is
-   not a slice through the stack. It is a remit with no boundary anywhere in it.</p>
+<p>This isn't an argument about vertical against horizontal. A team aligned to a stream of work,
+   owning one bounded context end to end, has an edge and passes the same test. The case that fails is a remit with no boundary anywhere in it.</p>
 
 <p>A team scoped to something it owns has a request with an edge. It can be written down, against a
    contract, and handed over.</p>
@@ -443,61 +535,58 @@
   <text x="500" y="284" text-anchor="middle" fill="#5B6E80" font-family="'Helvetica Neue',Helvetica,Arial,system-ui,sans-serif" font-size="12.5">The difference is not speed. It is whether there is anything to check the second run against.</text>
 </svg></div>
 
-<h3>Why that is not a preference</h3>
+<h3>Why that's not a preference</h3>
 
-<p>Prompting is the right way to explore, and it is where the work starts. What it does not give
+<p>Prompting is the right way to explore, and it's where the work starts. What it doesn't give
    you is a result you can check. Ask a second time and you get a second answer, as reasonable as the
    first and different from it, and nothing in the exchange tells you which one to keep.</p>
 
 <p>Runs vary for reasons that have nothing to do with scope. The model moves under a stable name,
-   sampling is not deterministic, and the same request can be served differently depending on what
-   else the machine is doing. Drawing a boundary does not fix any of that, and a note on this site
+   sampling isn't deterministic, and the same request can be served differently depending on what
+   else the machine is doing. Drawing a boundary doesn't fix any of that, and a note on this site
    already says so: the method in <a href="/notes/prompting-to-specifying/">the piece on
    specifying</a> starts by running two identical arms, which is only worth doing because two
    identical arms differ.</p>
 
-<p>So the claim here is not that a specification produces the same output twice. It does not. The
-   claim is narrower and more useful: a bounded request constrains the space an answer can land in,
+<p>A specification won't produce the same output twice, and I'm not claiming it does. The claim is narrower and more useful: a bounded request constrains the space an answer can land in,
    and a constrained space is what makes a test mean something. A contract can be replayed against
    whatever came back. Intent cannot.</p>
 
-<p>Variation is fine while you are exploring. It is not fine in a system a business runs on.
+<p>Variation is fine while you're exploring. It's not fine in a system a business runs on.
    Enterprise systems earn their keep by being
    predictable: the same input produces the same behavior, a release does what the last release
    did except where it was meant to change, and a customer relying on it can plan around it. That
-   is what quality means at that scale, and it is built out of repeatability rather than out of any
+   is what quality means at that scale, and it's built out of repeatability rather than out of any
    single good answer.</p>
 
 <p>So the question of how you scope a team stopped being an organizational preference and became a
-   question about whether your delivery is repeatable. Not how fast the team is. Whether the same
-   request lands somewhere you can test, every time it is run.</p>
+   question about whether your delivery is repeatable. What matters is whether the same request lands somewhere you can test, every time you run it.</p>
 
 
-<h3>The objection, and why it does not hold</h3>
+<h3>The objection, and why it doesn't hold</h3>
 
-<p>The obvious answer is that a party who does not own something cannot write a good specification
+<p>The obvious answer is that a party who doesn't own something can't write a good specification
    for it: it will miss the invariants, the failure modes and the couplings that only the owner
-   knows, so the work satisfies the request and does not work. If that were disqualifying,
+   knows, so the work satisfies the request and doesn't work. If that were disqualifying,
    contract-first development would never work, and it does.</p>
 
 <p>But it works for a reason worth being precise about, because the reason is the answer to the
    objection. A contract is agreed by both parties and then verified against the real thing, every
-   build. The requester writes what it needs; the owner says whether that is what the component
-   does; the test replays it. Nobody in that practice believes a specification thrown over a wall
+   build. The requester writes what it needs, the owner says whether that's what the component does, and the test replays it. Nobody in that practice believes a specification thrown over a wall
    is sufficient, and nothing here should be read as proposing one. A contract never fully
-   describes behavior either. Somebody ends up depending on something it did not promise,
+   describes behavior either. Somebody ends up depending on something it didn't promise,
    which is an argument for the owner being in the loop rather than against writing it down.</p>
 
 
 <p>When a specification is wrong, the cause can sit upstream of the team receiving it, in
-   analysis that was not done. That was true before agents. What has changed is the cost of being
+   analysis that wasn't done. That was true before agents. What has changed is the cost of being
    wrong: the turnaround is hours, so a specification that missed something gets corrected and
    re-run rather than absorbed into a release nobody wants to reopen. The argument for keeping the
-   work inside one team was that going outside it was slow. That is the part that moved, and it is
+   work inside one team was that going outside it was slow. That's the part that moved, and it is
    worth saying that it moved for the writing rather than for the agreeing. Getting another team to
    care is the same problem it always was.</p>
 
-<p>And the specification is not overhead you pay for the privilege of splitting the work. The team
+<p>And the specification isn't overhead you pay for the privilege of splitting the work. The team
    receiving it has to update what its component says about itself, and the specification is what
    that update is written from. A request that never got written down leaves nothing behind for the
    next one to read.</p>
@@ -508,14 +597,14 @@
    most of why arguments between delivery frameworks talk past each other. Two people can agree
    completely about features and disagree entirely about what a feature is.</p>
 
-<p>So the unit here is defined by a test rather than by a word. It is whatever satisfies two
+<p>So the unit here is defined by a test rather than by a word. It's whatever satisfies two
    conditions at once: one team can own what it says about itself, and a specification can be
-   written against it without describing anything else. If those hold, the name does not matter. If
-   they do not hold, no name will fix it.</p>
+   written against it without describing anything else. If those hold, the name doesn't matter. If
+   they don't hold, no name will fix it.</p>
 
-<p><b>What is not known.</b> That a bounded request produces output which varies less, or varies
+<p><b>What isn't known.</b> That a bounded request produces output which varies less, or varies
    more usefully, than an unbounded one is stated here as a mechanism and not as a measurement.
-   Nothing here has run the comparison. It is a real experiment: the same request given to a
+   Nothing here has run the comparison. It's a real experiment: the same request given to a
    broadly scoped team and to a narrowly scoped one, several times each, with the runs compared to
    each other rather than to a target. Until somebody does that, the honest version of this note is
    that the bounded request is the one you can write a test for, which is a claim about what is
@@ -526,8 +615,8 @@
     <h2><a href="/notes/prompting-to-specifying/">From prompting to specifying</a></h2>
     <p>What changes for an engineer once the spec, not the prompt, is the thing being edited.</p>
   </div>
-  <p class="note-foot">Written by John Kelly. If a piece of this does not hold in your
-     architecture, at your size, that is the mail worth sending:
+  <p class="note-foot">Written by John Kelly. If a piece of this doesn't hold in your
+     architecture, at your size, that's worth an email:
      <a class="src" href="mailto:john@crinaro.ai">john@crinaro.ai</a>. Today I read it myself.
      <br>The rest are in <a class="src" href="/notes/">the notes</a>.</p>
 </div>

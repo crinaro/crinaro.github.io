@@ -59,7 +59,7 @@
   .eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.2em;
              text-transform:uppercase; color:var(--muted); margin:0; }
 
-  section { padding:5.5rem 0; border-top:1px solid var(--hair); }
+  section { padding:3.6rem 0; border-top:1px solid var(--hair); }
   .stack { display:flex; flex-direction:column; gap:1.1rem; }
   .head { display:flex; flex-direction:column; gap:.75rem; margin-bottom:2.6rem; }
   
@@ -131,8 +131,17 @@
   section[id] { scroll-margin-top:1rem; }
 
   
-  #where-you-are .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
-  #where-you-are .stat b { color:var(--green); }
+  .pick .links { margin-top:auto; padding-top:.5rem; }
+  .pick .links .src { white-space:normal; }
+  .pair { display:grid; grid-template-columns:1fr; gap:.9rem; padding:1.5rem 0; border-top:2px solid var(--rgreen); }
+  @media (min-width:52rem) { .pair { grid-template-columns:12rem minmax(0,1fr) minmax(0,1fr); gap:2rem; } }
+  .pair h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
+  .pair .eyebrow { color:var(--green); font-weight:700; margin-bottom:.4rem; }
+  .pair .links { margin-top:.6rem; }
+  .pair .links .src { white-space:normal; }
+  .lbl2 { font-weight:700; color:var(--ink); }
+  #evidence .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
+  #evidence .stat b { color:var(--green); }
   #building .tools { gap:1.4rem; }
   #building .tools .col { background:var(--ground); border-left:4px solid var(--green);
                           padding:1.5rem 1.3rem 1.4rem; }
@@ -142,6 +151,8 @@
   #building .tools h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
   .asks { display:grid; grid-template-columns:1fr; gap:1.4rem; }
   @media (min-width:56rem) { .asks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; } }
+  .paper .asks > div { background:#FFFFFF; border-top-color:var(--green); }
+  .paper .asks .eyebrow { color:var(--green); }
   .asks > div { display:flex; flex-direction:column; gap:.7rem; background:var(--navy-2);
                 border-top:2px solid var(--rgreen); padding:1.5rem 1.4rem 1.6rem; }
   .asks .eyebrow { color:#FFFFFF; font-weight:700; }
@@ -149,6 +160,47 @@
   .asks .links .src { white-space:normal; }
   #building .tools .links { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
   #building .tools .links .sep { display:none; }
+    
+  .hero .brandrow { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .hero:has(.brandrow) .wrap { padding-top:2.4rem; padding-bottom:.6rem; }
+  .hero .brandrow svg { max-width:15rem; }
+  .hero .brandrow h1 { font-size:1.5rem; margin:0 0 .4rem; }
+  .hero .brandrow p { font-size:1rem; margin:0; }
+  @media (min-width:52rem) { .hero .brandrow { grid-template-columns:15rem 1fr; gap:2.6rem; align-items:center; } }
+    .hero:has(.brandrow) + main .shock { border-top:0; margin-top:-2px; position:relative; }
+  .shock { padding-top:3rem; }
+  .shock h2 { font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.1; max-width:18ch; }
+  .shock .big { display:grid; grid-template-columns:1fr; gap:.6rem; margin-top:2.2rem; height:auto; }
+  @media (min-width:52rem) { .shock .big { grid-template-columns:auto 1fr; gap:2.4rem; align-items:center; } }
+  #evidence .big { border-top:0; padding-top:0; }
+  #evidence .big b { font-size:clamp(6rem,15vw,11rem); line-height:.9; color:#FFFFFF; }
+  #evidence .big p { font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.35; color:#FFFFFF; max-width:24ch; margin:0; font-family:var(--head); }
+  .shock .stat p { color:#FFFFFF; }
+  #evidence.shock .stats .stat b { color:var(--rgreen); }
+  .shock .stat .base a, .shock .src-note { color:var(--rblue); border-color:rgba(147,184,212,.45); }
+  .shock .stat .base a:hover { color:#FFFFFF; }
+  .shock .src-note { font-size:.85rem; margin-top:1.6rem; max-width:none; }
+  @media (min-width:52rem) { .shock .three-up { grid-template-columns:repeat(3,1fr); } }
+  .angles { display:grid; grid-template-columns:1fr; gap:1.2rem; }
+  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col:nth-child(-n+2) { grid-column:span 3; } }
+  .angles .col { display:flex; flex-direction:column; gap:.6rem; background:#FFFFFF; border-left:4px solid var(--green); padding:1.5rem 1.6rem; }
+  .angles .eyebrow { color:var(--green); font-weight:700; margin:0; }
+  .angles h3 { font-family:var(--head); font-weight:500; font-size:1.25rem; line-height:1.35; text-wrap:balance; }
+  .angles .col p { margin:0; }
+  .angles .links { margin-top:auto; padding-top:.4rem; }
+  
+        .steps .step.panel { margin-top:1rem; padding-top:1.4rem; padding-bottom:1.4rem; }
+  .steps .sides { display:grid; grid-template-columns:1fr; gap:.7rem; }
+    .steps .step .sides p + p { margin-top:0; }
+  .steps .step .sides p + p + p { grid-column:1 / -1; margin-top:.4rem; }
+  @media (min-width:60rem) {
+    .steps .sides { grid-template-columns:1fr 1fr; gap:2.2rem; }
+    #steps .steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    #steps .steps .step.panel { margin-top:0; }
+  }
+  .pair { padding:1.1rem 0; }
+  section:not(.band):not(.paper) .asks > div { background:var(--ground); border-top-color:var(--green); }
+  section:not(.band) .asks .eyebrow { color:var(--green); }
   .closer { margin-top:2.6rem; }
   .closer p { color:#FFFFFF; font-size:1.08rem; }
 
@@ -327,8 +379,6 @@
   :focus-visible { outline:2px solid var(--rgreen); outline-offset:3px; }
   
   .note-wrap { max-width:62rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
-  .note-home { display:inline-block; margin-bottom:3rem; }
-  .note-home svg { width:11rem; height:auto; display:block; }
   article h1 { font-family:var(--head); font-weight:500; font-size:clamp(1.8rem,4vw,2.6rem);
                 line-height:1.12; letter-spacing:.005em; margin:0 0 1rem; text-wrap:balance; }
   article .standfirst { font-size:1.12rem; color:var(--ink-2); margin:0 0 1.6rem; }
@@ -368,29 +418,73 @@
     article .flow svg { min-width:0; }
   }
 </style>
+<link rel="canonical" href="https://crinaro.ai/notes/who-owns-the-answer/">
 <style>.ext-m { font-size:.78em; margin-left:.1em; vertical-align:.08em; text-decoration:none; }
   .ext-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }</style>
+<style>.menu { background:#0B2545; border-bottom:1px solid #29466B; position:relative; }
+  .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
+  .menu .home { margin-right:auto; display:block; }
+  .menu .home svg { display:block; width:13rem; height:auto; }
+  .menu .bar a, .menu button { font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
+  .menu .bar .to { padding:.35rem 0; border-bottom:2px solid transparent; }
+  .menu .to:hover, .menu .to[aria-current] { border-bottom-color:#4FA98A; }
+  .menu button { background:#143456; border:1px solid #4FA98A; border-radius:0; padding:.5rem 1rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
+  .menu button:hover, .menu button.here { background:#1F6047; }
+  .menu button::after { content:""; width:.42rem; height:.42rem; border:solid #FFFFFF; border-width:0 2px 2px 0; transform:translateY(-.12rem) rotate(45deg); }
+  .menu:has(:popover-open) button::after { transform:translateY(.1rem) rotate(225deg); }
+  .menu .short { display:none; }
+  .menu a:focus-visible, .menu button:focus-visible { outline:2px solid #4FA98A; outline-offset:3px; }
+  .menu .panel { box-sizing:border-box; width:100%; max-width:none; margin:0; border:0; padding:1.8rem 0 2rem; background:#FFFFFF; color:#0B2545; }
+  @supports selector(:popover-open) {
+    .menu .panel { position:absolute; inset:4.25rem 0 auto 0; height:auto; overflow:visible; border-bottom:3px solid #1F6047; box-shadow:0 1.2rem 2.4rem rgba(11,37,69,.28); }
+  }
+  .menu .panel ul { list-style:none; margin:0 auto; padding:0 1.5rem; max-width:62rem; box-sizing:border-box; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; }
+  .menu .panel li { grid-column:span 2; }
+  .menu .panel li:nth-child(-n+2) { grid-column:span 3; }
+  .menu .panel li { margin:0; }
+  .menu .panel a { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; padding:1rem 1.1rem; background:#F2F6F8; border-left:4px solid #1F6047; color:#0B2545; text-decoration:none; }
+  .menu .panel a:hover, .menu .panel a[aria-current] { background:#DDEBE5; }
+  .menu .panel b { font-family:var(--head); font-weight:500; font-size:1.02rem; line-height:1.4; text-wrap:balance; }
+  .menu .panel span { font-size:.88rem; color:#1F6047; }
+  .menu .panel .extra { display:none; }
+  @media (max-width:52rem) {
+    .menu .bar .to, .menu .long { display:none; }
+    .menu .short { display:inline; }
+    .menu .bar { gap:1rem; }
+    .menu .panel { padding:1rem 0 1.4rem; }
+    .menu .panel ul { grid-template-columns:1fr; gap:.5rem; }
+    .menu .panel li, .menu .panel li:nth-child(-n+2) { grid-column:auto; }
+    .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
+    .menu .panel .extra { display:block; }
+  }</style>
 </head>
 <body>
-<div class="note-wrap">
-  <a class="note-home" href="/" aria-label="Crinaro.AI"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 86" role="img" aria-label="Crinaro">
-  <title>Crinaro.AI · horizontal</title>
+<nav class="menu" aria-label="Main"><div class="bar"><a class="home" href="/" aria-label="Crinaro.AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 10 610 64" role="img" aria-label="Crinaro">
+  <title>Crinaro.AI · horizontal, reversed</title>
+  <rect width="680" height="86" fill="#0B2545"/>
   <g transform="translate(10,4) scale(0.46)">
-    <path d="M52 132 L150 132 L212 86 L252 104 L320 38 L376 106 L416 84 L466 132 L568 132" fill="none" stroke="#1B5C46" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="212" cy="86" r="9.1" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
-  <circle cx="320" cy="38" r="13.65" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
-  <circle cx="416" cy="84" r="9.1" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
+    <path d="M52 132 L150 132 L212 86 L252 104 L320 38 L376 106 L416 84 L466 132 L568 132" fill="none" stroke="#4FA98A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="212" cy="86" r="9.1" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
+  <circle cx="320" cy="38" r="13.65" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
+  <circle cx="416" cy="84" r="9.1" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
   </g>
-  <text x="300" y="66" fill="#0B2545" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#1B5C46">.AI</tspan></text>
+  <text x="300" y="66" fill="#F2F6F8" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#4FA98A">.AI</tspan></text>
 </svg></a>
+  <button type="button" popovertarget="problems"><span class="long">Start from your problem</span><span class="short">Menu</span></button>
+  <a class="to" href="/adoption/">AI adoption</a>
+  <a class="to" href="https://crinaro.ai/catalog/">Catalog</a>
+  <a class="to" href="/notes/">Notes</a></div>
+<div class="panel" id="problems" popover><ul><li><a href="/adoption/"><b>We've spent on AI and can't see the&nbsp;return.</b><span>AI adoption</span></a></li><li><a href="/integration/"><b>We're paying for the same thing&nbsp;twice.</b><span>Integration</span></a></li><li><a href="/velocity/"><b>We're building faster but not delivering&nbsp;sooner.</b><span>Velocity</span></a></li><li><a href="/risks/"><b>I can't tell you where our customer data&nbsp;goes.</b><span>Risks</span></a></li><li><a href="https://crinaro.ai/catalog/"><b>I need to know what to&nbsp;buy.</b><span>Catalog</span></a></li>
+  <li class="extra"><a href="/notes/"><b>I want to read the thinking behind&nbsp;it.</b><span>Notes</span></a></li></ul></div></nav>
+<div class="note-wrap">
   <article>
     <h1>Who owns the answer</h1>
     <p class="standfirst">Duplicate services and duplicate facts both fail quietly. The difference is that you can count the services. Nothing anywhere enumerates the facts, so the first person to find out can be a customer.</p>
 
     <p class="byline">John Kelly &nbsp;·&nbsp; <time datetime="2026-09-02">2 September 2026</time></p>
     <div class="gist"><p>The argument</p><div>
-      <p>Every team that cannot get an answer keeps a copy of its own. That is a fork, the same as a forked component, except that nothing anywhere reports the divergence.</p>
-      <p>A person handles two conflicting answers by knowing who to trust. An agent has no such prior, so it does not hesitate. Which makes this an ownership question before it is a tooling one.</p>
+      <p>Every team that can't get an answer keeps a copy of its own. That's a fork, the same as a forked component, except that nothing anywhere reports the divergence.</p>
+      <p>A person handles two conflicting answers by knowing who to trust. An agent has no such prior, so it doesn't hesitate. Which makes this an ownership question before it's a tooling one.</p>
     </div></div>
 <p>Two teams end up with two implementations of the same thing. Neither of them breaks. They run
    side by side and drift, and one day a customer is locked out of one channel and not the other, or
@@ -400,23 +494,23 @@
    looking will find them.</p>
 
 <p>Now the same thing in the record. Support keeps its own description of how a feature behaves,
-   because asking took too long and the release could not wait. Engineering changes the feature.
-   Nothing reports that the two have drifted apart, and this time there is nothing to count either.
-   No repository, no bill, no name. You cannot build the list. Nobody finds out until a customer is
+   because asking took too long and the release couldn't wait. Engineering changes the feature.
+   Nothing reports that the two have drifted apart, and this time there's nothing to count either.
+   No repository, no bill, no name. You can't build the list. Nobody finds out until a customer is
    told something engineering stopped believing.</p>
 
 <h3>Why a person survives this and an agent does not</h3>
 
 <p>People carry an unwritten prior. Trust the team that owns a thing over the team that consumes
    it. Trust the recent page over the old one. Trust the person who actually wrote it. None of that
-   is written down anywhere, and it is the thing that makes a scattered record workable.</p>
+   is written down anywhere, and it's the thing that makes a scattered record workable.</p>
 
 <p>An agent has none of it unless somebody encodes it. Handed two answers that disagree, it has no
-   tie-breaker, so it will be wrong and it will not hesitate. It also pays that cost on every
+   tie-breaker, so it will be wrong and it won't hesitate. It also pays that cost on every
    request rather than once, because every breakdown of a request pulls from whatever it can reach
    and reconciles them again.</p>
 
-<h3>Two tiers, and the second one is not authoritative</h3>
+<h3>Two tiers, and the second one isn't authoritative</h3>
 
 <div class="flow"><svg viewBox="0 0 1000 352" role="img"
      aria-label="A routing layer holds two kinds of thing side by side: decisions that span the parts, owned there, and a current-state view of everything below, a mirror that is authoritative nowhere. Underneath, the parts of the estate each own what they say about themselves, and a job polls them for what changed and feeds the mirror.">
@@ -453,15 +547,14 @@
 <p><b>And the layer has to mark which of its contents is which.</b> A person infers it from context
    and from tone. An agent reads a mirrored fact as a settled decision and acts on it.</p>
 
-<h3>None of this shape is new, and it still does not hold</h3>
+<h3>None of this shape is new, and it still doesn't hold</h3>
 
 <p>Anyone who has run a service catalog has this already: an entry for each part, living as a file
    in that part's own repository, with a loop that re-reads them and refreshes the view. It works.
    The same shape, under an older name and fed by discovery rather than by files, has been in
-   enterprise estates for a long time. So the argument here is not that somebody should build the
-   thing. A reader who needs it can probably already point at one.</p>
+   enterprise estates for a long time. A reader who needs it can probably already point at one.</p>
 
-<p>It is that the thing gets built and then is not believed, and the reasons are not tooling
+<p>My argument is that the thing gets built and then isn't believed, and the reasons aren't tooling
    reasons. A part that writes down something wrong gets mirrored faithfully, and the wrong answer
    now travels further and looks endorsed. Two parts describing the same interface differently both
    qualify as saying what they say about themselves, so the mirror ends up carrying the
@@ -471,12 +564,12 @@
 <p>Which is the caveat on the best part of this. A blank entry fails loudly only if something reads
    the blank. Left alone, a catalog fills with parts that have an owner and nothing else, and no
    one is paged for that either. Making absence loud takes an explicit completeness check with a
-   threshold and a name against it. That is the machinery, and it is the part people skip.</p>
+   threshold and a name against it. That's the machinery, and it's the part people skip.</p>
 
 <h3>What keeps it current, and what that costs</h3>
 
 <p>A job polls the parts for what changed since it last looked. The view is generated rather than
-   written, and that is what makes "not authoritative" a property of the thing rather than a rule
+   written, and that's what makes "not authoritative" a property of the thing rather than a rule
    somebody has to remember. A central architecture document that people edit by hand is a fork
    with a better name.</p>
 
@@ -484,17 +577,16 @@
    has already moved, and a routing decision made inside that window can be wrong. The interval is
    an architecture decision rather than a detail.</p>
 
-<p>And a mirror is not the only way. Where the parts can answer a query, the better answer is to
+<p>And a mirror isn't the only way. Where the parts can answer a query, the better answer is to
    compose the shape of the estate centrally and resolve the contents on demand, which has no
    staleness in it at all. What is centralized then is the map, not the state. Polling is what you
-   are left with when the parts are of different generations and most of them cannot serve
-   a query. That is a constraint, not a preference, and it is
-   worth knowing which of the two estates you have.</p>
+   are left with when the parts are of different generations and most of them can't serve
+   a query. You'd only choose it because you have to, so it's worth knowing which of the two estates you have.</p>
 
 
 <h3>Consolidated means addressable, not centralized</h3>
 
-<p>One warning about that word, because it is where this gets built wrong. Consolidating the record
+<p>One warning about that word, because it's where this gets built wrong. Consolidating the record
    means one place to address, with each slice owned by whoever owns the thing it describes. It does
    not mean one team owning all of the knowledge. That team ends up owning everything and knowing
    nothing, and it rebuilds the middle layer this whole shape exists to remove. The consolidation
@@ -507,17 +599,17 @@
    somebody else's copy: plausible, sourced from nobody, and true once. Same missing information,
    opposite visibility.</p>
 
-<p>Both fail quietly. Only one of them can be listed. That is the whole trade, and it is worth
+<p>Both fail quietly. Only one of them can be listed. That's the whole trade, and it's worth
    making.</p>
 
-<p><b>What is not known, and one thing this does not solve.</b> The separation between addressing
+<p><b>What isn't known, and one thing this doesn't solve.</b> The separation between addressing
    and authorship is an intention rather than a mechanism. Nothing in the shape enforces it, and the
    gradient runs the wrong way: every genuinely hard question is one no single part can own, so it
    arrives upstairs, and the layer thickens one reasonable decision at a time. Keeping it thin is a
    discipline somebody has to defend, and this note has no answer for what happens when nobody
    does.</p>
 
-<p>The rest is a shape rather than a result. I have not run it across an organization, and the
+<p>The rest is a shape rather than a result. I haven't run it across an organization, and the
    interval question is open: nothing here has measured what a stale view costs a routing decision,
    which is the number that would tell you how often to poll. The argument is about which failures
    can be found, not about what any of it saves.</p>
@@ -527,8 +619,8 @@
     <h2><a href="/notes/five-user-apis/">Why do we have five user APIs</a></h2>
     <p>The same failure in the code rather than in the record, and the one people already recognize.</p>
   </div>
-  <p class="note-foot">Written by John Kelly. If a piece of this does not hold in your
-     architecture, at your size, that is the mail worth sending:
+  <p class="note-foot">Written by John Kelly. If a piece of this doesn't hold in your
+     architecture, at your size, that's worth an email:
      <a class="src" href="mailto:john@crinaro.ai">john@crinaro.ai</a>. Today I read it myself.
      <br>The rest are in <a class="src" href="/notes/">the notes</a>.</p>
 </div>

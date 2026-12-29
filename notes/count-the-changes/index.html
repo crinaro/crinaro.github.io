@@ -59,7 +59,7 @@
   .eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.2em;
              text-transform:uppercase; color:var(--muted); margin:0; }
 
-  section { padding:5.5rem 0; border-top:1px solid var(--hair); }
+  section { padding:3.6rem 0; border-top:1px solid var(--hair); }
   .stack { display:flex; flex-direction:column; gap:1.1rem; }
   .head { display:flex; flex-direction:column; gap:.75rem; margin-bottom:2.6rem; }
   
@@ -131,8 +131,17 @@
   section[id] { scroll-margin-top:1rem; }
 
   
-  #where-you-are .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
-  #where-you-are .stat b { color:var(--green); }
+  .pick .links { margin-top:auto; padding-top:.5rem; }
+  .pick .links .src { white-space:normal; }
+  .pair { display:grid; grid-template-columns:1fr; gap:.9rem; padding:1.5rem 0; border-top:2px solid var(--rgreen); }
+  @media (min-width:52rem) { .pair { grid-template-columns:12rem minmax(0,1fr) minmax(0,1fr); gap:2rem; } }
+  .pair h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
+  .pair .eyebrow { color:var(--green); font-weight:700; margin-bottom:.4rem; }
+  .pair .links { margin-top:.6rem; }
+  .pair .links .src { white-space:normal; }
+  .lbl2 { font-weight:700; color:var(--ink); }
+  #evidence .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
+  #evidence .stat b { color:var(--green); }
   #building .tools { gap:1.4rem; }
   #building .tools .col { background:var(--ground); border-left:4px solid var(--green);
                           padding:1.5rem 1.3rem 1.4rem; }
@@ -142,6 +151,8 @@
   #building .tools h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
   .asks { display:grid; grid-template-columns:1fr; gap:1.4rem; }
   @media (min-width:56rem) { .asks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; } }
+  .paper .asks > div { background:#FFFFFF; border-top-color:var(--green); }
+  .paper .asks .eyebrow { color:var(--green); }
   .asks > div { display:flex; flex-direction:column; gap:.7rem; background:var(--navy-2);
                 border-top:2px solid var(--rgreen); padding:1.5rem 1.4rem 1.6rem; }
   .asks .eyebrow { color:#FFFFFF; font-weight:700; }
@@ -149,6 +160,47 @@
   .asks .links .src { white-space:normal; }
   #building .tools .links { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
   #building .tools .links .sep { display:none; }
+    
+  .hero .brandrow { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .hero:has(.brandrow) .wrap { padding-top:2.4rem; padding-bottom:.6rem; }
+  .hero .brandrow svg { max-width:15rem; }
+  .hero .brandrow h1 { font-size:1.5rem; margin:0 0 .4rem; }
+  .hero .brandrow p { font-size:1rem; margin:0; }
+  @media (min-width:52rem) { .hero .brandrow { grid-template-columns:15rem 1fr; gap:2.6rem; align-items:center; } }
+    .hero:has(.brandrow) + main .shock { border-top:0; margin-top:-2px; position:relative; }
+  .shock { padding-top:3rem; }
+  .shock h2 { font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.1; max-width:18ch; }
+  .shock .big { display:grid; grid-template-columns:1fr; gap:.6rem; margin-top:2.2rem; height:auto; }
+  @media (min-width:52rem) { .shock .big { grid-template-columns:auto 1fr; gap:2.4rem; align-items:center; } }
+  #evidence .big { border-top:0; padding-top:0; }
+  #evidence .big b { font-size:clamp(6rem,15vw,11rem); line-height:.9; color:#FFFFFF; }
+  #evidence .big p { font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.35; color:#FFFFFF; max-width:24ch; margin:0; font-family:var(--head); }
+  .shock .stat p { color:#FFFFFF; }
+  #evidence.shock .stats .stat b { color:var(--rgreen); }
+  .shock .stat .base a, .shock .src-note { color:var(--rblue); border-color:rgba(147,184,212,.45); }
+  .shock .stat .base a:hover { color:#FFFFFF; }
+  .shock .src-note { font-size:.85rem; margin-top:1.6rem; max-width:none; }
+  @media (min-width:52rem) { .shock .three-up { grid-template-columns:repeat(3,1fr); } }
+  .angles { display:grid; grid-template-columns:1fr; gap:1.2rem; }
+  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col:nth-child(-n+2) { grid-column:span 3; } }
+  .angles .col { display:flex; flex-direction:column; gap:.6rem; background:#FFFFFF; border-left:4px solid var(--green); padding:1.5rem 1.6rem; }
+  .angles .eyebrow { color:var(--green); font-weight:700; margin:0; }
+  .angles h3 { font-family:var(--head); font-weight:500; font-size:1.25rem; line-height:1.35; text-wrap:balance; }
+  .angles .col p { margin:0; }
+  .angles .links { margin-top:auto; padding-top:.4rem; }
+  
+        .steps .step.panel { margin-top:1rem; padding-top:1.4rem; padding-bottom:1.4rem; }
+  .steps .sides { display:grid; grid-template-columns:1fr; gap:.7rem; }
+    .steps .step .sides p + p { margin-top:0; }
+  .steps .step .sides p + p + p { grid-column:1 / -1; margin-top:.4rem; }
+  @media (min-width:60rem) {
+    .steps .sides { grid-template-columns:1fr 1fr; gap:2.2rem; }
+    #steps .steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    #steps .steps .step.panel { margin-top:0; }
+  }
+  .pair { padding:1.1rem 0; }
+  section:not(.band):not(.paper) .asks > div { background:var(--ground); border-top-color:var(--green); }
+  section:not(.band) .asks .eyebrow { color:var(--green); }
   .closer { margin-top:2.6rem; }
   .closer p { color:#FFFFFF; font-size:1.08rem; }
 
@@ -327,8 +379,6 @@
   :focus-visible { outline:2px solid var(--rgreen); outline-offset:3px; }
   
   .note-wrap { max-width:62rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
-  .note-home { display:inline-block; margin-bottom:3rem; }
-  .note-home svg { width:11rem; height:auto; display:block; }
   article h1 { font-family:var(--head); font-weight:500; font-size:clamp(1.8rem,4vw,2.6rem);
                 line-height:1.12; letter-spacing:.005em; margin:0 0 1rem; text-wrap:balance; }
   article .standfirst { font-size:1.12rem; color:var(--ink-2); margin:0 0 1.6rem; }
@@ -368,58 +418,100 @@
     article .flow svg { min-width:0; }
   }
 </style>
+<link rel="canonical" href="https://crinaro.ai/notes/count-the-changes/">
 <style>.ext-m { font-size:.78em; margin-left:.1em; vertical-align:.08em; text-decoration:none; }
   .ext-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }</style>
+<style>.menu { background:#0B2545; border-bottom:1px solid #29466B; position:relative; }
+  .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
+  .menu .home { margin-right:auto; display:block; }
+  .menu .home svg { display:block; width:13rem; height:auto; }
+  .menu .bar a, .menu button { font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
+  .menu .bar .to { padding:.35rem 0; border-bottom:2px solid transparent; }
+  .menu .to:hover, .menu .to[aria-current] { border-bottom-color:#4FA98A; }
+  .menu button { background:#143456; border:1px solid #4FA98A; border-radius:0; padding:.5rem 1rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
+  .menu button:hover, .menu button.here { background:#1F6047; }
+  .menu button::after { content:""; width:.42rem; height:.42rem; border:solid #FFFFFF; border-width:0 2px 2px 0; transform:translateY(-.12rem) rotate(45deg); }
+  .menu:has(:popover-open) button::after { transform:translateY(.1rem) rotate(225deg); }
+  .menu .short { display:none; }
+  .menu a:focus-visible, .menu button:focus-visible { outline:2px solid #4FA98A; outline-offset:3px; }
+  .menu .panel { box-sizing:border-box; width:100%; max-width:none; margin:0; border:0; padding:1.8rem 0 2rem; background:#FFFFFF; color:#0B2545; }
+  @supports selector(:popover-open) {
+    .menu .panel { position:absolute; inset:4.25rem 0 auto 0; height:auto; overflow:visible; border-bottom:3px solid #1F6047; box-shadow:0 1.2rem 2.4rem rgba(11,37,69,.28); }
+  }
+  .menu .panel ul { list-style:none; margin:0 auto; padding:0 1.5rem; max-width:62rem; box-sizing:border-box; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; }
+  .menu .panel li { grid-column:span 2; }
+  .menu .panel li:nth-child(-n+2) { grid-column:span 3; }
+  .menu .panel li { margin:0; }
+  .menu .panel a { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; padding:1rem 1.1rem; background:#F2F6F8; border-left:4px solid #1F6047; color:#0B2545; text-decoration:none; }
+  .menu .panel a:hover, .menu .panel a[aria-current] { background:#DDEBE5; }
+  .menu .panel b { font-family:var(--head); font-weight:500; font-size:1.02rem; line-height:1.4; text-wrap:balance; }
+  .menu .panel span { font-size:.88rem; color:#1F6047; }
+  .menu .panel .extra { display:none; }
+  @media (max-width:52rem) {
+    .menu .bar .to, .menu .long { display:none; }
+    .menu .short { display:inline; }
+    .menu .bar { gap:1rem; }
+    .menu .panel { padding:1rem 0 1.4rem; }
+    .menu .panel ul { grid-template-columns:1fr; gap:.5rem; }
+    .menu .panel li, .menu .panel li:nth-child(-n+2) { grid-column:auto; }
+    .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
+    .menu .panel .extra { display:block; }
+  }</style>
 </head>
 <body>
-<div class="note-wrap">
-  <a class="note-home" href="/" aria-label="Crinaro.AI"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 86" role="img" aria-label="Crinaro">
-  <title>Crinaro.AI · horizontal</title>
+<nav class="menu" aria-label="Main"><div class="bar"><a class="home" href="/" aria-label="Crinaro.AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 10 610 64" role="img" aria-label="Crinaro">
+  <title>Crinaro.AI · horizontal, reversed</title>
+  <rect width="680" height="86" fill="#0B2545"/>
   <g transform="translate(10,4) scale(0.46)">
-    <path d="M52 132 L150 132 L212 86 L252 104 L320 38 L376 106 L416 84 L466 132 L568 132" fill="none" stroke="#1B5C46" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="212" cy="86" r="9.1" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
-  <circle cx="320" cy="38" r="13.65" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
-  <circle cx="416" cy="84" r="9.1" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
+    <path d="M52 132 L150 132 L212 86 L252 104 L320 38 L376 106 L416 84 L466 132 L568 132" fill="none" stroke="#4FA98A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="212" cy="86" r="9.1" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
+  <circle cx="320" cy="38" r="13.65" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
+  <circle cx="416" cy="84" r="9.1" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
   </g>
-  <text x="300" y="66" fill="#0B2545" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#1B5C46">.AI</tspan></text>
+  <text x="300" y="66" fill="#F2F6F8" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#4FA98A">.AI</tspan></text>
 </svg></a>
+  <button type="button" popovertarget="problems"><span class="long">Start from your problem</span><span class="short">Menu</span></button>
+  <a class="to" href="/adoption/">AI adoption</a>
+  <a class="to" href="https://crinaro.ai/catalog/">Catalog</a>
+  <a class="to" href="/notes/">Notes</a></div>
+<div class="panel" id="problems" popover><ul><li><a href="/adoption/"><b>We've spent on AI and can't see the&nbsp;return.</b><span>AI adoption</span></a></li><li><a href="/integration/"><b>We're paying for the same thing&nbsp;twice.</b><span>Integration</span></a></li><li><a href="/velocity/"><b>We're building faster but not delivering&nbsp;sooner.</b><span>Velocity</span></a></li><li><a href="/risks/"><b>I can't tell you where our customer data&nbsp;goes.</b><span>Risks</span></a></li><li><a href="https://crinaro.ai/catalog/"><b>I need to know what to&nbsp;buy.</b><span>Catalog</span></a></li>
+  <li class="extra"><a href="/notes/"><b>I want to read the thinking behind&nbsp;it.</b><span>Notes</span></a></li></ul></div></nav>
+<div class="note-wrap">
   <article>
     <h1>Count the repetitive changes, not the repositories</h1>
     <p class="standfirst">If your agent teams are working, one change the business asks for touches fewer places over time. This is how you would know, and the number the argument most naturally suggests is the wrong one.</p>
 
     <p class="byline">John Kelly &nbsp;·&nbsp; <time datetime="2026-09-05">5 September 2026</time></p>
     <div class="gist"><p>The argument</p><div>
-      <p>The number a leader already has is what maintenance and critical defects cost. It is what makes somebody ask the question, and it cannot answer it, because scale and age and regulation explain it just as well.</p>
+      <p>The number a leader already has is what maintenance and critical defects cost. It's what makes somebody ask the question, and it can't answer it, because scale and age and regulation explain it just as well.</p>
       <p>The number that can answer is how many changes the system needs for one functional change. It only works with a distinction attached: three edits composing one behavior is fine, and the same rule landing in four places is the cost.</p>
     </div></div>
 <p>The home page states the measure and stops there: if your agent teams are working, the number of systems you have to change to deliver one thing the business asked for goes down. This is what sits behind it, and the first thing it needs is a distinction: the places that
-   count are the ones somebody has to keep in agreement by hand. What follows is not a measurement.
-   It is the pair of numbers that would tell you whether the agent teams are working.</p>
+   count are the ones somebody has to keep in agreement by hand. What follows is the pair of numbers that would tell you whether the agent teams are working. Neither one is measured here.</p>
 
 
 <h3>The number that makes somebody ask</h3>
 
 <p>What a company has to spend on maintenance and on critical customer defects is already on
    somebody's desk. Nobody has to be persuaded it matters, and when it climbs the explanation is
-   rarely to hand. That is its whole strength.</p>
+   rarely to hand. That's its whole strength.</p>
 
 
 <p>It can also be explained by scale, by age, by regulation, and by having more customers than
-   last year. So on its own it cannot be attributed to duplicated work, and reading a rising
-   maintenance line as evidence of it is picking one explanation from several that fit. The lagging number
-   is what makes somebody ask. It is not what answers.</p>
+   last year. So on its own it can't be attributed to duplicated work, and reading a rising
+   maintenance line as evidence of it is picking one explanation from several that fit. The lagging number makes somebody ask, but it can't answer.</p>
 
 <h3>The number that can answer</h3>
 
 <p>The instrument is <b>how many changes have to be made in the system for the same functional
    change.</b> One behavior, asked for once. Count where it has to land, and note who owns each
-   place, because three edits inside one team's remit is not the same cost as three across three
+   place, because three edits inside one team's remit isn't the same cost as three across three
    backlogs.</p>
 
-<p><b>That is deliberately not a count of repositories</b>, and the reason matters more than the
+<p><b>That's deliberately not a count of repositories</b>, and the reason matters more than the
    instrument. The same estate arrives at the same repository count by several different routes,
    and creating something new can be the correct call even where ownership is exactly right.
-   It is the count the argument seems to suggest, and the first one to reject. A repository count
+   It's the count the argument seems to suggest, and the first one to reject. A repository count
    answers a question nobody asked, and answers it confidently.</p>
 
 <h3>The distinction that makes it an instrument rather than a complaint</h3>
@@ -454,7 +546,7 @@
    decision has been worked out separately in four places is <b>duplicated work</b>, and four is the
    cost.</p>
 
-<p><b>The test is not how many places. It is whether they have to be kept in agreement by hand.</b>
+<p><b>The test is whether those places have to be kept in agreement by hand, however many there are.</b>
    A rule written down once and enforced at three layers because each layer has a different job
    costs nothing when it changes, and validating in a browser and again in a service is exactly
    that: not waste, and not one thing done three times. Four teams that each arrived at their own
@@ -471,8 +563,8 @@
 <p>The judgment the instrument needs is already being made. A team breaking a request down knows,
    at the moment it does so, which of the items in front of it are the same work repeated. That is
    narrower than knowing what already exists somewhere else in the estate, which nothing in the
-   process is looking at and which is a different problem. It is still the judgment this needs, and
-   nothing on the artifact has anywhere to put it, so it is made and thrown away.</p>
+   process is looking at and which is a different problem. It's still the judgment this needs, and
+   nothing on the artifact has anywhere to put it, so it's made and thrown away.</p>
 
 <p><b>One field on a decomposition record is the whole instrument.</b> Not a program, not a
    dashboard, not a new practice. A place to write down something somebody already knows.</p>
@@ -481,32 +573,31 @@
    team built its own copy rather than going to ask another team to change something, which makes it
    a confession written by the person confessing. Attach it to a review, or carry it up as a team
    target, and distributed becomes the answer to every question. The number goes flat and the
-   duplication continues underneath it. It is worth reading across an estate, by somebody who is not
-   deciding anybody's year, and it is worth nothing as a target.</p>
+   duplication continues underneath it. It's worth reading across an estate, by somebody who is not
+   deciding anybody's year, and it's worth nothing as a target.</p>
 
-<p>It also assumes there is a decomposition record at all.
+<p>It also assumes there's a decomposition record at all.
    <a href="/notes/the-last-hop/">The note on the last hop</a> argues that some teams minimized documentation wherever they were allowed to, and that the breakdown
-   historically lived in an engineer's head. Where that is still true this is not cheap. That agents
-   need it written down at all is the first reason to start; this is the second.</p>
+   historically lived in an engineer's head. Where that's still true this isn't cheap. That agents need it written down at all is the first reason to start, and this is the second.</p>
 
 <p>Version control can tell you what changed together, afterwards, with nobody filling in anything.
-   That is worth having and it is a different instrument: it records what did change together and
-   cannot tell you whether it should have. This one is filled in before the work, by the only people
+   That's worth having and it's a different instrument: it records what did change together and
+   can't tell you whether it should have. This one is filled in before the work, by the only people
    in a position to know.</p>
 
-<h3>Two shapes, and I am not going to tell you which arrives first</h3>
+<h3>Two shapes, and I'm not going to tell you which arrives first</h3>
 
-<p>Several services implementing the same behavior is one shape, and it is visible from inside
-   engineering. Several end-user systems needing the same change is the other, and it is visible
+<p>Several services implementing the same behavior is one shape, and it's visible from inside
+   engineering. Several end-user systems needing the same change is the other, and it's visible
    from outside, because watching one feature ship three times needs no access to any code.</p>
 
-<p>Which of the two gets noticed first is not something anybody here has counted. It reads as
+<p>Which of the two gets noticed first isn't something anybody here has counted. It reads as
    though it has an obvious answer, which is exactly what a frequency claim looks like before
    somebody checks it.</p>
 
 
-<p><b>What is not known.</b> Both numbers together would show whether the agent teams are working. <b>Neither shows what
-   that is worth.</b> There is no cost model
+<p><b>What isn't known.</b> Both numbers together would show whether the agent teams are working. <b>Neither shows what
+   that's worth.</b> There's no cost model
    behind any of this, so this says what to watch and prices none of it. And the outcome itself
    remains unmeasured: the instrument is what would test the claim, not evidence that it
    holds.</p>
@@ -516,8 +607,8 @@
     <h2><a href="/notes/the-last-hop/">The last hop nobody wrote down</a></h2>
     <p>Where the breakdown happens, and why the part that used to live in an engineer's head is now the input.</p>
   </div>
-  <p class="note-foot">Written by John Kelly. If a piece of this does not hold in your
-     architecture, at your size, that is the mail worth sending:
+  <p class="note-foot">Written by John Kelly. If a piece of this doesn't hold in your
+     architecture, at your size, that's worth an email:
      <a class="src" href="mailto:john@crinaro.ai">john@crinaro.ai</a>. Today I read it myself.
      <br>The rest are in <a class="src" href="/notes/">the notes</a>.</p>
 </div>

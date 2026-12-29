@@ -10,12 +10,16 @@ GitHub Pages serves this repo root as it stands, and the pages fetch nothing fro
 | `index.html` | The claim, the question the page answers, and the routes into the rest |
 | `notes/` | The written pieces, each argued at length |
 | `what-you-already-have/` | Where to start, and what an empty layer costs |
-| `adoption/` | Adopting AI: five steps for the whole organization |
-| `how-the-work-gets-done/` | The pattern for putting agents to work, the first ninety days, and the agent teams that test part of it |
+| `adoption/` | Adopting AI: five steps, the first ninety days, and what it takes |
+| `risks/` | Six risks, the platform agents need, and the AI readiness plugin |
+| `velocity/` | What AI helps with today, and what is still the same |
+| `integration/` | Acquisitions and years of projects: combining duplicate systems |
+| `what-we-are-building/` | Tools to use today, the agent teams that test part of this, and the plugins being built |
+| `how-the-work-gets-done/` | How to draw one path, where agents fit, and the five questions for every agent team |
 | `email/` | The email signature images |
 | `src/` | The generators and the logo SVGs |
 
-Fifteen pages in all. Everything at the repo root is generated output.
+Nineteen pages in all. Everything at the repo root is generated output.
 **Edit `src/build-site.js`, never `index.html`.** The next build overwrites it.
 
 ## Rebuild

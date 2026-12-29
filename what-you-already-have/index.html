@@ -57,7 +57,7 @@
   .eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.2em;
              text-transform:uppercase; color:var(--muted); margin:0; }
 
-  section { padding:5.5rem 0; border-top:1px solid var(--hair); }
+  section { padding:3.6rem 0; border-top:1px solid var(--hair); }
   .stack { display:flex; flex-direction:column; gap:1.1rem; }
   .head { display:flex; flex-direction:column; gap:.75rem; margin-bottom:2.6rem; }
   
@@ -129,8 +129,17 @@
   section[id] { scroll-margin-top:1rem; }
 
   
-  #where-you-are .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
-  #where-you-are .stat b { color:var(--green); }
+  .pick .links { margin-top:auto; padding-top:.5rem; }
+  .pick .links .src { white-space:normal; }
+  .pair { display:grid; grid-template-columns:1fr; gap:.9rem; padding:1.5rem 0; border-top:2px solid var(--rgreen); }
+  @media (min-width:52rem) { .pair { grid-template-columns:12rem minmax(0,1fr) minmax(0,1fr); gap:2rem; } }
+  .pair h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
+  .pair .eyebrow { color:var(--green); font-weight:700; margin-bottom:.4rem; }
+  .pair .links { margin-top:.6rem; }
+  .pair .links .src { white-space:normal; }
+  .lbl2 { font-weight:700; color:var(--ink); }
+  #evidence .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
+  #evidence .stat b { color:var(--green); }
   #building .tools { gap:1.4rem; }
   #building .tools .col { background:var(--ground); border-left:4px solid var(--green);
                           padding:1.5rem 1.3rem 1.4rem; }
@@ -140,6 +149,8 @@
   #building .tools h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
   .asks { display:grid; grid-template-columns:1fr; gap:1.4rem; }
   @media (min-width:56rem) { .asks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; } }
+  .paper .asks > div { background:#FFFFFF; border-top-color:var(--green); }
+  .paper .asks .eyebrow { color:var(--green); }
   .asks > div { display:flex; flex-direction:column; gap:.7rem; background:var(--navy-2);
                 border-top:2px solid var(--rgreen); padding:1.5rem 1.4rem 1.6rem; }
   .asks .eyebrow { color:#FFFFFF; font-weight:700; }
@@ -147,6 +158,47 @@
   .asks .links .src { white-space:normal; }
   #building .tools .links { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
   #building .tools .links .sep { display:none; }
+    
+  .hero .brandrow { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .hero:has(.brandrow) .wrap { padding-top:2.4rem; padding-bottom:.6rem; }
+  .hero .brandrow svg { max-width:15rem; }
+  .hero .brandrow h1 { font-size:1.5rem; margin:0 0 .4rem; }
+  .hero .brandrow p { font-size:1rem; margin:0; }
+  @media (min-width:52rem) { .hero .brandrow { grid-template-columns:15rem 1fr; gap:2.6rem; align-items:center; } }
+    .hero:has(.brandrow) + main .shock { border-top:0; margin-top:-2px; position:relative; }
+  .shock { padding-top:3rem; }
+  .shock h2 { font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.1; max-width:18ch; }
+  .shock .big { display:grid; grid-template-columns:1fr; gap:.6rem; margin-top:2.2rem; height:auto; }
+  @media (min-width:52rem) { .shock .big { grid-template-columns:auto 1fr; gap:2.4rem; align-items:center; } }
+  #evidence .big { border-top:0; padding-top:0; }
+  #evidence .big b { font-size:clamp(6rem,15vw,11rem); line-height:.9; color:#FFFFFF; }
+  #evidence .big p { font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.35; color:#FFFFFF; max-width:24ch; margin:0; font-family:var(--head); }
+  .shock .stat p { color:#FFFFFF; }
+  #evidence.shock .stats .stat b { color:var(--rgreen); }
+  .shock .stat .base a, .shock .src-note { color:var(--rblue); border-color:rgba(147,184,212,.45); }
+  .shock .stat .base a:hover { color:#FFFFFF; }
+  .shock .src-note { font-size:.85rem; margin-top:1.6rem; max-width:none; }
+  @media (min-width:52rem) { .shock .three-up { grid-template-columns:repeat(3,1fr); } }
+  .angles { display:grid; grid-template-columns:1fr; gap:1.2rem; }
+  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col:nth-child(-n+2) { grid-column:span 3; } }
+  .angles .col { display:flex; flex-direction:column; gap:.6rem; background:#FFFFFF; border-left:4px solid var(--green); padding:1.5rem 1.6rem; }
+  .angles .eyebrow { color:var(--green); font-weight:700; margin:0; }
+  .angles h3 { font-family:var(--head); font-weight:500; font-size:1.25rem; line-height:1.35; text-wrap:balance; }
+  .angles .col p { margin:0; }
+  .angles .links { margin-top:auto; padding-top:.4rem; }
+  
+        .steps .step.panel { margin-top:1rem; padding-top:1.4rem; padding-bottom:1.4rem; }
+  .steps .sides { display:grid; grid-template-columns:1fr; gap:.7rem; }
+    .steps .step .sides p + p { margin-top:0; }
+  .steps .step .sides p + p + p { grid-column:1 / -1; margin-top:.4rem; }
+  @media (min-width:60rem) {
+    .steps .sides { grid-template-columns:1fr 1fr; gap:2.2rem; }
+    #steps .steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    #steps .steps .step.panel { margin-top:0; }
+  }
+  .pair { padding:1.1rem 0; }
+  section:not(.band):not(.paper) .asks > div { background:var(--ground); border-top-color:var(--green); }
+  section:not(.band) .asks .eyebrow { color:var(--green); }
   .closer { margin-top:2.6rem; }
   .closer p { color:#FFFFFF; font-size:1.08rem; }
 
@@ -325,8 +377,6 @@
   :focus-visible { outline:2px solid var(--rgreen); outline-offset:3px; }
   .note-wrap p { margin:0 0 1.1rem; }
   .note-wrap { max-width:62rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
-  .note-home { display:inline-block; margin-bottom:3rem; }
-  .note-home svg { width:11rem; height:auto; display:block; }
   h1 { font-family:var(--head); font-weight:500; font-size:clamp(1.8rem,4vw,2.6rem);
        line-height:1.12; margin:0 0 1rem; }
   .standfirst { font-size:1.12rem; color:var(--ink-2); margin:0 0 2.4rem; }
@@ -353,102 +403,144 @@
   .lbl { font-family:var(--mono); font-size:.68rem; letter-spacing:.13em;
          text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.2rem; }
 </style>
+<link rel="canonical" href="https://crinaro.ai/what-you-already-have/">
 <style>.ext-m { font-size:.78em; margin-left:.1em; vertical-align:.08em; text-decoration:none; }
   .ext-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }</style>
+<style>.menu { background:#0B2545; border-bottom:1px solid #29466B; position:relative; }
+  .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
+  .menu .home { margin-right:auto; display:block; }
+  .menu .home svg { display:block; width:13rem; height:auto; }
+  .menu .bar a, .menu button { font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
+  .menu .bar .to { padding:.35rem 0; border-bottom:2px solid transparent; }
+  .menu .to:hover, .menu .to[aria-current] { border-bottom-color:#4FA98A; }
+  .menu button { background:#143456; border:1px solid #4FA98A; border-radius:0; padding:.5rem 1rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
+  .menu button:hover, .menu button.here { background:#1F6047; }
+  .menu button::after { content:""; width:.42rem; height:.42rem; border:solid #FFFFFF; border-width:0 2px 2px 0; transform:translateY(-.12rem) rotate(45deg); }
+  .menu:has(:popover-open) button::after { transform:translateY(.1rem) rotate(225deg); }
+  .menu .short { display:none; }
+  .menu a:focus-visible, .menu button:focus-visible { outline:2px solid #4FA98A; outline-offset:3px; }
+  .menu .panel { box-sizing:border-box; width:100%; max-width:none; margin:0; border:0; padding:1.8rem 0 2rem; background:#FFFFFF; color:#0B2545; }
+  @supports selector(:popover-open) {
+    .menu .panel { position:absolute; inset:4.25rem 0 auto 0; height:auto; overflow:visible; border-bottom:3px solid #1F6047; box-shadow:0 1.2rem 2.4rem rgba(11,37,69,.28); }
+  }
+  .menu .panel ul { list-style:none; margin:0 auto; padding:0 1.5rem; max-width:62rem; box-sizing:border-box; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; }
+  .menu .panel li { grid-column:span 2; }
+  .menu .panel li:nth-child(-n+2) { grid-column:span 3; }
+  .menu .panel li { margin:0; }
+  .menu .panel a { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; padding:1rem 1.1rem; background:#F2F6F8; border-left:4px solid #1F6047; color:#0B2545; text-decoration:none; }
+  .menu .panel a:hover, .menu .panel a[aria-current] { background:#DDEBE5; }
+  .menu .panel b { font-family:var(--head); font-weight:500; font-size:1.02rem; line-height:1.4; text-wrap:balance; }
+  .menu .panel span { font-size:.88rem; color:#1F6047; }
+  .menu .panel .extra { display:none; }
+  @media (max-width:52rem) {
+    .menu .bar .to, .menu .long { display:none; }
+    .menu .short { display:inline; }
+    .menu .bar { gap:1rem; }
+    .menu .panel { padding:1rem 0 1.4rem; }
+    .menu .panel ul { grid-template-columns:1fr; gap:.5rem; }
+    .menu .panel li, .menu .panel li:nth-child(-n+2) { grid-column:auto; }
+    .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
+    .menu .panel .extra { display:block; }
+  }</style>
 </head>
 <body>
-<div class="note-wrap">
-  <a class="note-home" href="/" aria-label="Crinaro.AI"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 86" role="img" aria-label="Crinaro">
-  <title>Crinaro.AI · horizontal</title>
+<nav class="menu" aria-label="Main"><div class="bar"><a class="home" href="/" aria-label="Crinaro.AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 10 610 64" role="img" aria-label="Crinaro">
+  <title>Crinaro.AI · horizontal, reversed</title>
+  <rect width="680" height="86" fill="#0B2545"/>
   <g transform="translate(10,4) scale(0.46)">
-    <path d="M52 132 L150 132 L212 86 L252 104 L320 38 L376 106 L416 84 L466 132 L568 132" fill="none" stroke="#1B5C46" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="212" cy="86" r="9.1" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
-  <circle cx="320" cy="38" r="13.65" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
-  <circle cx="416" cy="84" r="9.1" fill="#0B2545" stroke="#F2F6F8" stroke-width="4.55"/>
+    <path d="M52 132 L150 132 L212 86 L252 104 L320 38 L376 106 L416 84 L466 132 L568 132" fill="none" stroke="#4FA98A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="212" cy="86" r="9.1" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
+  <circle cx="320" cy="38" r="13.65" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
+  <circle cx="416" cy="84" r="9.1" fill="#F2F6F8" stroke="#0B2545" stroke-width="4.55"/>
   </g>
-  <text x="300" y="66" fill="#0B2545" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#1B5C46">.AI</tspan></text>
+  <text x="300" y="66" fill="#F2F6F8" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#4FA98A">.AI</tspan></text>
 </svg></a>
+  <button type="button" popovertarget="problems"><span class="long">Start from your problem</span><span class="short">Menu</span></button>
+  <a class="to" href="/adoption/">AI adoption</a>
+  <a class="to" href="https://crinaro.ai/catalog/">Catalog</a>
+  <a class="to" href="/notes/">Notes</a></div>
+<div class="panel" id="problems" popover><ul><li><a href="/adoption/"><b>We've spent on AI and can't see the&nbsp;return.</b><span>AI adoption</span></a></li><li><a href="/integration/"><b>We're paying for the same thing&nbsp;twice.</b><span>Integration</span></a></li><li><a href="/velocity/"><b>We're building faster but not delivering&nbsp;sooner.</b><span>Velocity</span></a></li><li><a href="/risks/"><b>I can't tell you where our customer data&nbsp;goes.</b><span>Risks</span></a></li><li><a href="https://crinaro.ai/catalog/"><b>I need to know what to&nbsp;buy.</b><span>Catalog</span></a></li>
+  <li class="extra"><a href="/notes/"><b>I want to read the thinking behind&nbsp;it.</b><span>Notes</span></a></li></ul></div></nav>
+<div class="note-wrap">
   <h1>Start from what you already have</h1>
   
-  <p class="standfirst"><b>Owning a capability decides who is answerable. On its own it does not
-     put the facts where anyone can reach them, record why a call was made, route a question to
-     the team that owns it, or build the team that does the work</b>. Those are the five questions the
-     <a class="src" href="/adoption/#questions">adoption page</a> sets out, and the argument behind them is
-     <a class="src" href="/notes/">in the notes</a>. This page is step 3 of
-     <a class="src" href="/adoption/">adopting AI</a>: the machinery they run on. Some
-     of it you will already have, and the useful question is not what a greenfield build would
-     look like, it is what the gaps are costing you.</p>
+  <p class="standfirst">This is a checklist for whoever runs your platform. It's step 3 of
+     <a class="src" href="/adoption/">adopting AI</a>, and it covers what your agents run on. You'll already have
+     some of it, so the useful question is what the gaps are costing&nbsp;you.</p>
   
   <p class="written">Read down the list. <b>Stop at the first one you answer no to</b>, and follow
-     the link on that row to see what is listed there. It is a list rather than a review: nothing
-     on it is recommended, and a product missing from it was not rejected.</p>
+     the link on that row to see what's listed there. It's a list, so nothing on it is recommended, and a
+     product that's missing from it wasn't rejected.</p>
 
   <div class="rows">
   <div class="row">
     <h3>Sandboxes for agents</h3>
-    <p><span class="lbl">You have it if</span>An agent run gets a workspace that is not somebody's laptop, and two runs cannot see each other.</p>
-    <p><span class="lbl">Empty, it costs you</span>Every unattended run inherits one machine's credentials and state. This is the row that stops being optional first, because a scheduled job on a laptop stops when its owner takes leave and nothing reports that it stopped.</p>
+    <p><span class="lbl">You have it if</span>Each agent run gets a workspace that isn't somebody's laptop, and two runs can't see each other.</p>
+    <p><span class="lbl">Empty, it costs you</span>Every unattended run inherits one machine's credentials and state. This row stops being optional first, because a scheduled job on a laptop stops when its owner takes leave, and nothing reports that it stopped.</p>
     <p><a class="src" href="https://crinaro.ai/catalog/views/by-layer/#l-compute-and-isolation">See the products at this layer <span aria-hidden="true">&rarr;</span></a></p>
   </div>
   <div class="row">
     <h3>Model hosting</h3>
-    <p><span class="lbl">You have it if</span>You run a process that holds weights, or you have decided on purpose that you never will.</p>
-    <p><span class="lbl">Empty, it costs you</span>Nothing, if you buy inference and mean it. Empty is the correct state of this row for anyone who does.</p>
+    <p><span class="lbl">You have it if</span>You run the models yourself, or you've decided on purpose that you never will.</p>
+    <p><span class="lbl">Empty, it costs you</span>Nothing, if you buy access to models and mean to. If that's you, empty is the right answer on this row.</p>
     <p><a class="src" href="https://crinaro.ai/catalog/views/by-layer/#l-serving">See the products at this layer <span aria-hidden="true">&rarr;</span></a></p>
   </div>
   <div class="row">
     <h3>Model access and routing</h3>
-    <p><span class="lbl">You have it if</span>Changing which model answers is a configuration change rather than a code change.</p>
-    <p><span class="lbl">Empty, it costs you</span>Every switch becomes a code change in however many places call a model. One model and one consumer does not earn this row. A second of either does.</p>
+    <p><span class="lbl">You have it if</span>You can change which model answers by changing a setting, without changing code.</p>
+    <p><span class="lbl">Empty, it costs you</span>Every switch becomes a code change in every place that calls a model. If you have one model and one thing using it, this row isn't worth it yet. A second of either makes it worth having.</p>
     <p><a class="src" href="https://crinaro.ai/catalog/views/by-layer/#l-gateway">See the products at this layer <span aria-hidden="true">&rarr;</span></a></p>
   </div>
   <div class="row">
     <h3>Company knowledge for agents</h3>
-    <p><span class="lbl">You have it if</span>An agent reaches your systems through a declared surface rather than through pasted text.</p>
-    <p><span class="lbl">Empty, it costs you</span>Nothing records what an agent was actually given, so when a run comes back wrong there is nothing to inspect and nothing to change except the next prompt.</p>
+    <p><span class="lbl">You have it if</span>An agent reaches your systems through a connection you've defined, and nobody has to paste text in.</p>
+    <p><span class="lbl">Empty, it costs you</span>Nothing records what an agent was actually given. When a run comes back wrong, there's nothing to inspect and nothing to change except the next prompt.</p>
     <p><a class="src" href="https://crinaro.ai/catalog/views/by-layer/#l-context-and-tools">See the products at this layer <span aria-hidden="true">&rarr;</span></a></p>
   </div>
   <div class="row">
     <h3>Agent frameworks and runtimes</h3>
-    <p><span class="lbl">You have it if</span>A sequence that dies halfway resumes rather than restarts.</p>
-    <p><span class="lbl">Empty, it costs you</span>Long work is only as reliable as the machine it started on. This row earns its place once a run is long enough that starting it again is expensive, and before that it is easy to buy too early.</p>
+    <p><span class="lbl">You have it if</span>When a long run dies halfway, it picks up where it left off.</p>
+    <p><span class="lbl">Empty, it costs you</span>Long work is only as reliable as the machine it started on. This row earns its place once a run is long enough that starting it again is expensive. Before that, it's easy to buy too early.</p>
     <p><a class="src" href="https://crinaro.ai/catalog/views/by-layer/#l-orchestration">See the products at this layer <span aria-hidden="true">&rarr;</span></a></p>
   </div>
   <div class="row">
     <h3>Coding agents and assistants</h3>
     <p><span class="lbl">You have it if</span>Nobody has to read a log to know what an agent did.</p>
-    <p><span class="lbl">Empty, it costs you</span>You cannot tell a working agent team from a stuck one without going and asking the person running it.</p>
+    <p><span class="lbl">Empty, it costs you</span>You can't tell a working agent team from a stuck one without going and asking the person running it.</p>
     <p><a class="src" href="https://crinaro.ai/catalog/views/by-layer/#l-interface">See the products at this layer <span aria-hidden="true">&rarr;</span></a></p>
   </div>
   </div>
 
   
-  <p>The order is the order these stop being optional in, which is an argument about what depends on
-     what and not about what is good. <b>Six groups in
-     the catalog have no row here, on purpose.</b> Skills and specs, and security and secrets, are
-     not on the request path in the way these six are, so an
-     order of adoption says nothing useful about them. Testing agent output is not a row either. You can buy what runs an
-     evaluation, and <a class="src" href="https://crinaro.ai/catalog/views/by-layer/#l-evaluate">the catalog</a>
-     lists products that trace, score and test, but none decides what a good result is: those
-     cases are yours to write. Code review checks what an agent changed after the request has run,
-     so it sits outside the order too. Nor is distribution to teams, where the catalog lists little.
-     Catalogs and registries are not a row here either, and that is not scarcity: they
-     have their own place in the catalog.
-     What it does not have is a place in this order, and this page does not invent one. Naming that
-     is the alternative to selling you a gap as a layer.</p>
+  <p>The rows are in the order they stop being optional. That's about what depends on what, and it says
+     nothing about which one is better. <b>Six groups in
+     the catalog have no row here, on purpose.</b></p>
+  <p>Skills and specs, and security and secrets, aren't on the request path the way these
+     six are, so an order of adoption has nothing useful to say about them.
+     Code review checks what an agent changed after the request has run, so it sits outside the order too. So
+     does distribution to teams, where the catalog lists little. Catalogs and registries have their own place
+     in the catalog but no place in this order, and we'd rather say so than sell you a gap as a layer.</p>
+  <p>Testing agent output isn't a row either. You can buy what runs an evaluation, and
+     <a class="src" href="https://crinaro.ai/catalog/views/by-layer/#l-evaluate">the catalog</a> lists products that trace, score and
+     test, but none of them decides what a good result is. Those cases are yours to write.</p>
 
   
   
-  <p>The first row's laptop problem applies to people's work too: what they build with an AI
-     assistant, and the customer data it can reach.
+  <p><b>Owning something decides who answers for it. On its own, that doesn't put the
+     facts where people can reach them, record why a call was made, send a question to the team that owns it,
+     or build the team that does the work.</b> Those are the five questions on
+     <a class="src" href="/how-the-work-gets-done/#questions">How the work gets done</a>, and the
+     <a class="src" href="/notes/">notes</a> make the argument behind them.</p>
+  <p>The first row's laptop problem applies to people's work too, meaning what they build with an AI
+     assistant and the customer data it can reach.
      <a class="src" href="https://crinaro.ai/catalog/views/why-an-environment/">Why AI work needs an environment</a>
      <span class="sep">&middot;</span>
      <a class="src" href="https://crinaro.ai/catalog/views/engineering-platform/">The requirements</a></p>
 
   <div class="foot">
-    <p>None of this has been measured against an organization, and the ordering is reasoned from
-       what depends on what. If a row is wrong, or the order is wrong where you are,
-       <a class="src" href="mailto:john@crinaro.ai">say so</a>, and today I read it myself.</p>
+    <p>We haven't measured any of this against an organization. The order is reasoned from what depends on
+       what. If a row is wrong, or the order is wrong where you are,
+       <a class="src" href="mailto:john@crinaro.ai">say so</a>. Today I read it myself.</p>
     <p class="linkrow"><a class="src" href="https://crinaro.ai/catalog/views/by-layer/">The catalog</a>
        <span class="sep">&middot;</span><a class="src" href="https://crinaro.ai/catalog/views/customer-data/">Customer data, by cloud and model</a>
        <span class="sep">&middot;</span><a class="src" href="/notes/">Read the notes</a>

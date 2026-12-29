@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adopting AI · Crinaro.AI</title>
+<title>AI adoption · Crinaro.AI</title>
 <meta name="description" content="Adopting AI is an organizational change. Five steps for an executive: draw the work, name who decides, build on what you have, choose how AI spreads, and watch the decisions.">
-<meta property="og:title" content="Adopting AI">
+<meta property="og:title" content="AI adoption">
 <meta property="og:description" content="Adopting AI is an organizational change. Five steps for an executive: draw the work, name who decides, build on what you have, choose how AI spreads, and watch the decisions.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crinaro.ai/adoption/">
@@ -60,7 +60,7 @@
   .eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.2em;
              text-transform:uppercase; color:var(--muted); margin:0; }
 
-  section { padding:5.5rem 0; border-top:1px solid var(--hair); }
+  section { padding:3.6rem 0; border-top:1px solid var(--hair); }
   .stack { display:flex; flex-direction:column; gap:1.1rem; }
   .head { display:flex; flex-direction:column; gap:.75rem; margin-bottom:2.6rem; }
   
@@ -132,8 +132,17 @@
   section[id] { scroll-margin-top:1rem; }
 
   
-  #where-you-are .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
-  #where-you-are .stat b { color:var(--green); }
+  .pick .links { margin-top:auto; padding-top:.5rem; }
+  .pick .links .src { white-space:normal; }
+  .pair { display:grid; grid-template-columns:1fr; gap:.9rem; padding:1.5rem 0; border-top:2px solid var(--rgreen); }
+  @media (min-width:52rem) { .pair { grid-template-columns:12rem minmax(0,1fr) minmax(0,1fr); gap:2rem; } }
+  .pair h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
+  .pair .eyebrow { color:var(--green); font-weight:700; margin-bottom:.4rem; }
+  .pair .links { margin-top:.6rem; }
+  .pair .links .src { white-space:normal; }
+  .lbl2 { font-weight:700; color:var(--ink); }
+  #evidence .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
+  #evidence .stat b { color:var(--green); }
   #building .tools { gap:1.4rem; }
   #building .tools .col { background:var(--ground); border-left:4px solid var(--green);
                           padding:1.5rem 1.3rem 1.4rem; }
@@ -143,6 +152,8 @@
   #building .tools h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
   .asks { display:grid; grid-template-columns:1fr; gap:1.4rem; }
   @media (min-width:56rem) { .asks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; } }
+  .paper .asks > div { background:#FFFFFF; border-top-color:var(--green); }
+  .paper .asks .eyebrow { color:var(--green); }
   .asks > div { display:flex; flex-direction:column; gap:.7rem; background:var(--navy-2);
                 border-top:2px solid var(--rgreen); padding:1.5rem 1.4rem 1.6rem; }
   .asks .eyebrow { color:#FFFFFF; font-weight:700; }
@@ -150,6 +161,47 @@
   .asks .links .src { white-space:normal; }
   #building .tools .links { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
   #building .tools .links .sep { display:none; }
+    
+  .hero .brandrow { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .hero:has(.brandrow) .wrap { padding-top:2.4rem; padding-bottom:.6rem; }
+  .hero .brandrow svg { max-width:15rem; }
+  .hero .brandrow h1 { font-size:1.5rem; margin:0 0 .4rem; }
+  .hero .brandrow p { font-size:1rem; margin:0; }
+  @media (min-width:52rem) { .hero .brandrow { grid-template-columns:15rem 1fr; gap:2.6rem; align-items:center; } }
+    .hero:has(.brandrow) + main .shock { border-top:0; margin-top:-2px; position:relative; }
+  .shock { padding-top:3rem; }
+  .shock h2 { font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.1; max-width:18ch; }
+  .shock .big { display:grid; grid-template-columns:1fr; gap:.6rem; margin-top:2.2rem; height:auto; }
+  @media (min-width:52rem) { .shock .big { grid-template-columns:auto 1fr; gap:2.4rem; align-items:center; } }
+  #evidence .big { border-top:0; padding-top:0; }
+  #evidence .big b { font-size:clamp(6rem,15vw,11rem); line-height:.9; color:#FFFFFF; }
+  #evidence .big p { font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.35; color:#FFFFFF; max-width:24ch; margin:0; font-family:var(--head); }
+  .shock .stat p { color:#FFFFFF; }
+  #evidence.shock .stats .stat b { color:var(--rgreen); }
+  .shock .stat .base a, .shock .src-note { color:var(--rblue); border-color:rgba(147,184,212,.45); }
+  .shock .stat .base a:hover { color:#FFFFFF; }
+  .shock .src-note { font-size:.85rem; margin-top:1.6rem; max-width:none; }
+  @media (min-width:52rem) { .shock .three-up { grid-template-columns:repeat(3,1fr); } }
+  .angles { display:grid; grid-template-columns:1fr; gap:1.2rem; }
+  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col:nth-child(-n+2) { grid-column:span 3; } }
+  .angles .col { display:flex; flex-direction:column; gap:.6rem; background:#FFFFFF; border-left:4px solid var(--green); padding:1.5rem 1.6rem; }
+  .angles .eyebrow { color:var(--green); font-weight:700; margin:0; }
+  .angles h3 { font-family:var(--head); font-weight:500; font-size:1.25rem; line-height:1.35; text-wrap:balance; }
+  .angles .col p { margin:0; }
+  .angles .links { margin-top:auto; padding-top:.4rem; }
+  
+        .steps .step.panel { margin-top:1rem; padding-top:1.4rem; padding-bottom:1.4rem; }
+  .steps .sides { display:grid; grid-template-columns:1fr; gap:.7rem; }
+    .steps .step .sides p + p { margin-top:0; }
+  .steps .step .sides p + p + p { grid-column:1 / -1; margin-top:.4rem; }
+  @media (min-width:60rem) {
+    .steps .sides { grid-template-columns:1fr 1fr; gap:2.2rem; }
+    #steps .steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    #steps .steps .step.panel { margin-top:0; }
+  }
+  .pair { padding:1.1rem 0; }
+  section:not(.band):not(.paper) .asks > div { background:var(--ground); border-top-color:var(--green); }
+  section:not(.band) .asks .eyebrow { color:var(--green); }
   .closer { margin-top:2.6rem; }
   .closer p { color:#FFFFFF; font-size:1.08rem; }
 
@@ -332,21 +384,50 @@
   .steps .step h3 { margin:.2rem 0 .6rem; }
   .steps .step p + p { margin-top:.7rem; }
   .steps .links a { white-space:nowrap; }
-  
-  .verts { display:grid; grid-template-columns:1fr; gap:0; border-top:1px solid var(--navy-2); }
-  .vert { display:grid; grid-template-columns:1fr; gap:.2rem; padding:1.15rem 0; border-bottom:1px solid var(--navy-2); }
-  @media (min-width:44rem) { .vert { grid-template-columns:12rem 1fr; gap:2rem; align-items:baseline; } }
-  .vert > b { font-family:var(--head); font-size:1.15rem; font-weight:500; color:#FFFFFF; text-wrap:balance; }
-  .vert span { color:var(--rblue); }
+  .months .links a { white-space:normal; }
 </style>
+<link rel="canonical" href="https://crinaro.ai/adoption/">
 <style>.ext-m { font-size:.78em; margin-left:.1em; vertical-align:.08em; text-decoration:none; }
   .ext-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }</style>
+<style>.menu { background:#0B2545; border-bottom:1px solid #29466B; position:relative; }
+  .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
+  .menu .home { margin-right:auto; display:block; }
+  .menu .home svg { display:block; width:13rem; height:auto; }
+  .menu .bar a, .menu button { font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
+  .menu .bar .to { padding:.35rem 0; border-bottom:2px solid transparent; }
+  .menu .to:hover, .menu .to[aria-current] { border-bottom-color:#4FA98A; }
+  .menu button { background:#143456; border:1px solid #4FA98A; border-radius:0; padding:.5rem 1rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
+  .menu button:hover, .menu button.here { background:#1F6047; }
+  .menu button::after { content:""; width:.42rem; height:.42rem; border:solid #FFFFFF; border-width:0 2px 2px 0; transform:translateY(-.12rem) rotate(45deg); }
+  .menu:has(:popover-open) button::after { transform:translateY(.1rem) rotate(225deg); }
+  .menu .short { display:none; }
+  .menu a:focus-visible, .menu button:focus-visible { outline:2px solid #4FA98A; outline-offset:3px; }
+  .menu .panel { box-sizing:border-box; width:100%; max-width:none; margin:0; border:0; padding:1.8rem 0 2rem; background:#FFFFFF; color:#0B2545; }
+  @supports selector(:popover-open) {
+    .menu .panel { position:absolute; inset:4.25rem 0 auto 0; height:auto; overflow:visible; border-bottom:3px solid #1F6047; box-shadow:0 1.2rem 2.4rem rgba(11,37,69,.28); }
+  }
+  .menu .panel ul { list-style:none; margin:0 auto; padding:0 1.5rem; max-width:62rem; box-sizing:border-box; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; }
+  .menu .panel li { grid-column:span 2; }
+  .menu .panel li:nth-child(-n+2) { grid-column:span 3; }
+  .menu .panel li { margin:0; }
+  .menu .panel a { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; padding:1rem 1.1rem; background:#F2F6F8; border-left:4px solid #1F6047; color:#0B2545; text-decoration:none; }
+  .menu .panel a:hover, .menu .panel a[aria-current] { background:#DDEBE5; }
+  .menu .panel b { font-family:var(--head); font-weight:500; font-size:1.02rem; line-height:1.4; text-wrap:balance; }
+  .menu .panel span { font-size:.88rem; color:#1F6047; }
+  .menu .panel .extra { display:none; }
+  @media (max-width:52rem) {
+    .menu .bar .to, .menu .long { display:none; }
+    .menu .short { display:inline; }
+    .menu .bar { gap:1rem; }
+    .menu .panel { padding:1rem 0 1.4rem; }
+    .menu .panel ul { grid-template-columns:1fr; gap:.5rem; }
+    .menu .panel li, .menu .panel li:nth-child(-n+2) { grid-column:auto; }
+    .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
+    .menu .panel .extra { display:block; }
+  }</style>
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <a class="note-home" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 86" role="img" aria-label="Crinaro">
+<nav class="menu" aria-label="Main"><div class="bar"><a class="home" href="/" aria-label="Crinaro.AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 10 610 64" role="img" aria-label="Crinaro">
   <title>Crinaro.AI · horizontal, reversed</title>
   <rect width="680" height="86" fill="#0B2545"/>
   <g transform="translate(10,4) scale(0.46)">
@@ -357,13 +438,21 @@
   </g>
   <text x="300" y="66" fill="#F2F6F8" font-family="Poppins,Futura,'Century Gothic','Avenir Next',Avenir,sans-serif" font-size="40" font-weight="500" letter-spacing="0.26em" dx="0 0 0 0 0 0 0 -5.20 -5.20 0">CRINARO<tspan fill="#4FA98A">.AI</tspan></text>
 </svg></a>
+  <button type="button" popovertarget="problems"><span class="long">Start from your problem</span><span class="short">Menu</span></button>
+  <a class="to" href="/adoption/" aria-current="page">AI adoption</a>
+  <a class="to" href="https://crinaro.ai/catalog/">Catalog</a>
+  <a class="to" href="/notes/">Notes</a></div>
+<div class="panel" id="problems" popover><ul><li><a href="/adoption/" aria-current="page"><b>We've spent on AI and can't see the&nbsp;return.</b><span>AI adoption</span></a></li><li><a href="/integration/"><b>We're paying for the same thing&nbsp;twice.</b><span>Integration</span></a></li><li><a href="/velocity/"><b>We're building faster but not delivering&nbsp;sooner.</b><span>Velocity</span></a></li><li><a href="/risks/"><b>I can't tell you where our customer data&nbsp;goes.</b><span>Risks</span></a></li><li><a href="https://crinaro.ai/catalog/"><b>I need to know what to&nbsp;buy.</b><span>Catalog</span></a></li>
+  <li class="extra"><a href="/notes/"><b>I want to read the thinking behind&nbsp;it.</b><span>Notes</span></a></li></ul></div></nav>
+
+<header class="hero">
+  <div class="wrap">
     <h1>Adopting AI is an organizational change.</h1>
-    <p>Done as an organizational change, adopting AI is the chance to reach the plan you committed
-       to, its budget and its dates, or to beat it. Done as a tool rollout, it speeds up the
-       organization you run today, waste and duplication included. The difference is redesigning
-       the work: <a class="src" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener noreferrer" target="_blank">three in four of the organizations getting real value
-       from AI did⁠<span class="ext-m" aria-hidden="true">↗</span><span class="ext-vh"> (opens in a new tab)</span></a>. Five steps do it; the first two come before you scale anything, and the
-       third builds on what you already pay for.</p>
+    <p>If you treat it that way, it's a chance to reach the plan you committed to, on its budget and its dates,
+       or to beat it. If you treat it as a tool rollout, you speed up the organization you run today, waste and
+       duplication included. <a class="src" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener noreferrer" target="_blank">Nearly three in four⁠<span class="ext-m" aria-hidden="true">↗</span><span class="ext-vh"> (opens in a new tab)</span></a> of the organizations getting
+       real value from AI say they redesigned the work. That doesn't guarantee the result, but it's the part
+       you&nbsp;control.</p>
   </div>
 </header>
 
@@ -374,124 +463,166 @@
     <div class="head narrow">
       <p class="eyebrow">Five steps</p>
       <h2>Run it like any change to how you&nbsp;work.</h2>
-      <p>Design agent teams the way you design any team: decide what each one owns and what it needs
-         (step 2) and where it runs (steps 3 and&nbsp;4).</p>
+      <p>AI often starts in IT and engineering and stays there. The real value comes when service, operations,
+         finance and everyone else who handles a request can use it too. Do the first two steps before you scale anything. Below them is a plan that takes one
+         customer request through all five in ninety&nbsp;days.</p>
     </div>
     <div class="narrow steps">
-      <div class="step panel">
+      <div class="step panel" id="step-1">
         <span class="num" aria-hidden="true">1</span>
         <div>
-        <p class="eyebrow">Step 1</p>
-        <h3>Draw the work</h3>
-        <p>Pick one thing your customers ask for: a claim, a permit, a booking change. Follow it from the
+        <h3><span class="ext-vh">Step 1: </span>Draw the work</h3>
+        <p>Pick one thing your customers ask for, like an insurance claim, a permit or a booking change. Follow it from the
     request to the result, and mark every handoff, every wait and every point where someone decides.
-    Mark too where the same kind of request goes to different teams that decide it differently. Draw
-    the way you build and change your own products as well: for software, that is its delivery
-    lifecycle. That map is what the other four steps&nbsp;change.</p>
-        <p>Of the 6% of respondents McKinsey counts as getting significant value from AI, nearly three in
-    four report redesigning the work itself. One in four of the rest&nbsp;do.</p>
+    Mark the places where the same kind of request goes to different teams, above all where they decide it differently.
+    Then draw how you build and change your own products, too. For software, that's the delivery lifecycle.
+    The other four steps change what's on this&nbsp;map.</p>
         <p class="links"><a class="src" href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" rel="noopener noreferrer" target="_blank">McKinsey, The state of AI in 2026, p.&nbsp;18⁠<span class="ext-m" aria-hidden="true">↗</span><span class="ext-vh"> (opens in a new tab)</span></a> <span class="sep">&middot;</span> <a class="src" href="/how-the-work-gets-done/">How to draw one path</a> <span class="sep">&middot;</span> <a class="src" href="https://crinaro.ai/catalog/views/by-layer/">What exists at each layer</a></p>
         </div>
       </div>
-      <div class="step panel">
+      <div class="step panel" id="step-2">
         <span class="num" aria-hidden="true">2</span>
         <div>
-        <p class="eyebrow">Step 2</p>
-        <h3>Name who decides</h3>
-        <p>At each decision point, name who decides: a person, a team, or a team of agents that a named
-    person answers for. Where step 1 found two teams deciding the same thing, each in a way that works
-    for its own project, pick one owner and retire the other way. That happens in software, and in operations too. While you are learning, people keep the decisions and agents take the lookups
-    and&nbsp;handoffs.</p>
-        <p>Then list what each decision needs to know, and where that information lives today. A decision
-    made without the facts is a guess, whoever makes it. Anthropic's study of how businesses use its
+        <h3><span class="ext-vh">Step 2: </span>Name who decides</h3>
+        <div class="sides"><p>At each decision point, name who decides. It can be a person, a team, or a team of agents that a named
+    person answers for. Step 1 may have shown you two departments each deciding whether the same claim is covered,
+    in a way that works for its own project. Pick one owner and retire the other way, unless the business needs both. This happens in software, and in
+    operations too. While you're learning, let people keep the decisions and give agents the lookups
+    and&nbsp;handoffs.</p><p>Then list what each decision needs to know, and where that information lives today. If you decide without the facts,
+    you're guessing, and that's true for people and agents alike. Anthropic's study of how businesses use its
     models suggests that complex work may be held back more by access to information than by what the
-    model can&nbsp;do.</p>
-        <p class="links"><a class="src" href="https://www.anthropic.com/research/anthropic-economic-index-september-2025-report" rel="noopener noreferrer" target="_blank">Anthropic Economic Index, September 2025⁠<span class="ext-m" aria-hidden="true">↗</span><span class="ext-vh"> (opens in a new tab)</span></a> <span class="sep">&middot;</span> <a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a> <span class="sep">&middot;</span> <a class="src" href="/how-the-work-gets-done/#ninety-days">The first ninety days</a></p>
+    model can&nbsp;do.</p></div>
+        <p class="links"><a class="src" href="https://www.anthropic.com/research/anthropic-economic-index-september-2025-report" rel="noopener noreferrer" target="_blank">Anthropic Economic Index, September 2025⁠<span class="ext-m" aria-hidden="true">↗</span><span class="ext-vh"> (opens in a new tab)</span></a> <span class="sep">&middot;</span> <a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a> <span class="sep">&middot;</span> <a class="src" href="/how-the-work-gets-done/#questions">The five questions</a></p>
         </div>
       </div>
-      <div class="step panel">
+      <div class="step panel" id="step-3">
         <span class="num" aria-hidden="true">3</span>
         <div>
-        <p class="eyebrow">Step 3</p>
-        <h3>Build on what you have</h3>
-        <p>Take stock of the tools you already pay for. Find what each one already covers for your agent teams,
-    close the gaps one at a time, and move the work over in&nbsp;stages.</p>
-        <p>The catalog lists tools for each part of an agent setup. The platform requirements set out what the shared
-    place in step 4 has to&nbsp;do.</p>
-        <p class="links"><a class="src" href="/what-you-already-have/">What you already have</a> <span class="sep">&middot;</span> <a class="src" href="https://crinaro.ai/catalog/views/by-layer/">See the catalog</a> <span class="sep">&middot;</span> <a class="src" href="https://crinaro.ai/catalog/views/engineering-platform/">Platform requirements</a></p>
+        <h3><span class="ext-vh">Step 3: </span>Build on what you have</h3>
+        <div class="sides"><p>Take stock of the tools you already pay for. Find out what each one covers for your agent teams, then
+    close the gaps one at a time and move the work over in&nbsp;stages.</p><p><a class="src" href="/what-you-already-have/">What you already have</a> is a checklist to hand to whoever runs your
+    platform. The catalog lists tools for each part of an agent setup. The platform requirements tell you what the
+    shared place in step 4 has to&nbsp;do.</p></div>
+        <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/by-layer/">See the catalog</a> <span class="sep">&middot;</span> <a class="src" href="https://crinaro.ai/catalog/views/engineering-platform/">Platform requirements</a></p>
         </div>
       </div>
-      <div class="step panel">
+      <div class="step panel" id="step-4">
         <span class="num" aria-hidden="true">4</span>
         <div>
-        <p class="eyebrow">Step 4</p>
-        <h3>Choose how AI spreads</h3>
-        <p>Letting people try AI on services you have approved is a quick way to find uses, and it can leave
-    the best work on one laptop.
-    Decide early how good work gets shared: a library where people publish what works for others to
-    reuse, a small central team that makes the best of it reliable and keeps it safe, or&nbsp;both.</p>
-        <p>At first, work that uses no customer data can stay on staff computers, provided people there
-    cannot reach customer data in production. Once others rely on
-    the work, the work runs on a schedule, or it needs customer data, it needs a shared place
-    with&nbsp;controls.</p>
+        <h3><span class="ext-vh">Step 4: </span>Choose how AI spreads</h3>
+        <div class="sides"><p>Letting people try AI on services you've approved is a quick way to find uses for it. The catch is that
+    the best work can end up on one laptop, so decide early how good work gets shared. You could run a
+    library where people publish what works for others to reuse, or a small central team that makes the best
+    of it reliable and keeps it safe. You can also do&nbsp;both.</p><p>At first, work that uses no customer data can stay on staff computers, as long as people can't reach
+    customer data in production from there. It needs a shared place with controls once others rely on it, once
+    it runs on a schedule, or once it needs customer&nbsp;data.</p></div>
         <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/why-an-environment/">Why AI work needs an environment</a></p>
         </div>
       </div>
-      <div class="step panel">
+      <div class="step panel" id="step-5">
         <span class="num" aria-hidden="true">5</span>
         <div>
-        <p class="eyebrow">Step 5</p>
-        <h3>Watch the decisions</h3>
-        <p>Record each decision as a request moves: who made it, on what information, why, and what
-    happened next. That shows where AI helped and where it did not. Counting licenses shows&nbsp;neither.</p>
-        <p>Start where an agent prepares a decision, and later where it makes one: without the record, nobody can say who
-    answered for the outcome. To know whether a change paid off, time and count the same request
-    before and&nbsp;after.</p>
-        <p class="links"><a class="src" href="/how-the-work-gets-done/#ninety-days">The first ninety days</a></p>
+        <h3><span class="ext-vh">Step 5: </span>Watch the decisions</h3>
+        <div class="sides"><p>Record each decision as a request moves: who made it, on what information, why, and what happened
+    next. That shows you where AI helped and where it didn't. Counting licenses won't show you&nbsp;either.</p><p>Start where an agent prepares a decision, and later add the places where it makes one. Without the
+    record, nobody can say who answered for the outcome. To know whether a change paid off, time and count
+    the same request before and&nbsp;after.</p>
+        <p>Time saved isn't money yet. It reaches your plan when a delivery date comes forward, the same team handles
+    more requests, or an old system's contract ends. Decide which one you expect before you&nbsp;start.</p></div>
+        <p class="links"><a class="src" href="/adoption/#ninety-days">The first ninety days</a></p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="questions">
+
+<section class="band" id="ninety-days">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">The five questions</p>
-      <h2>Asked of every team, people or&nbsp;agents.</h2>
-      <p>You already answer these for every team of people you run. Ask them of each agent team as
-         well. The steps answer them for the whole organization: who owns each decision, where its
-         facts come from and who does the work (step 2), who builds the team (step 4), and how a
-         decision gets made (step 5).</p>
+      <p class="eyebrow">The first ninety days</p>
+      <h2>One path, your&nbsp;own&nbsp;people,<br>three decisions.</h2>
+      <p>One path is a single customer request, followed from start to finish. It's small enough to start with
+         the people you have, and it shows you whether to fund the next one. Each month ends with something you
+         can show whoever approves the&nbsp;money.</p>
     </div>
-    <div class="verts">
-      <div class="vert"><b>Who owns this?</b><span>One team answerable for each part of the system, long after the current deadline.</span></div>
-      <div class="vert"><b>Where do they get their facts?</b><span>One maintained source for how your systems work, written where an agent can read it. Without it, agents guess. <a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a></span></div>
-      <div class="vert"><b>How does a decision get made?</b><span>The why, written down by whoever made the call, at the time it was made.</span></div>
-      <div class="vert"><b>Who does the work?</b><span>The team that owns it. Each request reaches that team, so what is broken gets fixed rather than worked around.</span></div>
-      <div class="vert"><b>Who builds the team?</b><span>A role you stand up and staff to design agents, check their work and keep improving them, not work added to the side of someone's desk.</span></div>
+    <div class="cols months panels">
+      <div class="col"><div class="rule"></div>
+        <p class="eyebrow">Days 1 to 30</p>
+        <h3>Who owns the path?</h3>
+        <p>Draw it, and name one owner for the outcome. Put a name against every step, every system
+           and every agent already running. Work with your security lead to mark where people can reach
+           customer data in production systems from a laptop. Time the request, note what it costs, and count
+           the handoffs, the re-entries and the times somebody checks two records against each other.</p>
+        <p><b>You have:</b> one page with the path, its owner, and a name or a blank at every step.</p>
+        <div>
+        <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/why-an-environment/">Why AI work needs an environment</a></p></div></div>
+      <div class="col"><div class="rule"></div>
+        <p class="eyebrow">Days 31 to 60</p>
+        <h3>Which copies do we&nbsp;need?</h3>
+        <p>Where two systems hold the same thing, ask whether the business needs both. If it doesn't, name
+           the one that counts and who retires the other. Settle with compliance which steps are
+           controls, and take out a handoff that only carries information. Then decide who builds
+           and checks the agents, where they run and what that costs, and ask for the&nbsp;money.</p>
+        <p><b>You have:</b> a decision on each duplicate you found, and a costed request for a place for agents to&nbsp;run.</p>
+        <div>
+        <p class="links"><a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a></p>
+        <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/engineering-platform/">Platform requirements</a></p>
+        <p class="links"><a class="src" href="/what-you-already-have/">What you already have</a></p></div></div>
+      <div class="col"><div class="rule"></div>
+        <p class="eyebrow">Days 61 to 90</p>
+        <h3>Do we fund the next one?</h3>
+        <p>Put agents, new or already running, on the lookups and handoffs that are left. People
+           keep the decisions. Time and count the same things again, and put the cost of building,
+           running and checking the agents beside them. Record each decision and why it was made. If nothing moved, stop and find out&nbsp;why.</p>
+        <p><b>You have:</b> a before and an after in your own numbers.</p>
+        <div>
+        <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/by-layer/">The catalog</a></p>
+        <p class="links"><a class="src" href="/notes/count-the-changes/">The count, year over year</a></p></div></div>
     </div>
-    <div class="head narrow" style="margin-top:2.6rem">
-      <p>The measure: the number of systems you change to deliver one thing the business asked for
-         goes down, year&nbsp;over&nbsp;year.
-         <a class="src" href="/notes/count-the-changes/">Count the repetitive changes, not the repositories</a></p>
-    </div>
+    <p class="note">This ninety-day plan is a proposal, and we haven't measured it in any
+       organization. Where a regulator, a security review or a budget cycle has to clear the agents,
+       open that on day one. The last thirty days wait for it, and so does any agent you'd use before then. Retiring a duplicate is separate work with its own
+       budget, so look for the number of systems that need the same change to fall year over year.
+       The owner stays after day ninety.</p>
   </div>
 </section>
 
-<section>
+
+
+<section id="start">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">The detail</p>
-      <h2>Where to go&nbsp;next.</h2>
-      <p>Why costs can rise when agents go in, with McKinsey's figures, is on the
-         <a class="src" href="/#where-you-are">home page</a>. How to draw one path and what to decide in the first
-         ninety days is on <a class="src" href="/how-the-work-gets-done/">How the work gets done</a>.
-         If a step here does not hold in your organization, write and say why:
-         <a class="src" href="mailto:john@crinaro.ai?subject=Crinaro">john@crinaro.ai</a>.</p>
+      <p class="eyebrow">What it takes from you</p>
+      <h2>Somebody has to own what's nobody's&nbsp;job.</h2>
+      <p>If you can look after the platform you have, keep building on it and still hit your financial
+         goals, keep going. If you can't, or you want to beat them, changing how the work gets done takes three things from&nbsp;you.</p>
     </div>
+    <div class="asks">
+      <div><p class="eyebrow">An owner</p>
+        <p>When KPMG <a class="src" href="https://kpmg.com/content/dam/kpmgsites/xx/pdf/2026/06/global-ai-pulse-q2.pdf" rel="noopener noreferrer" target="_blank">asked 2,145 leaders⁠<span class="ext-m" aria-hidden="true">↗</span><span class="ext-vh"> (opens in a new tab)</span></a>
+           for its June 2026 report, only about a third said the roles, responsibilities and processes for governing AI were very
+           clear and well managed. Start with one executive who owns AI and its controls. Then decide who owns
+           the design, meaning each process, each system and the data behind&nbsp;it.</p></div>
+      <div><p class="eyebrow">A budget</p>
+        <p>Fund the people who build the agent teams and answer for them, the platform they run on, and the
+           work of removing what you already have twice. Allow for delivery dates that now depend on other teams. If you treat any of
+           this as free, the cost doesn't go away. It just gets harder to&nbsp;see.</p></div>
+      
+      <div><p class="eyebrow">One number</p>
+        <p>Count how many systems need the same change to deliver one thing the business asked for, and report it
+           beside the plan. If you deliver faster and the count stays the same, you're running today's
+           organization faster. If the count falls year over year, that's a sign the redesign is&nbsp;working.</p>
+        <p class="links"><a class="src" href="/notes/count-the-changes/">Count the repetitive changes, not the repositories</a></p></div>
+    </div>
+    <p class="note">If you're working on this now, write and say what you're seeing in your organization, including where this
+         doesn't fit:
+         <a class="src" href="mailto:john@crinaro.ai?subject=Crinaro">john@crinaro.ai</a>.</p>
   </div>
 </section>
+
+
+
 
 </main>
 <footer>

@@ -52,14 +52,77 @@ const externalLinks = html => html.replace(/<a\b([^>]*?)>([\s\S]*?)<\/a>/g, (who
 });
 const EXT_CSS = `<style>.ext-m { font-size:.78em; margin-left:.1em; vertical-align:.08em; text-decoration:none; }
   .ext-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }</style>`;
+const MENU = [
+  ['/adoption/', 'AI adoption'],
+  ['https://crinaro.ai/catalog/', 'Catalog'],
+  ['/notes/', 'Notes'],
+];
+const MENU_CSS = `<style>.menu { background:#0B2545; border-bottom:1px solid #29466B; position:relative; }
+  .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
+  .menu .home { margin-right:auto; display:block; }
+  .menu .home svg { display:block; width:13rem; height:auto; }
+  .menu .bar a, .menu button { font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
+  .menu .bar .to { padding:.35rem 0; border-bottom:2px solid transparent; }
+  .menu .to:hover, .menu .to[aria-current] { border-bottom-color:#4FA98A; }
+  .menu button { background:#143456; border:1px solid #4FA98A; border-radius:0; padding:.5rem 1rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
+  .menu button:hover, .menu button.here { background:#1F6047; }
+  .menu button::after { content:""; width:.42rem; height:.42rem; border:solid #FFFFFF; border-width:0 2px 2px 0; transform:translateY(-.12rem) rotate(45deg); }
+  .menu:has(:popover-open) button::after { transform:translateY(.1rem) rotate(225deg); }
+  .menu .short { display:none; }
+  .menu a:focus-visible, .menu button:focus-visible { outline:2px solid #4FA98A; outline-offset:3px; }
+  .menu .panel { box-sizing:border-box; width:100%; max-width:none; margin:0; border:0; padding:1.8rem 0 2rem; background:#FFFFFF; color:#0B2545; }
+  @supports selector(:popover-open) {
+    .menu .panel { position:absolute; inset:4.25rem 0 auto 0; height:auto; overflow:visible; border-bottom:3px solid #1F6047; box-shadow:0 1.2rem 2.4rem rgba(11,37,69,.28); }
+  }
+  .menu .panel ul { list-style:none; margin:0 auto; padding:0 1.5rem; max-width:62rem; box-sizing:border-box; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; }
+  .menu .panel li { grid-column:span 2; }
+  .menu .panel li:nth-child(-n+2) { grid-column:span 3; }
+  .menu .panel li { margin:0; }
+  .menu .panel a { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; padding:1rem 1.1rem; background:#F2F6F8; border-left:4px solid #1F6047; color:#0B2545; text-decoration:none; }
+  .menu .panel a:hover, .menu .panel a[aria-current] { background:#DDEBE5; }
+  .menu .panel b { font-family:var(--head); font-weight:500; font-size:1.02rem; line-height:1.4; text-wrap:balance; }
+  .menu .panel span { font-size:.88rem; color:#1F6047; }
+  .menu .panel .extra { display:none; }
+  @media (max-width:52rem) {
+    .menu .bar .to, .menu .long { display:none; }
+    .menu .short { display:inline; }
+    .menu .bar { gap:1rem; }
+    .menu .panel { padding:1rem 0 1.4rem; }
+    .menu .panel ul { grid-template-columns:1fr; gap:.5rem; }
+    .menu .panel li, .menu .panel li:nth-child(-n+2) { grid-column:auto; }
+    .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
+    .menu .panel .extra { display:block; }
+  }</style>`;
+const menuFor = url => {
+  const at = url && url.replace('https://crinaro.ai', '');
+  const cur = h => at === h ? ' aria-current="page"' : '';
+  const inPanel = PROBLEMS.some(([, , h]) => h === at) && !MENU.some(([h]) => h === at);
+  const mark = at === '/' ? '<span class="home"></span>'
+    : `<a class="home" href="/" aria-label="Crinaro.AI home">${svg('crinaro-ai-horizontal-reversed.svg').replace(/viewBox="[^"]*"/, 'viewBox="30 10 610 64"')}</a>`;
+  return `<nav class="menu" aria-label="Main"><div class="bar">${mark}
+  <button type="button" popovertarget="problems"${inPanel ? ' class="here"' : ''}><span class="long">Start from your problem</span><span class="short">Menu</span></button>
+  ${MENU.map(([h, t]) => `<a class="to" href="${h}"${cur(h)}>${t}</a>`).join('\n  ')}</div>
+<div class="panel" id="problems" popover><ul>${PROBLEMS.map(([q, , h, t]) =>
+    `<li><a href="${h}"${cur(h)}><b>${q}</b><span>${t}</span></a></li>`).join('')}
+  <li class="extra"><a href="/notes/"${cur('/notes/')}><b>I want to read the thinking behind&nbsp;it.</b><span>Notes</span></a></li></ul></div></nav>`;
+};
 const writePage = (p, html) => {
-  const out = externalLinks(html).replace('</head>', `${EXT_CSS}\n</head>`)
+  const at = html.match(/<meta property="og:url" content="([^"]+)">/);
+  const canonical = at && !html.includes('rel="canonical"') ? `<link rel="canonical" href="${at[1]}">\n` : '';
+  const out = externalLinks(html).replace('</head>', `${canonical}${EXT_CSS}\n${MENU_CSS}\n</head>`)
+    .replace('<body>', () => `<body>\n${menuFor(at && at[1])}`)
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<style>([\s\S]*?)<\/style>/g,
              (_, css) => `<style>${css.replace(/\/\*[\s\S]*?\*\//g, '')}</style>`);
   fs.writeFileSync(p, out);
   return Buffer.byteLength(out);
 };
+
+const mailLine = `If you're working on this now, write and say what you're seeing in your organization, including where this
+         doesn't fit:
+         <a class="src" href="mailto:${EMAIL}?subject=Crinaro">${EMAIL}</a>.`;
+const linkRow = links => `<p class="links">${links.map(([h, t]) => `<a class="src" href="${h}">${t}</a>`)
+  .join(' <span class="sep">&middot;</span> ')}</p>`;
 
 const CLAIM = 'AI from higher ground.';
 const CLAIM_HTML = CLAIM.replace(/\. /, '.<br>');
@@ -104,14 +167,15 @@ const factoryRoles = factory.map(([n]) => `${/^[aeiou]/i.test(n) ? 'an' : 'a'} $
 
 const assets = [
   ['The AI-SDLC reference', 'Private',
-   'Delivery end to end on an agentic model, across teams rather than inside one: what gets asked for, how it is built, how you know it shipped. Worked into patterns another team can pick up. It has an agent team of its own, in a private project you cannot open, so that team is not set out here.'],
+   'How work gets delivered from end to end when agents do part of it, across teams rather than inside one. It covers what gets asked for, how it\'s built and how you know it shipped, worked into patterns another team can pick up. It has its own agent team, in a private project you can\'t open, so we don\'t describe that team here.'],
   ['This brand', 'Internal · eight agents',
-   'The page you are reading, the deck, the identity and the rules that govern them. One agent each for the claim, the voice, the render, the argument against, the contradictions with what is already published, the path a reader actually takes, whether the whole thing still says what its sources say, and whether it makes its case to the executives it is for.'],
+   'The page you\'re reading, the deck, the identity and the rules that govern them. There\'s one agent each for the claim, the voice, the look, the argument against, contradictions with what\'s already published, the path a reader takes, whether the whole thing still says what its sources say, and whether it makes its case to the executives it\'s for.'],
   ['The plugin marketplace', 'Public · installable',
-  'One of the places the AI-SDLC reference is tested, and the one in public. Plugins are ' +
-   'added as problems are worked through. So far: an agent team that helps whoever installs it ' +
-   'find their next opportunity, full-time or contract, and build their network; a plugin that ' +
-   'builds and publishes a personal site; and a connector for several mailboxes.',
+  'This is one of the places we test the AI-SDLC reference, and the one in public. We add plugins as we ' +
+   'work through problems. So far there\'s an agent team that helps whoever installs it find their next ' +
+   'opportunity, full-time or contract, and build their network. There\'s AI readiness, which follows one ' +
+   'customer request and reports who owns each step and where the gaps are. The others build and ' +
+   'publish a personal site, connect several mailboxes, and save architecture students time on production work.',
    'https://github.com/crinaro/marketplace', 'Read the marketplace'],
 ];
 
@@ -144,21 +208,21 @@ ${ROWS.map(([label, value, note, rising], i) => {
 </svg>`;
 
 const ANSWERS = [
-  'One team answerable for each part of the system, long after the current deadline.',
+  'One team that answers for each part of the system, long after the current deadline.',
   'One maintained source for how your systems work, written where an agent can read it. ' +
     'Without it, agents guess. <a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a>',
-  'The why, written down by whoever made the call, at the time it was made.',
-  'The team that owns it. Each request reaches that team, so what is broken gets fixed rather ' +
-    'than worked around.',
-  'A role you stand up and staff to design agents, check their work and keep improving them, ' +
-    'not work added to the side of someone\'s desk.',
+  'Whoever makes the call writes down why, at the time they make it.',
+  'The team that owns it. Each request goes to that team, so what\'s broken gets fixed instead of ' +
+    'worked around.',
+  'A role you set up and staff. It designs the agents, checks their work and keeps improving them, and it ' +
+    'isn\'t extra work on the side of someone\'s desk.',
 ];
 
 const stats = [
   ['44%', 'say AI is scaling across the enterprise, up from 38% a year earlier.',
    'Of those whose organizations use AI, p.&nbsp;5', SOAI],
-  ['45%', 'of finance AI projects with a clear result lost money. 42% made money.',
-   'Gartner, 160 finance leaders, early 2026, via CFO.com', CFO_GARTNER],
+  ['45%', 'of finance AI uses with a clear return lost money. 42% made money. For 57% of all uses, the return was&nbsp;unclear.',
+   '55% still reported a positive return overall. Gartner, 160 finance leaders, early 2026, via CFO.com', CFO_GARTNER],
   ['6%', 'attribute 5% or more of EBIT to AI, unchanged from a year earlier.',
    'And report significant value. McKinsey\'s AI high performers, p.&nbsp;17', SOAI],
   ['75%', 'of that 6% redesigned their process flows to reach 5% or more of EBIT.',
@@ -296,23 +360,23 @@ const SPELLED = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven',
 
 const LAYERS = [
   ['compute-and-isolation', 'Sandboxes for agents',
-   'An agent run gets a workspace that is not somebody\'s laptop, and two runs cannot see each other.',
-   'Every unattended run inherits one machine\'s credentials and state. This is the row that stops being optional first, because a scheduled job on a laptop stops when its owner takes leave and nothing reports that it stopped.'],
+   'Each agent run gets a workspace that isn\'t somebody\'s laptop, and two runs can\'t see each other.',
+   'Every unattended run inherits one machine\'s credentials and state. This row stops being optional first, because a scheduled job on a laptop stops when its owner takes leave, and nothing reports that it stopped.'],
   ['serving', 'Model hosting',
-   'You run a process that holds weights, or you have decided on purpose that you never will.',
-   'Nothing, if you buy inference and mean it. Empty is the correct state of this row for anyone who does.'],
+   'You run the models yourself, or you\'ve decided on purpose that you never will.',
+   'Nothing, if you buy access to models and mean to. If that\'s you, empty is the right answer on this row.'],
   ['gateway', 'Model access and routing',
-   'Changing which model answers is a configuration change rather than a code change.',
-   'Every switch becomes a code change in however many places call a model. One model and one consumer does not earn this row. A second of either does.'],
+   'You can change which model answers by changing a setting, without changing code.',
+   'Every switch becomes a code change in every place that calls a model. If you have one model and one thing using it, this row isn\'t worth it yet. A second of either makes it worth having.'],
   ['context-and-tools', 'Company knowledge for agents',
-   'An agent reaches your systems through a declared surface rather than through pasted text.',
-   'Nothing records what an agent was actually given, so when a run comes back wrong there is nothing to inspect and nothing to change except the next prompt.'],
+   'An agent reaches your systems through a connection you\'ve defined, and nobody has to paste text in.',
+   'Nothing records what an agent was actually given. When a run comes back wrong, there\'s nothing to inspect and nothing to change except the next prompt.'],
   ['orchestration', 'Agent frameworks and runtimes',
-   'A sequence that dies halfway resumes rather than restarts.',
-   'Long work is only as reliable as the machine it started on. This row earns its place once a run is long enough that starting it again is expensive, and before that it is easy to buy too early.'],
+   'When a long run dies halfway, it picks up where it left off.',
+   'Long work is only as reliable as the machine it started on. This row earns its place once a run is long enough that starting it again is expensive. Before that, it\'s easy to buy too early.'],
   ['interface', 'Coding agents and assistants',
    'Nobody has to read a log to know what an agent did.',
-   'You cannot tell a working agent team from a stuck one without going and asking the person running it.'],
+   'You can\'t tell a working agent team from a stuck one without going and asking the person running it.'],
 ];
 
 const NOTE_SCOPE = {
@@ -325,11 +389,11 @@ const NOTE_SCOPE = {
               'whether you can hand that team a specification at all, and a team you can only ' +
               'prompt gives you nothing to test the answer against.',
   gist: [
-    'In an estate other teams already own, a change that crosses their systems cannot be ' +
-      'specified by one team alone: the spec would describe things it does not own. A team scoped to ' +
+    'In an estate other teams already own, a change that crosses their systems can\'t be ' +
+      'specified by one team alone: the spec would describe things it doesn\'t own. A team scoped to ' +
       'something it owns can be handed a spec.',
-    'That is not a matter of taste. A prompt is a conversation, and the answer can differ every ' +
-      'time it is run, with nothing to check the difference against. Systems a business depends ' +
+    'That\'s not a matter of taste. A prompt is a conversation, and the answer can differ every ' +
+      'time it\'s run, with nothing to check the difference against. Systems a business depends ' +
       'on need the same request to land somewhere you can test.',
   ],
   body: `
@@ -340,21 +404,19 @@ const NOTE_SCOPE = {
    people to get something from another group of people.</p>
 
 <p>That argument assumed a person on each end. The receiving team could be told roughly what was
-   wanted and work the rest out, because working the rest out is what people do. It is why the
-   handoff was expensive, and it is also why it was survivable.</p>
+   wanted and work the rest out, because working the rest out is what people do. It's why the
+   handoff was expensive, and it's also why it was survivable.</p>
 
 <h3>What an agent team can be given</h3>
 
 <p>An agent team is scoped to what it can be pointed at, and the question is whether that scope has
    an edge. A team whose remit is everything a request might touch has nothing to write a
-   specification against. Not because breaking the request into parts is impossible: people do it
-   every day. Because there is no reason to. A team that owns the whole surface can always absorb
+   specification against. It's possible to break the request into parts, and people do it every day. There's just no reason to. A team that owns the whole surface can always absorb
    the work, so the decomposition happens only when a boundary makes it happen. What gets handed
    over instead is a description of intent, refined by asking again.</p>
 
-<p>This is not an argument about vertical against horizontal. A team aligned to a stream of work,
-   owning one bounded context end to end, has an edge and passes the same test. The failing case is
-   not a slice through the stack. It is a remit with no boundary anywhere in it.</p>
+<p>This isn't an argument about vertical against horizontal. A team aligned to a stream of work,
+   owning one bounded context end to end, has an edge and passes the same test. The case that fails is a remit with no boundary anywhere in it.</p>
 
 <p>A team scoped to something it owns has a request with an edge. It can be written down, against a
    contract, and handed over.</p>
@@ -384,59 +446,56 @@ const NOTE_SCOPE = {
   <text x="500" y="284" text-anchor="middle" fill="#5B6E80" font-family="'Helvetica Neue',Helvetica,Arial,system-ui,sans-serif" font-size="12.5">The difference is not speed. It is whether there is anything to check the second run against.</text>
 </svg></div>
 
-<h3>Why that is not a preference</h3>
+<h3>Why that's not a preference</h3>
 
-<p>Prompting is the right way to explore, and it is where the work starts. What it does not give
+<p>Prompting is the right way to explore, and it's where the work starts. What it doesn't give
    you is a result you can check. Ask a second time and you get a second answer, as reasonable as the
    first and different from it, and nothing in the exchange tells you which one to keep.</p>
 
 <p>Runs vary for reasons that have nothing to do with scope. The model moves under a stable name,
-   sampling is not deterministic, and the same request can be served differently depending on what
-   else the machine is doing. Drawing a boundary does not fix any of that, and a note on this site
+   sampling isn't deterministic, and the same request can be served differently depending on what
+   else the machine is doing. Drawing a boundary doesn't fix any of that, and a note on this site
    already says so: the method in <a href="/notes/prompting-to-specifying/">the piece on
    specifying</a> starts by running two identical arms, which is only worth doing because two
    identical arms differ.</p>
 
-<p>So the claim here is not that a specification produces the same output twice. It does not. The
-   claim is narrower and more useful: a bounded request constrains the space an answer can land in,
+<p>A specification won't produce the same output twice, and I'm not claiming it does. The claim is narrower and more useful: a bounded request constrains the space an answer can land in,
    and a constrained space is what makes a test mean something. A contract can be replayed against
    whatever came back. Intent cannot.</p>
 
-<p>Variation is fine while you are exploring. It is not fine in a system a business runs on.
+<p>Variation is fine while you're exploring. It's not fine in a system a business runs on.
    Enterprise systems earn their keep by being
    predictable: the same input produces the same behavior, a release does what the last release
    did except where it was meant to change, and a customer relying on it can plan around it. That
-   is what quality means at that scale, and it is built out of repeatability rather than out of any
+   is what quality means at that scale, and it's built out of repeatability rather than out of any
    single good answer.</p>
 
 <p>So the question of how you scope a team stopped being an organizational preference and became a
-   question about whether your delivery is repeatable. Not how fast the team is. Whether the same
-   request lands somewhere you can test, every time it is run.</p>
+   question about whether your delivery is repeatable. What matters is whether the same request lands somewhere you can test, every time you run it.</p>
 
-<h3>The objection, and why it does not hold</h3>
+<h3>The objection, and why it doesn't hold</h3>
 
-<p>The obvious answer is that a party who does not own something cannot write a good specification
+<p>The obvious answer is that a party who doesn't own something can't write a good specification
    for it: it will miss the invariants, the failure modes and the couplings that only the owner
-   knows, so the work satisfies the request and does not work. If that were disqualifying,
+   knows, so the work satisfies the request and doesn't work. If that were disqualifying,
    contract-first development would never work, and it does.</p>
 
 <p>But it works for a reason worth being precise about, because the reason is the answer to the
    objection. A contract is agreed by both parties and then verified against the real thing, every
-   build. The requester writes what it needs; the owner says whether that is what the component
-   does; the test replays it. Nobody in that practice believes a specification thrown over a wall
+   build. The requester writes what it needs, the owner says whether that's what the component does, and the test replays it. Nobody in that practice believes a specification thrown over a wall
    is sufficient, and nothing here should be read as proposing one. A contract never fully
-   describes behavior either. Somebody ends up depending on something it did not promise,
+   describes behavior either. Somebody ends up depending on something it didn't promise,
    which is an argument for the owner being in the loop rather than against writing it down.</p>
 
 <p>When a specification is wrong, the cause can sit upstream of the team receiving it, in
-   analysis that was not done. That was true before agents. What has changed is the cost of being
+   analysis that wasn't done. That was true before agents. What has changed is the cost of being
    wrong: the turnaround is hours, so a specification that missed something gets corrected and
    re-run rather than absorbed into a release nobody wants to reopen. The argument for keeping the
-   work inside one team was that going outside it was slow. That is the part that moved, and it is
+   work inside one team was that going outside it was slow. That's the part that moved, and it is
    worth saying that it moved for the writing rather than for the agreeing. Getting another team to
    care is the same problem it always was.</p>
 
-<p>And the specification is not overhead you pay for the privilege of splitting the work. The team
+<p>And the specification isn't overhead you pay for the privilege of splitting the work. The team
    receiving it has to update what its component says about itself, and the specification is what
    that update is written from. A request that never got written down leaves nothing behind for the
    next one to read.</p>
@@ -447,14 +506,14 @@ const NOTE_SCOPE = {
    most of why arguments between delivery frameworks talk past each other. Two people can agree
    completely about features and disagree entirely about what a feature is.</p>
 
-<p>So the unit here is defined by a test rather than by a word. It is whatever satisfies two
+<p>So the unit here is defined by a test rather than by a word. It's whatever satisfies two
    conditions at once: one team can own what it says about itself, and a specification can be
-   written against it without describing anything else. If those hold, the name does not matter. If
-   they do not hold, no name will fix it.</p>
+   written against it without describing anything else. If those hold, the name doesn't matter. If
+   they don't hold, no name will fix it.</p>
 
-<p><b>What is not known.</b> That a bounded request produces output which varies less, or varies
+<p><b>What isn't known.</b> That a bounded request produces output which varies less, or varies
    more usefully, than an unbounded one is stated here as a mechanism and not as a measurement.
-   Nothing here has run the comparison. It is a real experiment: the same request given to a
+   Nothing here has run the comparison. It's a real experiment: the same request given to a
    broadly scoped team and to a narrowly scoped one, several times each, with the runs compared to
    each other rather than to a target. Until somebody does that, the honest version of this note is
    that the bounded request is the one you can write a test for, which is a claim about what is
@@ -497,8 +556,8 @@ const NOTE_COUNT = {
               'places over time. This is how you would know, and the number the argument most naturally suggests is the ' +
               'wrong one.',
   gist: [
-    'The number a leader already has is what maintenance and critical defects cost. It is what ' +
-      'makes somebody ask the question, and it cannot answer it, because scale and age and ' +
+    'The number a leader already has is what maintenance and critical defects cost. It\'s what ' +
+      'makes somebody ask the question, and it can\'t answer it, because scale and age and ' +
       'regulation explain it just as well.',
     'The number that can answer is how many changes the system needs for one functional change. ' +
       'It only works with a distinction attached: three edits composing one behavior is fine, and ' +
@@ -506,31 +565,29 @@ const NOTE_COUNT = {
   ],
   body: `
 <p>The home page states the measure and stops there: if your agent teams are working, the number of systems you have to change to deliver one thing the business asked for goes down. This is what sits behind it, and the first thing it needs is a distinction: the places that
-   count are the ones somebody has to keep in agreement by hand. What follows is not a measurement.
-   It is the pair of numbers that would tell you whether the agent teams are working.</p>
+   count are the ones somebody has to keep in agreement by hand. What follows is the pair of numbers that would tell you whether the agent teams are working. Neither one is measured here.</p>
 
 <h3>The number that makes somebody ask</h3>
 
 <p>What a company has to spend on maintenance and on critical customer defects is already on
    somebody's desk. Nobody has to be persuaded it matters, and when it climbs the explanation is
-   rarely to hand. That is its whole strength.</p>
+   rarely to hand. That's its whole strength.</p>
 
 <p>It can also be explained by scale, by age, by regulation, and by having more customers than
-   last year. So on its own it cannot be attributed to duplicated work, and reading a rising
-   maintenance line as evidence of it is picking one explanation from several that fit. The lagging number
-   is what makes somebody ask. It is not what answers.</p>
+   last year. So on its own it can't be attributed to duplicated work, and reading a rising
+   maintenance line as evidence of it is picking one explanation from several that fit. The lagging number makes somebody ask, but it can't answer.</p>
 
 <h3>The number that can answer</h3>
 
 <p>The instrument is <b>how many changes have to be made in the system for the same functional
    change.</b> One behavior, asked for once. Count where it has to land, and note who owns each
-   place, because three edits inside one team's remit is not the same cost as three across three
+   place, because three edits inside one team's remit isn't the same cost as three across three
    backlogs.</p>
 
-<p><b>That is deliberately not a count of repositories</b>, and the reason matters more than the
+<p><b>That's deliberately not a count of repositories</b>, and the reason matters more than the
    instrument. The same estate arrives at the same repository count by several different routes,
    and creating something new can be the correct call even where ownership is exactly right.
-   It is the count the argument seems to suggest, and the first one to reject. A repository count
+   It's the count the argument seems to suggest, and the first one to reject. A repository count
    answers a question nobody asked, and answers it confidently.</p>
 
 <h3>The distinction that makes it an instrument rather than a complaint</h3>
@@ -565,7 +622,7 @@ const NOTE_COUNT = {
    decision has been worked out separately in four places is <b>duplicated work</b>, and four is the
    cost.</p>
 
-<p><b>The test is not how many places. It is whether they have to be kept in agreement by hand.</b>
+<p><b>The test is whether those places have to be kept in agreement by hand, however many there are.</b>
    A rule written down once and enforced at three layers because each layer has a different job
    costs nothing when it changes, and validating in a browser and again in a service is exactly
    that: not waste, and not one thing done three times. Four teams that each arrived at their own
@@ -581,8 +638,8 @@ const NOTE_COUNT = {
 <p>The judgment the instrument needs is already being made. A team breaking a request down knows,
    at the moment it does so, which of the items in front of it are the same work repeated. That is
    narrower than knowing what already exists somewhere else in the estate, which nothing in the
-   process is looking at and which is a different problem. It is still the judgment this needs, and
-   nothing on the artifact has anywhere to put it, so it is made and thrown away.</p>
+   process is looking at and which is a different problem. It's still the judgment this needs, and
+   nothing on the artifact has anywhere to put it, so it's made and thrown away.</p>
 
 <p><b>One field on a decomposition record is the whole instrument.</b> Not a program, not a
    dashboard, not a new practice. A place to write down something somebody already knows.</p>
@@ -591,31 +648,30 @@ const NOTE_COUNT = {
    team built its own copy rather than going to ask another team to change something, which makes it
    a confession written by the person confessing. Attach it to a review, or carry it up as a team
    target, and distributed becomes the answer to every question. The number goes flat and the
-   duplication continues underneath it. It is worth reading across an estate, by somebody who is not
-   deciding anybody's year, and it is worth nothing as a target.</p>
+   duplication continues underneath it. It's worth reading across an estate, by somebody who is not
+   deciding anybody's year, and it's worth nothing as a target.</p>
 
-<p>It also assumes there is a decomposition record at all.
+<p>It also assumes there's a decomposition record at all.
    <a href="/notes/the-last-hop/">The note on the last hop</a> argues that some teams minimized documentation wherever they were allowed to, and that the breakdown
-   historically lived in an engineer's head. Where that is still true this is not cheap. That agents
-   need it written down at all is the first reason to start; this is the second.</p>
+   historically lived in an engineer's head. Where that's still true this isn't cheap. That agents need it written down at all is the first reason to start, and this is the second.</p>
 
 <p>Version control can tell you what changed together, afterwards, with nobody filling in anything.
-   That is worth having and it is a different instrument: it records what did change together and
-   cannot tell you whether it should have. This one is filled in before the work, by the only people
+   That's worth having and it's a different instrument: it records what did change together and
+   can't tell you whether it should have. This one is filled in before the work, by the only people
    in a position to know.</p>
 
-<h3>Two shapes, and I am not going to tell you which arrives first</h3>
+<h3>Two shapes, and I'm not going to tell you which arrives first</h3>
 
-<p>Several services implementing the same behavior is one shape, and it is visible from inside
-   engineering. Several end-user systems needing the same change is the other, and it is visible
+<p>Several services implementing the same behavior is one shape, and it's visible from inside
+   engineering. Several end-user systems needing the same change is the other, and it's visible
    from outside, because watching one feature ship three times needs no access to any code.</p>
 
-<p>Which of the two gets noticed first is not something anybody here has counted. It reads as
+<p>Which of the two gets noticed first isn't something anybody here has counted. It reads as
    though it has an obvious answer, which is exactly what a frequency claim looks like before
    somebody checks it.</p>
 
-<p><b>What is not known.</b> Both numbers together would show whether the agent teams are working. <b>Neither shows what
-   that is worth.</b> There is no cost model
+<p><b>What isn't known.</b> Both numbers together would show whether the agent teams are working. <b>Neither shows what
+   that's worth.</b> There's no cost model
    behind any of this, so this says what to watch and prices none of it. And the outcome itself
    remains unmeasured: the instrument is what would test the claim, not evidence that it
    holds.</p>
@@ -657,7 +713,7 @@ const CSS = `${FONTS}
   .eyebrow { font-family:var(--mono); font-size:.7rem; letter-spacing:.2em;
              text-transform:uppercase; color:var(--muted); margin:0; }
 
-  section { padding:5.5rem 0; border-top:1px solid var(--hair); }
+  section { padding:3.6rem 0; border-top:1px solid var(--hair); }
   .stack { display:flex; flex-direction:column; gap:1.1rem; }
   .head { display:flex; flex-direction:column; gap:.75rem; margin-bottom:2.6rem; }
   .head:last-child { margin-bottom:0; }
@@ -724,8 +780,17 @@ const CSS = `${FONTS}
   .onpage .next a:hover { color:var(--green); }
   section[id] { scroll-margin-top:1rem; }
 
-  #where-you-are .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
-  #where-you-are .stat b { color:var(--green); }
+  .pick .links { margin-top:auto; padding-top:.5rem; }
+  .pick .links .src { white-space:normal; }
+  .pair { display:grid; grid-template-columns:1fr; gap:.9rem; padding:1.5rem 0; border-top:2px solid var(--rgreen); }
+  @media (min-width:52rem) { .pair { grid-template-columns:12rem minmax(0,1fr) minmax(0,1fr); gap:2rem; } }
+  .pair h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
+  .pair .eyebrow { color:var(--green); font-weight:700; margin-bottom:.4rem; }
+  .pair .links { margin-top:.6rem; }
+  .pair .links .src { white-space:normal; }
+  .lbl2 { font-weight:700; color:var(--ink); }
+  #evidence .stat { border-top:2px solid var(--rgreen); padding-top:1.1rem; }
+  #evidence .stat b { color:var(--green); }
   #building .tools { gap:1.4rem; }
   #building .tools .col { background:var(--ground); border-left:4px solid var(--green);
                           padding:1.5rem 1.3rem 1.4rem; }
@@ -735,6 +800,8 @@ const CSS = `${FONTS}
   #building .tools h3 { font-family:var(--head); font-weight:500; font-size:1.2rem; }
   .asks { display:grid; grid-template-columns:1fr; gap:1.4rem; }
   @media (min-width:56rem) { .asks { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6rem; } }
+  .paper .asks > div { background:#FFFFFF; border-top-color:var(--green); }
+  .paper .asks .eyebrow { color:var(--green); }
   .asks > div { display:flex; flex-direction:column; gap:.7rem; background:var(--navy-2);
                 border-top:2px solid var(--rgreen); padding:1.5rem 1.4rem 1.6rem; }
   .asks .eyebrow { color:#FFFFFF; font-weight:700; }
@@ -742,6 +809,45 @@ const CSS = `${FONTS}
   .asks .links .src { white-space:normal; }
   #building .tools .links { display:flex; flex-direction:column; align-items:flex-start; gap:.5rem; }
   #building .tools .links .sep { display:none; }
+  .hero .brandrow { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  .hero:has(.brandrow) .wrap { padding-top:2.4rem; padding-bottom:.6rem; }
+  .hero .brandrow svg { max-width:15rem; }
+  .hero .brandrow h1 { font-size:1.5rem; margin:0 0 .4rem; }
+  .hero .brandrow p { font-size:1rem; margin:0; }
+  @media (min-width:52rem) { .hero .brandrow { grid-template-columns:15rem 1fr; gap:2.6rem; align-items:center; } }
+    .hero:has(.brandrow) + main .shock { border-top:0; margin-top:-2px; position:relative; }
+  .shock { padding-top:3rem; }
+  .shock h2 { font-size:clamp(2.1rem,5vw,3.5rem); line-height:1.1; max-width:18ch; }
+  .shock .big { display:grid; grid-template-columns:1fr; gap:.6rem; margin-top:2.2rem; height:auto; }
+  @media (min-width:52rem) { .shock .big { grid-template-columns:auto 1fr; gap:2.4rem; align-items:center; } }
+  #evidence .big { border-top:0; padding-top:0; }
+  #evidence .big b { font-size:clamp(6rem,15vw,11rem); line-height:.9; color:#FFFFFF; }
+  #evidence .big p { font-size:clamp(1.3rem,2.4vw,1.8rem); line-height:1.35; color:#FFFFFF; max-width:24ch; margin:0; font-family:var(--head); }
+  .shock .stat p { color:#FFFFFF; }
+  #evidence.shock .stats .stat b { color:var(--rgreen); }
+  .shock .stat .base a, .shock .src-note { color:var(--rblue); border-color:rgba(147,184,212,.45); }
+  .shock .stat .base a:hover { color:#FFFFFF; }
+  .shock .src-note { font-size:.85rem; margin-top:1.6rem; max-width:none; }
+  @media (min-width:52rem) { .shock .three-up { grid-template-columns:repeat(3,1fr); } }
+  .angles { display:grid; grid-template-columns:1fr; gap:1.2rem; }
+  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col:nth-child(-n+2) { grid-column:span 3; } }
+  .angles .col { display:flex; flex-direction:column; gap:.6rem; background:#FFFFFF; border-left:4px solid var(--green); padding:1.5rem 1.6rem; }
+  .angles .eyebrow { color:var(--green); font-weight:700; margin:0; }
+  .angles h3 { font-family:var(--head); font-weight:500; font-size:1.25rem; line-height:1.35; text-wrap:balance; }
+  .angles .col p { margin:0; }
+  .angles .links { margin-top:auto; padding-top:.4rem; }
+        .steps .step.panel { margin-top:1rem; padding-top:1.4rem; padding-bottom:1.4rem; }
+  .steps .sides { display:grid; grid-template-columns:1fr; gap:.7rem; }
+    .steps .step .sides p + p { margin-top:0; }
+  .steps .step .sides p + p + p { grid-column:1 / -1; margin-top:.4rem; }
+  @media (min-width:60rem) {
+    .steps .sides { grid-template-columns:1fr 1fr; gap:2.2rem; }
+    #steps .steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    #steps .steps .step.panel { margin-top:0; }
+  }
+  .pair { padding:1.1rem 0; }
+  section:not(.band):not(.paper) .asks > div { background:var(--ground); border-top-color:var(--green); }
+  section:not(.band) .asks .eyebrow { color:var(--green); }
   .closer { margin-top:2.6rem; }
   .closer p { color:#FFFFFF; font-size:1.08rem; }
 
@@ -897,28 +1003,25 @@ const NOTE = {
   date: '2026-08-20',
   dateHuman: '20 August 2026',
   standfirst: 'Nobody ever decided to build the same component five times. Projects have goals, ' +
-              'and maintaining the platform is not one of them, so the system ends up being ' +
+              'and maintaining the platform isn\'t one of them, so the system ends up being ' +
               'whatever the projects left behind.',
   gist: [
-    'Deliver the project, or look after the system. The conflict is old, and it resolves the ' +
-      'same way, because the project has a goal and a date and the system has neither.',
-    'Agents do not resolve it by themselves. Every agent team is scoped to a component, so an ' +
+    'Deliver the project, or look after the system. The conflict is old, and it goes the same way each time, because the project has a goal and a date and the system has neither.',
+    'Agents don\'t resolve it by themselves. Every agent team is scoped to a component, so an ' +
       'organization that never settled who owns what has taken the brake off rather than slowed ' +
       'anything down.',
   ],
   body: `
-<p>The question gets asked two years on, and it always has that shape. It is worth
-   understanding where it comes from, because it is not incompetence and nobody ever decided it. In
+<p>The question gets asked two years on, and it always has that shape. It's worth understanding where it comes from, because nobody was incompetent and nobody ever decided it. In
    my career it has come from two places, projects and acquisitions. Both leave the same shape behind, and this note follows the
    project.</p>
 
-<p>We had projects, and a project has a goal. It is funded to deliver that goal, it is measured on
-   that goal, and maintaining the platform underneath is not on the list. That is not a criticism of
-   projects. It is what a project is for.</p>
+<p>We had projects, and a project has a goal. It's funded to deliver that goal, it's measured on
+   that goal, and maintaining the platform underneath isn't on the list. I'm not criticizing projects. That's what a project is for.</p>
 
 <p>So the project defines the system it needs in order to reach its goal, the team stands that
    system up, and when the project ends the team is left owning the whole of what it touched,
-   because that is what got defined. Run another one next year, with a different goal and a
+   because that's what got defined. Run another one next year, with a different goal and a
    different team, and you have two.</p>
 
 <div class="flow"><svg viewBox="0 0 1000 336" role="img"
@@ -950,7 +1053,7 @@ const NOTE = {
 
 <p>Each of those was a reasonable decision. Every project was right locally. Nothing in the process
    was capable of noticing that the thing being asked for already existed somewhere else, because
-   nothing in the process was looking at the whole. That is Conway's law read as a diagnostic rather
+   nothing in the process was looking at the whole. That's Conway's law read as a diagnostic rather
    than as advice: the duplicates are the communication structure of the teams, made visible.</p>
 
 <h2>The correction sits above team design</h2>
@@ -963,20 +1066,20 @@ const NOTE = {
 <p>A cadence still carries the communication across the organization, and it has to hold. But it is
    not what decides this. What the teams inside it are aligned to is.</p>
 
-<h2>What agents change, and it is not what people expect</h2>
+<h2>What agents change, and it's not what people expect</h2>
 
-<p>This is the part I would not treat as history. Agents do not fix an ownership model and they do
+<p>This is the part I wouldn't treat as history. Agents don't fix an ownership model and they do
    not break one. They amplify whichever one you already have, so the question is only ever which
    one that is.</p>
 
-<p>And the amplification is not even-handed, which is the part worth sitting with. A team that needs
+<p>And they don't amplify everything evenly, which is the part worth sitting with. A team that needs
    a component changed has two ways to get it. Ask the team that owns it, or build its own. Both
    just got cheaper to do. Only the first still ends in front of somebody who can say no, because
    the review standing between a team and its own second copy sits inside the team that wants it,
    run by the people taking the cheaper option today rather than by whoever carries the bill later.</p>
 
 <p>So what was holding the estate's shape was never only the architecture. It was partly how much
-   any one project could afford to build for itself, and that is the part agents relax. The
+   any one project could afford to build for itself, and that's the part agents relax. The
    conditions that produced five user APIs are unchanged. What has changed is how quickly they can
    produce the next five, and nothing in that mechanism prefers a good ownership model to a bad
    one.</p>
@@ -992,15 +1095,13 @@ const NOTE = {
 <p>One question, asked at the organization level rather than the team level. Does it make sense for
    this system to have more than one of these?</p>
 
-<p>If the answer is yes, there is no issue and nothing should block. Bounded contexts are a
-   perfectly good yes, and forcing one canonical model is its own well-documented mistake. If the
-   answer is no, the duplicate is not the problem. It is where the problem became visible. What I
+<p>If the answer is yes, there's no issue and nothing should block. Bounded contexts are a
+   perfectly good yes, and forcing one canonical model is its own well-documented mistake. If the answer is no, the duplicate only shows you where the problem became visible. What I
    object to is the case where nobody asked.</p>
 
-<p>One thing this does not do, and it matters more than it looks. Getting ownership right contains
+<p>One thing this doesn't do, and it matters more than it looks. Getting ownership right contains
    the problem: it stops the sixth user API being created without anybody deciding to. It does not
-   remove the five you already have. That is remediation, it is its own funded work, and it will not
-   happen inside the project that noticed it, because that project has a goal and this is not it.
+   remove the five you already have. That's remediation, and it's its own funded work. It won't happen inside the project that noticed it, because that project has a goal and this isn't it.
    Anybody telling you the alignment fixes what you already built is selling you something.</p>
 `,
 };
@@ -1009,7 +1110,7 @@ const NOTE_HOP = {
   slug: 'the-last-hop',
   series: 'ownership',
   part: 2,
-  next: ['shared-skills', 'A shared skill does not drive consistency across distributed ownership',
+  next: ['shared-skills', 'A shared skill doesn\'t drive consistency across distributed ownership',
          'Decomposition gets the work to the right teams. It does nothing about several teams ' +
          'inside one layer, which is the last piece.'],
   title: 'The last hop nobody wrote down',
@@ -1032,12 +1133,11 @@ const NOTE_HOP = {
    varied by team.</p>
 
 <p>Some broke it down and recorded it. Others minimized documentation wherever they
-   were allowed to. Not out of carelessness: the engineers understood the system well enough to
-   execute without being told, and writing it down bought them nothing at the time. The bridge from
+   were allowed to. They weren't careless. The engineers understood the system well enough to execute without being told, and writing it down bought them nothing at the time. The bridge from
    the outcome to the components that implement it was real work, done reliably, and invisible.</p>
 
-<p>An agent can read the code. What it cannot read is who owns the next component, or whether
-   another team already has a version of it, because that is not in the code it is reading. Nothing fills
+<p>An agent can read the code. What it can't read is who owns the next component, or whether
+   another team already has a version of it, because that's not in the code it's reading. Nothing fills
    the gap between “build the API” and the specific changes in the specific components, so the work has to be broken down to the teams that maintain
    those components, explicitly, in a way it never had to be before.</p>
 
@@ -1102,21 +1202,18 @@ const NOTE_HOP = {
    organizations handed the same capability will staff it differently and both can be right.
    Deciding team structure from the shape of the backlog means reading the wrong document.</p>
 
-<p>None of those four can write the others on their own. The facade team cannot specify a domain service it does
-   not own, and no domain team can see the whole path. Being wrong about the cut does not surface as
-   a bad specification. It surfaces as four teams delivering exactly what they were asked for and a
-   capability that does not work.</p>
+<p>None of those four can write the others on their own. The facade team can't specify a domain service it does
+   not own, and no domain team can see the whole path. If you get the cut wrong, you won't see it as a bad specification. You'll see four teams deliver exactly what they were asked for, and a capability that doesn't work.</p>
 
-<h2>What that is worth, and to whom</h2>
+<h2>What that's worth, and to whom</h2>
 
 <p>The teams that already had the discipline start ahead. Writing down the breakdown for each
-   request read as overhead for years, and it is now the input. That is an uncomfortable thing to tell a team that has been running lean
+   request read as overhead for years, and it's now the input. That's an uncomfortable thing to tell a team that has been running lean
    on it.</p>
 
-<p>It also changes what skipping it costs. Generation is cheap now, so a team that is not
-   aligned to the components it touches still produces the work. It just produces it
-   in places nobody is answerable for. That used to be limited by how much a team could write by
-   hand, and it is not limited by that any more.</p>
+<p>It also changes what skipping it costs. Generation is cheap now, so a team that's not
+   aligned to the components it touches still produces the work. It just produces it in places nobody answers for. That used to be limited by how much a team could write by
+   hand, and it's not limited by that any more.</p>
 `,
 };
 
@@ -1129,13 +1226,13 @@ const NOTE_SKILL = {
   date: '2026-08-25',
   dateHuman: '25 August 2026',
   standfirst: 'Standards, review boards and reference implementations all degraded the same way: ' +
-              'each team read them differently. A shared skill removes the re-reading. It does not ' +
+              'each team read them differently. A shared skill removes the re-reading. It doesn\'t ' +
               'remove the interpretation.',
   gist: [
     'One layer is often several teams. Four API teams now means four agent teams producing API ' +
       'code, and nothing in the decomposition makes their output agree.',
-    'Publishing the convention once is a real advance and it is the distribution half. Linters ' +
-      'check the shape of what each team produced. I have not seen anything that checks the judgment.',
+    'Publishing the convention once is a real advance and it\'s the distribution half. Linters ' +
+      'check the shape of what each team produced. I haven\'t seen anything that checks the judgment.',
   ],
   body: `
 <p>Aligning teams to components handles a request that spans components. It does nothing about
@@ -1148,7 +1245,7 @@ const NOTE_SKILL = {
 
 <p>A shared skill looks like it fixes that, and it half does. Publish the convention once, install
    it everywhere, and the same instruction is executing in every team rather than a document each
-   team interprets. That is real, and it removes the step where a human re-reads a standard once per
+   team interprets. That's real, and it removes the step where a human re-reads a standard once per
    team.</p>
 
 <div class="flow"><svg viewBox="0 0 1000 356" role="img"
@@ -1195,13 +1292,13 @@ const NOTE_SKILL = {
   <text x="556" y="340" text-anchor="middle" fill="#0B2545" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" letter-spacing="1.2">THE FILE IS THE SAME. THE WORK IS NOT.</text>
 </svg></div>
 
-<p>What it does not do on its own is make the output consistent. The instruction is executed by a model, once
+<p>What it doesn't do on its own is make the output consistent. The instruction is executed by a model, once
    per team, against a different codebase with a different existing shape, so conforming installs
-   can still produce divergent work while every report reads clean, because what is being compared
+   can still produce divergent work while every report reads clean, because what's being compared
    is the file rather than what the file produced. <b>A shared skill is a consistency mechanism. Across teams that each own
-   their share of one layer, it does not drive consistency on its own.</b></p>
+   their share of one layer, it doesn't drive consistency on its own.</b></p>
 
-<p>Interpretation did not leave the system when the standard became a shared file. It moved
+<p>Interpretation didn't leave the system when the standard became a shared file. It moved
    somewhere less observable. A human who reads a standard differently argues about it in review. A
    model that reads it differently ships work that conforms in appearance.</p>
 
@@ -1210,8 +1307,7 @@ const NOTE_SKILL = {
    guidelines with a linter that checks an API definition against them, and architecture fitness
    functions do the same for structure. They catch the shape: paths, naming, status codes. They do
    not catch the judgment a skill now carries, such as how errors are handled or what a field
-   means. With ownership spread across teams, that is where the work can diverge, and a check
-   for it is what I have not seen built.</p>
+   means. With ownership spread across teams, that's where the work can diverge, and a check for it is what I haven't seen built.</p>
 `,
 };
 
@@ -1225,12 +1321,12 @@ const NOTE_BOUNDARY = {
   date: '2026-08-24',
   dateHuman: '24 August 2026',
   standfirst: 'One public repository used to be fine. With agent teams, the thing that says how ' +
-              'your engineers work is an artifact for the first time, and I would not expect most ' +
+              'your engineers work is an artifact for the first time, and I wouldn\'t expect most ' +
               'teams to want it published alongside the product.',
   gist: [
     'You used to coach engineers in review comments and design meetings. None of it could be ' +
       'published, because none of it was a thing you could publish.',
-    'Now it is a directory. So for the first time you have to decide whether it goes out with the ' +
+    'Now it\'s a directory. So for the first time you have to decide whether it goes out with the ' +
       'product, and I would expect most teams to decide it does not.',
   ],
   body: `
@@ -1241,33 +1337,28 @@ const NOTE_BOUNDARY = {
 <h2>What agent teams add that was never there before</h2>
 
 <p>An agent team is a set of definitions. Which agent owns what, how each one behaves, what it
-   refuses, what it hands back and to whom. Written down, versioned, reviewed. That is not
-   documentation about your engineering practice. It <em>is</em> your engineering practice, in the
+   refuses, what it hands back and to whom. It's written down, versioned and reviewed. <b>It is your engineering practice</b>, in the
    only form it has ever existed in outside somebody's head.</p>
 
 <p>Think about what your engineers are actually doing now. They used to be coached, and now they are
    doing the coaching, through configuration. Same job, and a different medium: instead of telling a
-   colleague what good looks like on this team, they are writing it down where an agent will act on
+   colleague what good looks like on this team, they're writing it down where an agent will act on
    it every time rather than once.</p>
 
-<p>That coaching used to be unpublishable, and not because anybody was hiding it. It was not a
-   thing. It lived in a review comment, in what a senior engineer said in a design meeting, in the
+<p>That coaching used to be unpublishable, and nobody was hiding it. It lived in a review comment, in what a senior engineer said in a design meeting, in the
    standard everyone on the team knew and nobody had typed. There was no file, so there was no
    question about where the file went.</p>
 
-<p>Now there is a file, and a file has to be somewhere. For the first time you have to decide
+<p>Now there's a file, and a file has to be somewhere. For the first time you have to decide
    whether how your team works ships alongside what your team built.</p>
 
 <h2>I would keep it private, and I think most teams will</h2>
 
-<p>Not because there is anything embarrassing in it. Because it is the accumulated judgment of your
-   team about how work should be done, it is the thing that decides whether the output is any good,
-   and it is now copyable in a way it never was when it lived in people. A user installing your
-   product needs the product. They do not need the roster, the decisions behind it, or the
+<p>There's nothing embarrassing in it. But it's the accumulated judgment of your team about how work should be done, and it decides whether the output is any good. Now it can be copied in a way it never could when it lived in people. A user installing your
+   product needs the product. They don't need the roster, the decisions behind it, or the
    half-finished argument about what an agent should refuse.</p>
 
-<p>So: a private repository where the team and its definitions live, a public one that is what a
-   user installs, and a publish step between them.</p>
+<p>So: a private repository where the team and its definitions live, a public one that is what a user installs, and a publish step between them.</p>
 
 <h2>Publishing is a filter, not a branch</h2>
 
@@ -1312,7 +1403,7 @@ const NOTE_BOUNDARY = {
 </svg></div>
 
 <p>Which answers a problem people meet the hard way, by never creating it. A repository keeps
-   every blob it has ever held, so deleting a file at the head does not remove the version you
+   every blob it has ever held, so deleting a file at the head doesn't remove the version you
    deleted. Publishing a tree means the public repository never held it. Not "no longer holds".
    Never held. That also rules out the arrangement that looks safest and is not, a private branch
    and a public branch in one repository: branches share a single object store, so a blob committed
@@ -1340,7 +1431,7 @@ const NOTE_CROSSING = {
   gist: [
     'A report arrives where somebody found the problem. The team that can fix it works somewhere ' +
       'else, and the fix has to arrive back as a release.',
-    'Every arrow across that boundary crosses a trust domain, and the two directions are not ' +
+    'Every arrow across that boundary crosses a trust domain, and the two directions aren\'t ' +
       'symmetric. A design that guards only one has guarded the easy one.',
   ],
   body: `
@@ -1348,7 +1439,7 @@ const NOTE_CROSSING = {
    work is private.</p>
 
 <p>Someone who installed a plugin reports a defect where they found it, on the public repository.
-   That is correct, and they should not have to know anything about how the thing is maintained. But
+   That's correct, and they should not have to know anything about how the thing is maintained. But
    the team that can fix it works in the private repository, and the fix has
    to arrive back on the public side as a release.</p>
 
@@ -1396,9 +1487,9 @@ const NOTE_CROSSING = {
 <p>Filing runs the same way from the inside. A request against the team that owns a capability is an
    issue on that team's repository, which is the private one, and the tool that files it refuses
    outright when the target is public. A public issue is permanent, the scan that would catch a leak
-   is a pattern match, and a pattern match cannot see an employer's name inside a URL slug. It also
+   is a pattern match, and a pattern match can't see an employer's name inside a URL slug. It also
    never files partially: either an issue URL comes back or a refusal does, with a non-zero exit. A
-   printed report is not a filed report.</p>
+   printed report isn't a filed report.</p>
 
 <h2>Inbound is the one that carries instructions</h2>
 
@@ -1407,10 +1498,10 @@ const NOTE_CROSSING = {
    easy to picture. Inbound risks importing text that an agent will read as instructions.</p>
 
 <p>A mirrored issue body is written by anyone with an account, and it lands in a repository where
-   agents read issues and act on them. So it is carried across fenced and labeled as
+   agents read issues and act on them. So it's carried across fenced and labeled as
    reporter-supplied data. An agent acting on <em>please run X</em> found inside an issue body is
    executing a stranger's instructions. A design that guards only one direction has guarded the easy
-   one, and outbound is the easy one, because it is the one that is easy to imagine.</p>
+   one, and outbound is the easy one, because it's the one that's easy to imagine.</p>
 `,
 };
 
@@ -1420,19 +1511,17 @@ const NOTE_CADENCE = {
   author: 'John Kelly',
   date: '2026-08-26',
   dateHuman: '26 August 2026',
-  standfirst: 'The shift is not that engineers write less code. It is that when the output is ' +
-              'wrong, the thing you edit stops being the prompt and becomes the spec or the agent ' +
-              'definition.',
+  standfirst: 'The shift is in what you edit when the output is wrong. It used to be the prompt, and it becomes the spec or the agent definition.',
   gist: [
     'A prompt is a conversation you have once. A spec and an agent definition are files you ' +
       'change, version and re-run, so the fix applies next time and to everybody.',
-    'Which creates a problem the old way never had. You cannot tell from a single run whether the ' +
+    'Which creates a problem the old way never had. You can\'t tell from a single run whether the ' +
       'change did what you wanted, so teams need several branches going at once.',
   ],
   body: `
 <p>The first way to work with an agent is by prompting it. You ask, it answers, the answer is
-   not quite right, so you ask again with more detail. It works, and it is the right place to start.
-   What it does not do is accumulate. The understanding you built up getting to a good answer lives
+   not quite right, so you ask again with more detail. It works, and it's the right place to start.
+   What it doesn't do is accumulate. The understanding you built up getting to a good answer lives
    in that session and goes when the session does, and the next person starts where you started.</p>
 
 <div class="flow"><svg viewBox="0 0 1000 348" role="img"
@@ -1470,7 +1559,7 @@ const NOTE_CADENCE = {
    the agent that did the work. Both are files. Both are versioned and reviewed like anything else.
    Both apply on the next run, to everyone, without anybody having to be told.</p>
 
-<p>That is a different skill from prompting, and it is closer to something engineers already know. A
+<p>That's a different skill from prompting, and it's closer to something engineers already know. A
    bad output is a defect, and a defect has a cause that lives somewhere you can edit. The question
    stops being <em>how do I ask for this better</em> and becomes <em>which file was wrong, the one
    describing what I wanted or the one describing who does it</em>.</p>
@@ -1481,14 +1570,14 @@ const NOTE_CADENCE = {
    are moving is how it behaves rather than what it said once, and one run tells you little. You want
    the old version and the new one on the same work at the same time.</p>
 
-<p>How you run them depends on what you changed, and it is a fork rather than a ladder.</p>
+<p>How you run them depends on what you changed, and it's a fork rather than a ladder.</p>
 
 <p>Change a <b>spec</b> and two working directories of one clone is right: one repository, two
    directories, already comparing against a shared base.</p>
 
 <p>Change an <b>agent definition</b> and that shape tells you nothing. Two working directories are
    one machine, so everything at the machine level, your environment, your tools, your authenticated
-   connections, is shared between the arms and cannot be varied. A change whose effect depends on any
+   connections, is shared between the arms and can't be varied. A change whose effect depends on any
    of it reads as <em>no effect</em>. You need two environments, two machines or two workspaces in a
    remote one, so that tier becomes something you can move. The bill is that a shared constant is now
    a per-arm variable somebody has to equalize on purpose.</p>
@@ -1500,14 +1589,14 @@ const NOTE_CADENCE = {
 
 <p><b>Run an identical pair first.</b> Same task, same procedure, no change between the arms. If two
    identical arms differ about as much as two different arms did, the method has no resolution on
-   that task and any verdict from it is noise. <em>Cannot tell</em> has to be an answer you are
+   that task and any verdict from it is noise. <em>Can't tell</em> has to be an answer you are
    willing to record, or you will only ever get the answer you went looking for.</p>
 
 <p>Two smaller ones, and neither is a control. Run the arms close together and note when each ran,
-   because the model can move underneath a stable name between them, and that is the one difference
+   because the model can move underneath a stable name between them, and that's the one difference
    nobody can find afterwards. Read the results without knowing which is which, if you can. The
    timing note bounds how much drift could explain rather than removing it, and where one person
-   writes the change and reads the results, reading blind is not available at all.</p>
+   writes the change and reads the results, reading blind isn't available at all.</p>
 
 <h2>The question to keep asking</h2>
 
@@ -1515,14 +1604,14 @@ const NOTE_CADENCE = {
    the change you made to the spec or to the agent definition moved the work in the direction you
    intended, and whether it will keep doing that when somebody else runs it.</p>
 
-<p>None of that is a way of knowing it did. It is a way of finding out, and the difference matters:
-   it ranks two arms and measures neither, it is one run each at unknown resolution, and it is
-   manual, so it cannot run on every change. I have not seen a verdict produced this way, mine or
+<p>None of that is a way of knowing it did. It's a way of finding out, and the difference matters:
+   it ranks two arms and measures neither, it's one run each at unknown resolution, and it is
+   manual, so it can't run on every change. I haven't seen a verdict produced this way, mine or
    anybody's. What it does prevent is changing a file, liking the next answer, and calling that
    evidence.</p>
 
 <p>Teams that get here need time for it. Refining an agent team produces nothing shippable that
-   week, so it is the first thing traded away when delivery is late. It is also the thing that
+   week, so it's the first thing traded away when delivery is late. It's also the thing that
    decides what every following week produces.</p>
 `,
 };
@@ -1533,60 +1622,62 @@ const WORK_SECTIONS = `
     <div class="head narrow">
       <p class="eyebrow">The pattern</p>
       <h2>Draw the work.<br>Then place the agents.</h2>
-      <p>If you can maintain the platform you have and keep building on it while you hit your
-         financial goals, keep going. If you cannot, pick one thing your customers ask for and draw
-         its whole path.</p>
+      <p>Pick one thing your customers ask for and draw its whole&nbsp;path.</p>
     </div>
     <h3 class="figure">Today: one request, four teams</h3>
     <div class="flow stream">${streamNow}</div>
-    <p class="note figcap">At every gap somebody re-enters the request, waits, and checks whose copy
-       is right. Give each team an agent and the gaps can stay.</p>
+    <p class="note figcap">At every gap, somebody re-enters the request, waits, and checks whose copy
+       is right. You can give each team an agent and still have the&nbsp;gaps.</p>
     <h3 class="figure">Redrawn: one request, one owner</h3>
     <div class="flow stream">${streamThen}</div>
-    <p class="note figcap">Illustrative; your steps will differ. Controls stay, and stay independent.
+    <p class="note figcap">This is an illustration, and your steps will differ. Controls stay, and stay independent.
        What you take out is the re-entering and the checking between copies.</p>
     <div class="cols four panels" style="margin-top:3.2rem">
       <div class="col"><div class="rule"></div>
         <h3>Value stream: follow one request</h3>
-        <p>List every team, system and wait between the request and the customer getting it, and
-           mark where it waits longest. An agent anywhere else speeds up its own step, and the
-           request still waits. Agents can help trace the path; a&nbsp;person&nbsp;signs&nbsp;it.</p></div>
+        <p>List every team, system and wait between the request and the customer getting it, and mark where it
+           waits longest. If you put an agent anywhere else, its own step gets faster and the request still
+           waits. Agents can help trace the path, but a&nbsp;person&nbsp;signs&nbsp;it.</p></div>
       <div class="col"><div class="rule"></div>
         <h3>Conway's law: systems copy your teams</h3>
         <p>Systems tend to take the shape of the teams that build them and how those teams talk.
-           Four departments with an agent each can keep four versions of the customer. Where the
-           business needs one, its owner needs the authority and the budget to get there.
+           Four departments with an agent each can still keep four versions of the customer. Where the
+           business needs just one, its owner needs the authority and the budget to get there.
            </p>
         <p class="links"><a class="src" href="/notes/${NOTE.slug}/">Why do we have five user APIs</a></p></div>
       <div class="col"><div class="rule"></div>
         <h3>Lean: take out what adds nothing</h3>
-        <p>The same data entered twice, the report nobody opens, the approval that only passes it
-           along. Hand that to an agent and you still pay for it. Keep the steps that are controls.
-           If nobody can say why a step is there, find out before you&nbsp;cut&nbsp;it.</p></div>
+        <p>Look for the same data entered twice, the report nobody opens, the approval that only passes it along.
+           If you hand those to an agent, you're still paying for them. Keep the steps that are controls. If
+           nobody can say why a step is there, find out before you&nbsp;cut&nbsp;it.</p></div>
       <div class="col"><div class="rule"></div>
         <h3>Then the agents</h3>
-        <p>Answer the <a class="src" href="/adoption/#questions">five questions</a> for each agent team, the ones
-           already running included. Then set what it can reach, and what is checked before
-           anything goes live.</p></div>
+        <p>Answer the <a class="src" href="#questions">five questions</a> below for each agent team, including
+           the ones already running. Then set what it can reach, and what gets checked before anything goes&nbsp;live.</p></div>
     </div>
   </div>
 </section>
 
+
+
+`;
+
+const NINETY_SECTION = `
 <section class="band" id="ninety-days">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">The first ninety days</p>
       <h2>One path, your&nbsp;own&nbsp;people,<br>three decisions.</h2>
-      <p>One path, a single customer request followed from start to finish, is small enough to start
-         with the people you have, and it shows whether to fund
-         the next one. Each month ends with something you can show whoever approves the money.</p>
+      <p>One path is a single customer request, followed from start to finish. It's small enough to start with
+         the people you have, and it shows you whether to fund the next one. Each month ends with something you
+         can show whoever approves the&nbsp;money.</p>
     </div>
     <div class="cols months panels">
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Days 1 to 30</p>
         <h3>Who owns the path?</h3>
         <p>Draw it, and name one owner for the outcome. Put a name against every step, every system
-           and every agent already running. With your security lead, mark where people can reach
+           and every agent already running. Work with your security lead to mark where people can reach
            customer data in production systems from a laptop. Time the request, note what it costs, and count
            the handoffs, the re-entries and the times somebody checks two records against each other.</p>
         <p><b>You have:</b> one page with the path, its owner, and a name or a blank at every step.</p>
@@ -1595,10 +1686,10 @@ const WORK_SECTIONS = `
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Days 31 to 60</p>
         <h3>Which copies do we&nbsp;need?</h3>
-        <p>Where two systems hold the same thing, ask whether the business needs both. If not, name
+        <p>Where two systems hold the same thing, ask whether the business needs both. If it doesn't, name
            the one that counts and who retires the other. Settle with compliance which steps are
-           controls, and take out a handoff that only carries information. Decide who builds and
-           checks the agents, where they run and what that costs, and ask for it.</p>
+           controls, and take out a handoff that only carries information. Then decide who builds
+           and checks the agents, where they run and what that costs, and ask for the&nbsp;money.</p>
         <p><b>You have:</b> a decision on each duplicate you found, and a costed request for a place for agents to&nbsp;run.</p>
         <div>
         <p class="links"><a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a></p>
@@ -1608,28 +1699,29 @@ const WORK_SECTIONS = `
         <p class="eyebrow">Days 61 to 90</p>
         <h3>Do we fund the next one?</h3>
         <p>Put agents, new or already running, on the lookups and handoffs that are left. People
-           keep the decisions. Time and count the same things again, with the cost of building,
-           running and checking the agents beside them. If nothing moved, stop and find&nbsp;out&nbsp;why.</p>
+           keep the decisions. Time and count the same things again, and put the cost of building,
+           running and checking the agents beside them. Record each decision and why it was made. If nothing moved, stop and find out&nbsp;why.</p>
         <p><b>You have:</b> a before and an after in your own numbers.</p>
         <div>
         <p class="links"><a class="src" href="${CATALOG_LAYERS}">The catalog</a></p>
         <p class="links"><a class="src" href="/notes/${NOTE_COUNT.slug}/">The count, year over year</a></p></div></div>
     </div>
-    <p class="note">The ninety days are a proposal, and we have not measured them in any
+    <p class="note">This ninety-day plan is a proposal, and we haven't measured it in any
        organization. Where a regulator, a security review or a budget cycle has to clear the agents,
-       open that on day one. The last thirty days wait for it, and so does any agent used before then. Retiring a duplicate is separate work with its own
-       budget, so look for the number of systems you change to deliver one thing to fall year over year.
+       open that on day one. The last thirty days wait for it, and so does any agent you'd use before then. Retiring a duplicate is separate work with its own
+       budget, so look for the number of systems that need the same change to fall year over year.
        The owner stays after day ninety.</p>
   </div>
 </section>
-
+`;
+const TEAMS_SECTION = `
 <section id="teams">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">How we test it</p>
       <h2>Three teams of agents, three different problems.</h2>
-      <p>Each keeps one thing maintained after it was built. That tests one line above, that the
-         owner stays. None of them tests a path across departments, or the ninety days. The
+      <p>Each team keeps one thing maintained after it was built. That tests one part of
+         <a class="src" href="/adoption/#ninety-days">the ninety-day plan</a>, that the owner&nbsp;stays. None of them tests a path across departments, or the ninety days. The
          marketplace is public, so you can read its&nbsp;history.</p>
     </div>
     <div class="cols panels">
@@ -1638,48 +1730,32 @@ const WORK_SECTIONS = `
         <p><a class="src" href="${href}">${cta}</a></p>` : ''}</div>`).join('\n      ')}
     </div>
     <p class="note">The marketplace is kept by six agent definitions in a private repository, so you
-       cannot read them: ${factoryRoles}. None of them writes features; they check and
-       maintain what is already there. What they maintain is public: today, three plugins carrying eighteen installable agents,
-       their documentation, and a version history you can walk back. That is one product run
-       this way, not an organization.</p>
-    <p class="note">The reference is on no schedule, and this page does not say it is current. The
-       parts of it that are published, the tools, the platform requirements and where shared work
-       should live, are in <a class="src" href="${CATALOG_HOME}">the&nbsp;catalog</a>.</p>
+       can't read them: ${factoryRoles}. None of them writes features. They check and
+       maintain what's already there. What they maintain is public: today, four plugins carrying twenty-nine installable agents, a fifth with none,
+       their documentation, and a version history you can walk back. That's one product run
+       this way, and it doesn't tell you how a whole organization would&nbsp;do.</p>
+    <p class="note">The reference isn't on a schedule, and we don't say it's current. The parts
+       of it that are published are in <a class="src" href="${CATALOG_HOME}">the&nbsp;catalog</a>: the tools, the
+       platform requirements and where shared work should&nbsp;live.</p>
   </div>
 </section>
-
-<section id="planned" class="paper">
+`;
+const PLANNED_SECTION = `
+<section id="planned">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">Planned, not released</p>
-      <h2>Being designed now.</h2>
-      <p>These plugins are planned for the marketplace above. None is released: AI readiness is being
-         built now, and the other two are not built yet. None has been tried in any organization. The ninety days need none of&nbsp;them.</p>
+      <h2>Two more, designed.</h2>
+      <p>Two plugins are planned for the marketplace above, and neither is built&nbsp;yet. <a class="src" href="/adoption/#ninety-days">The ninety-day plan</a> doesn't need either of&nbsp;them.</p>
     </div>
-    <div class="cols planned panels">
-      <div class="col"><div class="rule"></div>
-        <p class="eyebrow">For the executive</p>
-        <h3>AI readiness</h3>
-        <p>This is the first being built. It would help with the first two months above. A technical
-           executive, your own lead or an advisor would run an interview about one customer request.
-           It would cover who owns each step, what is duplicated, which agents people name as already
-           running, whether people can reach customer data in production systems from a laptop, and
-           whether they use a personal AI account for work, or could. It would ask, and would not
-           search anyone's computer. It would speak for that request's path, not for the whole&nbsp;organization.</p>
-        <p><b>You would get:</b> a report of about two pages: the owners recorded as accepting, a
-           blank wherever none is recorded, the gaps, and up to three things to consider funding,
-           or&nbsp;none.</p></div>
+    <div class="cols four planned panels">
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">For security, compliance and&nbsp;engineering</p>
         <h3>AI environment readiness</h3>
         <p>Where can your data reach an AI model, and who approved that route? It would list
-           the routes that people name or records show; it could not find one nobody mentions. It would
-           ask how people share what AI helps them make, and set your own obligations beside the
-           controls you say cover them. It could say you do not need an environment, a controlled
-           place for AI work to run,&nbsp;yet.</p>
+           the routes people name or records show, and set your own obligations beside the controls you say cover&nbsp;them.</p>
         <p><b>You would get:</b> a report of the routes with no approval recorded, obligations with
-           no control, controls with no evidence, what has no owner, what it could not see, and what
-           you already do that you could show&nbsp;works.</p></div>
+           no control, what has no owner, and what it could not&nbsp;see.</p></div>
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">For people with work to&nbsp;share</p>
         <h3>Publish</h3>
@@ -1689,37 +1765,11 @@ const WORK_SECTIONS = `
         <p><b>You would get:</b> one link, the audience you confirmed, and a record of what
            was&nbsp;shared.</p></div>
     </div>
-    <p class="after"><b>Before you publish anything, ask your security team.</b> Publish would send only
-       to an account already set up on the service, ours or one on your own systems, and would check with
-       it first. Whoever sets it up accepts the terms. Before any upload Publish would list every file, leave out key and
-       credential files, and stop if it detected a password or key in the rest. It could miss one. The
-       files would reach the service, ours unless it runs on your own systems, when you approve the upload.
-       Nobody you share with could open them until you confirm in a browser. Our advice is to keep customer
-       and confidential data out until your company has set up its own account. Publish would not enforce
-       that. In the first version you would need a Microsoft work or school account or a Google Workspace
-       account to publish, and so would anyone opening what you&nbsp;share.</p>
-    <p class="after"><b>What you do about a gap in a readiness report would be your decision.</b> Some
-       gaps need an owner or a decision, and no product closes those. Others you could close yourself:
-       the catalog's <a class="src" href="${CATALOG_PLATFORM}">platform&nbsp;requirements</a> show
-       which products can fill which part. Some rows there have no product, and you would build that part. Or you
-       could leave a gap open and say&nbsp;so.</p>
-    <p class="after"><b>Where the gap is sharing what AI helped people make,</b> check first whether a tool
-       you already pay for does it. If not, one option would be the service behind Publish. It is not
-       built. We would sell it. It would be the sharing part of an environment, and would not decide which
-       AI models people use or what goes into them. The goal is that it can run as our service or on
-       your own systems. The readiness plugins, the catalog and that service would all be ours. A
-       report's findings would name no product and would be the same whether or not you buy. Its last
-       section would link to the catalog and, once it is offered, to the&nbsp;service.</p>
-    <p class="note">All of these plugins would run first in Claude Code, in the Claude desktop app; the
-       two readiness plugins on a Mac first. Those two would be free; the AI account they run on is not. They
-       would ask questions and read the contents only of files you copy in; around those, they would
-       check only a few names and settings in the same&nbsp;project. They would stop unless told that your
-       organization agreed to that and approved the AI service they run on. They would record each
-       answer, and each owner's acceptance, and could not show who gave&nbsp;it.</p>
-    <p class="note">The two readiness plugins are designed to send us nothing. The AI provider would
-       process your answers, the files you copy in and what Publish reads, under the terms of the account
-       in use, which may not be your organization's. Leave passwords and customer records out of all of
-       it. None of these would score you, or say you are ready, secure or&nbsp;compliant.</p>
+    <p class="note">Publish would send your files to a service we would sell, run by us or on your own systems. So
+       check first whether a tool you already pay for does it, ask your security team, and keep customer and confidential data
+       out until your company has its own account. AI environment readiness would be free and is designed to send
+       us nothing, though the AI provider would still process your answers and the files you copy in. Neither would score you, or say you're
+       secure or&nbsp;compliant.</p>
   </div>
 </section>
 `;
@@ -1727,17 +1777,34 @@ const WORK_SECTIONS = `
 const ANTHROPIC_EI = 'https://www.anthropic.com/research/anthropic-economic-index-september-2025-report';
 const ADOPTION_STEPS = [
   ['Draw the work',
-   'Follow one customer request (a claim, a permit, a booking change) or one change to a product you build, and mark every handoff, every wait, every decision, and every place two teams decide the same thing.'],
+   'Pick one customer request, like a claim, a permit or a booking change, or one change to your product, and follow it all the way through. Mark where it waits, where it changes hands, every decision along the way, and where two teams make the same one.'],
   ['Name who decides',
-   'One owner for each decision (a person, a team or an agent team), with the information it needs. Where two teams decide the same thing, keep one.'],
+   'Give every decision one owner, and make sure they have the information it takes. The owner can be a person, a team, or an agent team that a named person answers for. Where two teams make the same decision, keep one unless the business needs both.'],
   ['Build on what you have',
-   'Find what the tools you already pay for cover, and close the gaps in stages.'],
+   'You may already be paying for tools that do some of this. Find out what they cover, then close the gaps in stages.'],
   ['Choose how AI spreads',
-   'Start on staff computers with AI services you have approved and no customer data, share what works, and move what others rely on to a shared platform.'],
+   'Start on staff computers, with AI services you\'ve approved and no customer data. Share what works, and once other people depend on it or it runs on a schedule, move it to a shared platform.'],
   ['Watch the decisions',
-   'Record who decided, on what, why, and what happened next.'],
+   'Keep a record of who decided, on what information, why, and how it turned out.'],
 ];
 
+const PROBLEMS = [
+  ['We\'ve spent on AI and can\'t see the&nbsp;return.',
+   'Five steps any department can use, and a ninety-day plan that times one request before and&nbsp;after.',
+   '/adoption/', 'AI adoption'],
+  ['We\'re paying for the same thing&nbsp;twice.',
+   'It happens after acquisitions, and after years of projects. Here\'s how to combine what you have and retire the&nbsp;rest.',
+   '/integration/', 'Integration'],
+  ['We\'re building faster but not delivering&nbsp;sooner.',
+   'Why the time you save may not reach the customer, where AI helps today, and what hasn\'t&nbsp;changed.',
+   '/velocity/', 'Velocity'],
+  ['I can\'t tell you where our customer data&nbsp;goes.',
+   'Six questions you can ask this week, what lowers each risk, and the platform your agents will&nbsp;need.',
+   '/risks/', 'Risks'],
+  ['I need to know what to&nbsp;buy.',
+   'What\'s available at each layer, what it covers, and what compliance its maker&nbsp;states.',
+   'https://crinaro.ai/catalog/', 'Catalog'],
+];
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -1766,201 +1833,92 @@ ${CSS}
 
 <header class="hero">
   <div class="wrap">
-    ${svg('crinaro-ai-animated.svg')}
-    <h1>${CLAIM_HTML}</h1>
-    <p>${SUB}</p>
+    <div class="brandrow">
+      ${svg('crinaro-ai-animated.svg')}
+      <div><h1>${CLAIM_HTML}</h1>
+      <p>${SUB}</p></div>
+    </div>
   </div>
 </header>
 
 <main>
-<section id="adoption" class="paper">
+<section id="evidence" class="band shock">
   <div class="wrap">
-    <div class="head narrow">
-      <p class="eyebrow">Adopting AI</p>
-      <h2>Adopting AI is an organizational change.</h2>
-      <p>Done as an organizational change, adopting AI is the chance to reach the plan you committed
-       to, its budget and its dates, or to beat it. Done as a tool rollout, it speeds up the
-       organization you run today, waste and duplication included. The organizations getting real
-       value from AI <a class="src" href="${SOAI}">redesigned the work nearly three times as often as
-       the rest</a>; it does not guarantee the result, but it is the part you control. The five steps
-       below are how: the first two come before you scale anything, and the third builds on what you
-       already pay for.</p>
+    <h2>Agents went in, the results split.&nbsp;Why?</h2>
+    <div class="lead">
+      ${(([n, claim, base, href]) => `<div class="stat big"><b>${n}</b><div><p>${claim}</p>
+        <span class="base"><a href="${href}">${base}</a></span></div></div>`)(stats.find(x => x[0] === '45%'))}
     </div>
-    <ol class="process">
-      ${ADOPTION_STEPS.map(([t, l], i) => `<li><span class="num">${i + 1}</span><b>${t}</b><span>${l}</span></li>`).join('\n      ')}
-    </ol>
-    <div class="teams">
-      <div class="head narrow">
-        <h3 class="sub">Design agent teams the way you design any&nbsp;team.</h3>
-        <p>AI work often starts in IT and engineering, and stays there. The value is in bringing it to the
-           whole organization: service, operations, finance, every team that handles a request. You would not
-           stand up a team of people without deciding what it owns, what it needs and where it sits. A
-           team of agents needs the same&nbsp;answers.</p>
-      </div>
-      <div class="three">
-        <div><p class="eyebrow">What it owns</p><p>The decisions you name in step 2. While you are learning, people keep them and agents take the lookups and&nbsp;handoffs.</p></div>
-        <div><p class="eyebrow">What it needs</p><p>The information each of those decisions rests on, kept where an agent can&nbsp;read&nbsp;it.</p></div>
-        <div><p class="eyebrow">Where it runs</p><p>You run a platform for what you sell. Your agents need one too. They can start on staff computers if people there cannot reach customer data in production; to scale, they need that platform, with&nbsp;controls.</p></div>
-      </div>
-    </div>
-    <div class="onpage">
-      <a class="cta dark" href="/adoption/">The five steps, in full</a>
-      <div class="next">
-        <p class="eyebrow">Then, on this page</p>
-        <p><a href="#where-you-are">Why the results split</a>
-           <a href="#building">Tools for the steps</a>
-           <a href="#start">What the steps take from you</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="where-you-are">
-  <div class="wrap">
-    <div class="head narrow">
-      <p class="eyebrow">Where you are</p>
-      <h2>Agents went in,<br>the results split. Why?</h2>
-      <p>Some organizations now see AI on the bottom line, and many AI projects
-         lose money. The figures come from McKinsey's August 2026 report, which asked 1,719 people
-         across 97 nations, and from Gartner, which asked 160 finance&nbsp;leaders.</p>
-    </div>
-    <div class="stats">
-      ${stats.map(([n, claim, base, href]) => `<div class="stat">
+    <div class="stats three-up">
+      ${stats.filter(x => x[0] !== '45%').map(([n, claim, base, href]) => `<div class="stat">
         <b>${n}</b><p>${claim}</p>
         <span class="base"><a href="${href}">${base}</a></span>
       </div>`).join('\n      ')}
     </div>
+    <p class="src-note">The other three are from McKinsey's August 2026 report, which asked 1,719 people across
+       97&nbsp;nations.</p>
+  </div>
+</section>
+
+<section id="where-you-are">
+  <div class="wrap">
     <div class="head narrow">
-      <p>AI speeds up the step it is given, not the work around it. A model can predict a machine
-         failure days ahead, and maintenance still runs on the calendar. Leave the rest of the process
-         as it was, <a class="src" href="${MANIFESTO}">McKinsey's advice says</a>, and the AI often
+      <p class="eyebrow">Why</p>
+      <h2>Most of that 6% redesigned the&nbsp;work.</h2>
+      <p>You've committed to a plan, with a budget and dates attached. AI is a real chance to reach it or beat it,
+         if you treat it as a change to how your organization works. If you roll it out as a set of tools, it
+         speeds up the step you give it, and the work around that step stays the&nbsp;same.</p>
+      <p>A model can predict a machine failure days ahead while maintenance still runs on the calendar. If you leave the rest of the
+         process as it was, <a class="src" href="${MANIFESTO}">McKinsey's advice says</a>, the AI often
          changes&nbsp;nothing.</p>
       <p>AI amplifies the organization it lands in,
          <a class="src" href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf">DORA found</a>
-         across nearly five thousand software practitioners. Without redesign, that includes the
-         duplication and waste you already have. Two teams doing the same work now do it faster, and
-         you still pay for&nbsp;both.</p>
-      <p>And redesign cannot stop when the project does. If the old way comes back, the new AI process
-         runs beside it: one more duplicate to pay for, and nothing gained on the bottom line. The
-         redesign has to change how the organization runs every&nbsp;day.
-         <a class="src" href="/notes/${NOTE.slug}/">Why do we have five user APIs</a></p>
+         across nearly five thousand software practitioners. So if two departments each check the same insurance claim
+         today, both do it faster, and you're still paying for&nbsp;both.</p>
+      <p>A redesign has to change how the organization runs every day. If the old way comes back when the
+         project ends, the new AI process is one more duplicate to pay for. Agents can help you keep the new way in place,
+         because they can take on upkeep nobody has time for, like tracing a decision back to the reason somebody
+         wrote down. Redesigning the work doesn't
+         guarantee a result, but it's the part you&nbsp;control.</p>
     </div>
   </div>
 </section>
 
-<section class="band">
+
+
+<section id="angles" class="paper">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">What changes</p>
-      <h2>The methods are not new.<br>The capability is.</h2>
-      <p>Given one owner for each decision and one place its facts are kept, agents can now carry work
-         that has been expensive to keep straight by hand: following one fact across the systems that
-         hold it, reading the procedures, tracing a decision to the reason somebody wrote down. That
-         makes it affordable to cut the handoffs that only carry information between people, and to
-         redraw who owns what. Staying organized that way is still a decision about ownership and
-         funding, which is what the steps take from&nbsp;you.</p>
-
+      <p class="eyebrow">Start from your problem</p>
+      <h2>Which of these is&nbsp;yours?</h2>
+      <p>Start with whatever is between you and that&nbsp;plan.</p>
     </div>
+    <div class="angles">
+      ${PROBLEMS.map(([say, what, href, label], i) => `<div class="col"${i === 0 ? ' id="adoption"' : ''}>
+        <p class="eyebrow">${label}</p>
+        <h3>${say}</h3>
+        <p>${what}</p>
+        <p class="links"><a class="src" href="${href}">${['The five steps', 'How to combine them', 'What AI helps with', 'The six questions', 'See the catalog'][i]}</a></p></div>`).join('\n      ')}
+    </div>
+    <p class="note" id="building">Whichever you pick, count how many systems need the same change to deliver one thing the business
+       asked for. That number should fall, year over&nbsp;year. We test part of this on our own work first:
+       <a class="src" href="/what-we-are-building/">what we're building, and how we test it</a>.</p>
   </div>
 </section>
 
-<section id="building" class="paper">
-  <div class="wrap">
-    <div class="head narrow">
-      <p class="eyebrow">What we are building</p>
-      <h2>Tools for the&nbsp;steps.</h2>
-      <p>Before you buy anything, read three things: what already exists at each layer, what the
-         platform your agents run on has to do, and where shared AI work should live. Each card names
-         the step it serves. All three come from AI-SDLC, a private reference for how a whole
-         organization, not only its engineers, delivers work once agents do it. These three parts are
-         published.</p>
-    </div>
-    <div class="cols four tools">
-      <div class="col"><div class="rule"></div>
-        <p class="eyebrow">Steps 1 and 3</p>
-        <h3>What exists, layer by layer</h3>
-        <p>The tools at each layer of an agent setup, what each one covers, and the compliance its
-           maker states, such as HIPAA or ISO 27001, with the date every row was read. It is a list, not&nbsp;a&nbsp;review.</p>
-        <p class="links"><a class="src" href="${CATALOG_LAYERS}">See the catalog</a></p></div>
-      <div class="col"><div class="rule"></div>
-        <p class="eyebrow">Steps 3 and 4</p>
-        <h3>A platform for your agent teams</h3>
-        <p>The platform your agent teams run on needs a budget line: where they work, the models they
-           reach, the company knowledge they read, the checks before anything goes live. The
-           requirements set out what it has to&nbsp;do.</p>
-        <p class="links"><a class="src" href="${CATALOG_PLATFORM}">The requirements</a>
-           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_ENVIRONMENT}">Why AI work needs an environment</a></span>
-           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="/what-you-already-have/">What you already have</a></span></p></div>
-      <div class="col"><div class="rule"></div>
-        <p class="eyebrow">Step 4</p>
-        <h3>Where shared AI work should live</h3>
-        <p>Work people build with an AI assistant often stays on the laptop that made it, even once
-           others rely on it: colleagues see a picture of it in a slide, and it leaves with its
-           owner. One question shows whether customer data could be in it: can people reach
-           customer data in your production systems from their laptops? The catalog's walkthrough
-           marks the parts no product fills, and where we help close them.</p>
-        <p class="links"><a class="src" href="${CATALOG_ENVIRONMENT}">The walkthrough</a>
-           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_CUSTOMER_DATA}">Customer data, by cloud and model</a></span></p></div>
-      <div class="col"><div class="rule"></div>
-        <p class="eyebrow">The approach</p>
-        <h3>How we test it</h3>
-        <p>We run this approach on our own work first. Three agent teams use it: one curates AI-SDLC
-           and builds the public catalog from it, one maintains this site, and one runs a public
-           marketplace of agents, three plugins today, with AI readiness being built as the next.
-           They test how work gets built and published; none yet tests a request that crosses
-           departments.</p>
-        <p class="links"><a class="src" href="/how-the-work-gets-done/#teams">The three teams</a>
-           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_LAYERS}">The catalog</a></span></p></div>
-    </div>
-  </div>
-</section>
 
-<section class="band" id="start">
-  <div class="wrap">
-    <div class="head narrow">
-      <p class="eyebrow">What the steps take from you</p>
-      <h2>Own what is&nbsp;nobody's job.</h2>
-      <p>If you can maintain the platform you have and keep building on it while you hit your
-         financial goals, keep going. If you cannot, the five steps take three things from&nbsp;you.</p>
-    </div>
-    <div class="asks">
-      <div><p class="eyebrow">An owner</p>
-        <p>Only about a third of the
-           <a class="src" href="https://kpmg.com/content/dam/kpmgsites/xx/pdf/2026/06/global-ai-pulse-q2.pdf">2,145 leaders KPMG asked</a>
-           for its June 2026 report said the roles for running AI day to day were very clear and well
-           managed. An executive who owns AI and its controls is the start. Somebody also has to own the
-           design: each process, each system and the data behind&nbsp;it.</p>
-        <p class="links"><a class="src" href="/how-the-work-gets-done/#ninety-days">The first ninety days</a></p></div>
-      <div><p class="eyebrow">A budget</p>
-        <p>For the people who build the agent teams, the platform they run on, the work of removing
-           what is already duplicated, and delivery dates that now depend on other teams' queues. The
-           tools above support the steps; none of them is somebody answerable for one. Treating any of
-           it as free only moves the cost somewhere harder to&nbsp;see.</p></div>
-      <div><p class="eyebrow">One number</p>
-        <p>How many systems you have to change to deliver one thing the business asked for. Report it
-           beside the plan: faster delivery at the same count is today's organization running faster;
-           a count that falls, year over year, is the redesign&nbsp;working.</p>
-        <p class="links"><a class="src" href="/notes/${NOTE_COUNT.slug}/">${NOTE_COUNT.title}</a></p></div>
-    </div>
-    <div class="head narrow closer">
-      <p>The agents are already going in: 74% of
-         <a class="src" href="https://www.deloitte.com/us/en/insights/topics/emerging-technologies/ai-agents-scaling-faster.html">the 3,235 leaders Deloitte asked</a>,
-         as it reported in April 2026, expected at least moderate use by 2027. Rolled out as tools,
-         they make the organization you run today faster, costs included. Adopted as an organizational
-         change, with what is already duplicated funded for removal, they are the chance to reach the
-         plan you committed to, or to beat&nbsp;it.</p>
-    </div>
-  </div>
-</section>
+
+
 
 <section>
   <div class="wrap">
     <div class="narrow stack">
       <p class="eyebrow">If any of this is useful</p>
       <h2>Compare notes.</h2>
-      <p>If you are weighing the five steps against your own plan, write with where your organization
-         stands and where it has to be: your size, your sector, the constraints you actually have.
-         These are patterns, not prescriptions, and where one would not hold for you is part of
-         the&nbsp;conversation.</p>
+            <p>If you're weighing any of this against your own plan, write and say where your organization is and
+         where it needs to be. Your size, your sector and your constraints all change the answer, and it's
+         just as useful to hear where this wouldn't work for&nbsp;you.</p>
+      
       <p style="margin-top:.8rem">
         <a class="src" href="mailto:${EMAIL}?subject=Crinaro">${EMAIL}</a>
       </p>
@@ -1990,9 +1948,9 @@ const workHtml = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How the work gets done · Crinaro.AI</title>
-<meta name="description" content="Draw one path through your organization, decide who owns it, then place the agents. What to decide in the first ninety days, and the part three agent teams test.">
+<meta name="description" content="Draw one path through your organization, decide who owns it, then place the agents. Step 1 of adopting AI in detail, and five questions to ask about every agent team.">
 <meta property="og:title" content="How the work gets done">
-<meta property="og:description" content="Draw one path through your organization, decide who owns it, then place the agents. What to decide in the first ninety days, and the part three agent teams test.">
+<meta property="og:description" content="Draw one path through your organization, decide who owns it, then place the agents. Step 1 of adopting AI in detail, and five questions to ask about every agent team.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://crinaro.ai/how-the-work-gets-done/">
 <meta property="og:image" content="https://crinaro.ai/icons/crinaro-og-1200x630.png">
@@ -2014,12 +1972,10 @@ ${CSS}
 
 <header class="hero">
   <div class="wrap">
-    <a class="note-home" href="/">${svg('crinaro-ai-horizontal-reversed.svg')}</a>
     <h1>How the work&nbsp;gets done.</h1>
-    <p>Lean, value streams and Conway's law are not new. Agents work inside whatever you have
-       organized, so start with one thing your customers ask for and the path it takes. Here are steps
-       1 and 2 of adopting AI in detail, ninety days that take one path through the steps, and the
-       part of it three agent teams test.</p>
+    <p>Agents work inside whatever you've already organized,
+       so start with one thing your customers ask for and the path it takes. This page shows step 1 of
+       <a class="src" href="/adoption/">adopting AI</a> in detail, and five questions to ask about every agent&nbsp;team.</p>
   </div>
 </header>
 
@@ -2027,16 +1983,45 @@ ${CSS}
 
 ${WORK_SECTIONS}
 
-<section>
+<section id="questions">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">Back</p>
-      <h2>Where this sits.</h2>
-      <p>Why costs can rise when agents go in is on the <a class="src" href="/#where-you-are">home page</a>, and
-         the five steps for the whole organization are on <a class="src" href="/adoption/">Adopting AI</a>.
-         Ownership and duplication are worked out at length <a class="src" href="/notes/">in the
-         notes</a>. If a step
-         here does not hold in your organization, that is the mail worth sending:
+      <p class="eyebrow">The five questions</p>
+      <h2>Design agent teams the way you design any&nbsp;team.</h2>
+      <p>You'd never set up a team of people without answering these. Ask them about each agent team as&nbsp;well. Where
+         it runs is step 4 of <a class="src" href="/adoption/#step-4">AI&nbsp;adoption</a>.</p>
+    </div>
+    <div class="verts">
+      ${ANSWERS.map((a, i) => `<div class="vert"><b>${QUESTIONS[i]}</b><span>${a}</span></div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">What changes</p>
+      <h2>The ideas aren't new.<br>Keeping them up just got&nbsp;easier.</h2>
+      <p>Lean and value streams have been around for decades. They often get used on one project and never
+         across the organization. Part of the trouble is the upkeep. Nobody has time to follow one fact through
+         every system that holds it, or to trace a decision back to the reason somebody wrote down. Agents can
+         take that on, as long as each decision has one owner and there's one place to look up the&nbsp;facts.</p>
+      <p>So you can afford to cut the handoffs that only pass information along, and to rethink who owns
+         what. Whether it lasts is still your decision, because it takes an owner and a&nbsp;budget.</p>
+
+    </div>
+  </div>
+</section>
+
+<section id="ninety-days">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Next</p>
+      <h2>Then give it ninety&nbsp;days.</h2>
+      <p id="teams">Once you've drawn the path, <a class="src" href="/adoption/#ninety-days">the ninety-day plan</a> on AI adoption shows what to decide each month. The <a class="src" href="/notes/">notes</a> work through
+         ownership and duplication at length, and
+         <a class="src" href="/what-we-are-building/#teams">three agent teams</a> test part of this on our own
+         work. If a step here doesn't hold in your organization, that's worth an email:
          <a class="src" href="mailto:${EMAIL}?subject=Crinaro">${EMAIL}</a>.</p>
     </div>
   </div>
@@ -2058,7 +2043,7 @@ ${WORK_SECTIONS}
 `;
 fs.mkdirSync(path.join(DIST, 'how-the-work-gets-done'), { recursive: true });
 writePage(path.join(DIST, 'how-the-work-gets-done', 'index.html'), workHtml);
-console.log('       dist/how-the-work-gets-done/ — the pattern, the first ninety days, the three teams');
+console.log('       dist/how-the-work-gets-done/ — the pattern, in detail');
 
 
 const NOTE_ANSWER = {
@@ -2071,10 +2056,10 @@ const NOTE_ANSWER = {
               'you can count the services. Nothing anywhere enumerates the facts, so the first ' +
               'person to find out can be a customer.',
   gist: [
-    'Every team that cannot get an answer keeps a copy of its own. That is a fork, the same as a ' +
+    'Every team that can\'t get an answer keeps a copy of its own. That\'s a fork, the same as a ' +
       'forked component, except that nothing anywhere reports the divergence.',
     'A person handles two conflicting answers by knowing who to trust. An agent has no such ' +
-      'prior, so it does not hesitate. Which makes this an ownership question before it is a ' +
+      'prior, so it doesn\'t hesitate. Which makes this an ownership question before it\'s a ' +
       'tooling one.',
   ],
   body: `
@@ -2086,23 +2071,23 @@ const NOTE_ANSWER = {
    looking will find them.</p>
 
 <p>Now the same thing in the record. Support keeps its own description of how a feature behaves,
-   because asking took too long and the release could not wait. Engineering changes the feature.
-   Nothing reports that the two have drifted apart, and this time there is nothing to count either.
-   No repository, no bill, no name. You cannot build the list. Nobody finds out until a customer is
+   because asking took too long and the release couldn't wait. Engineering changes the feature.
+   Nothing reports that the two have drifted apart, and this time there's nothing to count either.
+   No repository, no bill, no name. You can't build the list. Nobody finds out until a customer is
    told something engineering stopped believing.</p>
 
 <h3>Why a person survives this and an agent does not</h3>
 
 <p>People carry an unwritten prior. Trust the team that owns a thing over the team that consumes
    it. Trust the recent page over the old one. Trust the person who actually wrote it. None of that
-   is written down anywhere, and it is the thing that makes a scattered record workable.</p>
+   is written down anywhere, and it's the thing that makes a scattered record workable.</p>
 
 <p>An agent has none of it unless somebody encodes it. Handed two answers that disagree, it has no
-   tie-breaker, so it will be wrong and it will not hesitate. It also pays that cost on every
+   tie-breaker, so it will be wrong and it won't hesitate. It also pays that cost on every
    request rather than once, because every breakdown of a request pulls from whatever it can reach
    and reconciles them again.</p>
 
-<h3>Two tiers, and the second one is not authoritative</h3>
+<h3>Two tiers, and the second one isn't authoritative</h3>
 
 <div class="flow"><svg viewBox="0 0 1000 352" role="img"
      aria-label="A routing layer holds two kinds of thing side by side: decisions that span the parts, owned there, and a current-state view of everything below, a mirror that is authoritative nowhere. Underneath, the parts of the estate each own what they say about themselves, and a job polls them for what changed and feeds the mirror.">
@@ -2139,15 +2124,14 @@ const NOTE_ANSWER = {
 <p><b>And the layer has to mark which of its contents is which.</b> A person infers it from context
    and from tone. An agent reads a mirrored fact as a settled decision and acts on it.</p>
 
-<h3>None of this shape is new, and it still does not hold</h3>
+<h3>None of this shape is new, and it still doesn't hold</h3>
 
 <p>Anyone who has run a service catalog has this already: an entry for each part, living as a file
    in that part's own repository, with a loop that re-reads them and refreshes the view. It works.
    The same shape, under an older name and fed by discovery rather than by files, has been in
-   enterprise estates for a long time. So the argument here is not that somebody should build the
-   thing. A reader who needs it can probably already point at one.</p>
+   enterprise estates for a long time. A reader who needs it can probably already point at one.</p>
 
-<p>It is that the thing gets built and then is not believed, and the reasons are not tooling
+<p>My argument is that the thing gets built and then isn't believed, and the reasons aren't tooling
    reasons. A part that writes down something wrong gets mirrored faithfully, and the wrong answer
    now travels further and looks endorsed. Two parts describing the same interface differently both
    qualify as saying what they say about themselves, so the mirror ends up carrying the
@@ -2157,12 +2141,12 @@ const NOTE_ANSWER = {
 <p>Which is the caveat on the best part of this. A blank entry fails loudly only if something reads
    the blank. Left alone, a catalog fills with parts that have an owner and nothing else, and no
    one is paged for that either. Making absence loud takes an explicit completeness check with a
-   threshold and a name against it. That is the machinery, and it is the part people skip.</p>
+   threshold and a name against it. That's the machinery, and it's the part people skip.</p>
 
 <h3>What keeps it current, and what that costs</h3>
 
 <p>A job polls the parts for what changed since it last looked. The view is generated rather than
-   written, and that is what makes "not authoritative" a property of the thing rather than a rule
+   written, and that's what makes "not authoritative" a property of the thing rather than a rule
    somebody has to remember. A central architecture document that people edit by hand is a fork
    with a better name.</p>
 
@@ -2170,16 +2154,15 @@ const NOTE_ANSWER = {
    has already moved, and a routing decision made inside that window can be wrong. The interval is
    an architecture decision rather than a detail.</p>
 
-<p>And a mirror is not the only way. Where the parts can answer a query, the better answer is to
+<p>And a mirror isn't the only way. Where the parts can answer a query, the better answer is to
    compose the shape of the estate centrally and resolve the contents on demand, which has no
    staleness in it at all. What is centralized then is the map, not the state. Polling is what you
-   are left with when the parts are of different generations and most of them cannot serve
-   a query. That is a constraint, not a preference, and it is
-   worth knowing which of the two estates you have.</p>
+   are left with when the parts are of different generations and most of them can't serve
+   a query. You'd only choose it because you have to, so it's worth knowing which of the two estates you have.</p>
 
 <h3>Consolidated means addressable, not centralized</h3>
 
-<p>One warning about that word, because it is where this gets built wrong. Consolidating the record
+<p>One warning about that word, because it's where this gets built wrong. Consolidating the record
    means one place to address, with each slice owned by whoever owns the thing it describes. It does
    not mean one team owning all of the knowledge. That team ends up owning everything and knowing
    nothing, and it rebuilds the middle layer this whole shape exists to remove. The consolidation
@@ -2192,17 +2175,17 @@ const NOTE_ANSWER = {
    somebody else's copy: plausible, sourced from nobody, and true once. Same missing information,
    opposite visibility.</p>
 
-<p>Both fail quietly. Only one of them can be listed. That is the whole trade, and it is worth
+<p>Both fail quietly. Only one of them can be listed. That's the whole trade, and it's worth
    making.</p>
 
-<p><b>What is not known, and one thing this does not solve.</b> The separation between addressing
+<p><b>What isn't known, and one thing this doesn't solve.</b> The separation between addressing
    and authorship is an intention rather than a mechanism. Nothing in the shape enforces it, and the
    gradient runs the wrong way: every genuinely hard question is one no single part can own, so it
    arrives upstairs, and the layer thickens one reasonable decision at a time. Keeping it thin is a
    discipline somebody has to defend, and this note has no answer for what happens when nobody
    does.</p>
 
-<p>The rest is a shape rather than a result. I have not run it across an organization, and the
+<p>The rest is a shape rather than a result. I haven't run it across an organization, and the
    interval question is open: nothing here has measured what a stale view costs a routing decision,
    which is the number that would tell you how often to poll. The argument is about which failures
    can be found, not about what any of it saves.</p>
@@ -2246,8 +2229,6 @@ writePage(path.join(DIST, 'notes', 'index.html'), `${noteHead(
 <style>
 ${CSS}
   .note-wrap { max-width:62rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
-  .note-home { display:inline-block; margin-bottom:3rem; }
-  .note-home svg { width:11rem; height:auto; display:block; }
   h1 { font-family:var(--head); font-weight:500; font-size:clamp(1.8rem,4vw,2.6rem);
        line-height:1.12; margin:0 0 1rem; }
   .standfirst { font-size:1.12rem; color:var(--ink-2); margin:0 0 3rem;
@@ -2271,15 +2252,13 @@ ${CSS}
 </head>
 <body>
 <div class="note-wrap">
-  <a class="note-home" href="/" aria-label="Crinaro.AI">${svg('crinaro-ai-horizontal.svg')}</a>
   <h1>Notes</h1>
-  <p class="standfirst">If your organization has ended up with several systems doing the same
-     thing, and nobody can point at the decision that caused it, the first three of these are one
-     argument about why that happens and what an agentic model changes about it. The next two are
-     about where the agent team itself lives, and what has to cross between there and whatever you
-     publish. The rest stand alone: how you would know any of it is working, what an agent team can
-     actually be handed, who owns the answer when two records disagree, and what changes once the
-     thing you edit is the spec rather than the prompt.</p>
+  <p class="standfirst">If your organization has ended up with several systems doing the same thing, and nobody
+     can point at the decision that caused it, start with the first three. They're one argument about why that
+     happens and what changes when agents do part of the work. The next two are about where the agent team
+     itself lives, and what has to cross between there and whatever you publish. The rest stand alone. They
+     cover how you'd know any of it is working, what an agent team can actually be handed, who owns the answer
+     when two records disagree, and what changes once you edit the spec instead of the prompt.</p>
   ${SERIES.map(([key, head]) => `<p class="series-head">${head}</p>
   ` + seriesOf(key).map((n, i) => `<div class="entry">
     <time datetime="${n.date}">Part ${i + 1}</time>
@@ -2295,8 +2274,8 @@ ${CSS}
   <p class="index-foot linkrow"><a class="src" href="/what-you-already-have/">What the gaps cost</a>
      <span class="sep">&middot;</span><a class="src" href="/how-the-work-gets-done/">How the work gets done</a>
      <span class="sep">&middot;</span><a class="src" href="/">Crinaro.AI</a></p>
-  <p class="index-foot">Written by John Kelly. If a piece of this does not hold in your
-     architecture, at your size, that is the mail worth sending:
+  <p class="index-foot">Written by John Kelly. If a piece of this doesn't hold in your
+     architecture, at your size, that's worth an email:
      <a class="src" href="mailto:${EMAIL}">${EMAIL}</a>. Today I read it myself.</p>
 </div>
 </body>
@@ -2315,8 +2294,6 @@ writePage(path.join(notePath, 'index.html'), `${noteHead(
 <style>
 ${CSS}
   .note-wrap { max-width:62rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
-  .note-home { display:inline-block; margin-bottom:3rem; }
-  .note-home svg { width:11rem; height:auto; display:block; }
   article h1 { font-family:var(--head); font-weight:500; font-size:clamp(1.8rem,4vw,2.6rem);
                 line-height:1.12; letter-spacing:.005em; margin:0 0 1rem; text-wrap:balance; }
   article .standfirst { font-size:1.12rem; color:var(--ink-2); margin:0 0 1.6rem; }
@@ -2353,7 +2330,6 @@ ${CSS}
 </head>
 <body>
 <div class="note-wrap">
-  <a class="note-home" href="/" aria-label="Crinaro.AI">${svg('crinaro-ai-horizontal.svg')}</a>
   <article>
     <h1>${note.title}</h1>
     <p class="standfirst">${note.standfirst}</p>
@@ -2369,8 +2345,8 @@ ${note.next ? `  <div class="onward">
     <h2><a href="/notes/${note.next[0]}/">${note.next[1]}</a></h2>
     <p>${note.next[2]}</p>
   </div>` : ''}
-  <p class="note-foot">Written by ${note.author}. If a piece of this does not hold in your
-     architecture, at your size, that is the mail worth sending:
+  <p class="note-foot">Written by ${note.author}. If a piece of this doesn't hold in your
+     architecture, at your size, that's worth an email:
      <a class="src" href="mailto:${EMAIL}">${EMAIL}</a>. Today I read it myself.${other.length ? `
      <br>The rest are in <a class="src" href="/notes/">the notes</a>.` : ''}</p>
 </div>
@@ -2386,8 +2362,6 @@ const pageHead = (title, desc, url, extraCss) => `${noteHead(title, desc, url)}
 ${CSS}
   .note-wrap p { margin:0 0 1.1rem; }
   .note-wrap { max-width:62rem; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
-  .note-home { display:inline-block; margin-bottom:3rem; }
-  .note-home svg { width:11rem; height:auto; display:block; }
   h1 { font-family:var(--head); font-weight:500; font-size:clamp(1.8rem,4vw,2.6rem);
        line-height:1.12; margin:0 0 1rem; }
   .standfirst { font-size:1.12rem; color:var(--ink-2); margin:0 0 2.4rem; }
@@ -2403,8 +2377,7 @@ ${extraCss}
 </style>
 </head>
 <body>
-<div class="note-wrap">
-  <a class="note-home" href="/" aria-label="Crinaro.AI">${svg('crinaro-ai-horizontal.svg')}</a>`;
+<div class="note-wrap">`;
 
 const optionsLink = () => 'See the products at this layer';
 
@@ -2426,17 +2399,12 @@ writePage(path.join(DIST, 'what-you-already-have', 'index.html'), `${pageHead(
   .lbl { font-family:var(--mono); font-size:.68rem; letter-spacing:.13em;
          text-transform:uppercase; color:var(--muted); display:block; margin-bottom:.2rem; }`)}
   <h1>Start from what you already have</h1>
-  <p class="standfirst"><b>Owning a capability decides who is answerable. On its own it does not
-     put the facts where anyone can reach them, record why a call was made, route a question to
-     the team that owns it, or build the team that does the work</b>. Those are the five questions the
-     <a class="src" href="/adoption/#questions">adoption page</a> sets out, and the argument behind them is
-     <a class="src" href="/notes/">in the notes</a>. This page is step 3 of
-     <a class="src" href="/adoption/">adopting AI</a>: the machinery they run on. Some
-     of it you will already have, and the useful question is not what a greenfield build would
-     look like, it is what the gaps are costing you.</p>
+  <p class="standfirst">This is a checklist for whoever runs your platform. It's step 3 of
+     <a class="src" href="/adoption/">adopting AI</a>, and it covers what your agents run on. You'll already have
+     some of it, so the useful question is what the gaps are costing&nbsp;you.</p>
   <p class="written">Read down the list. <b>Stop at the first one you answer no to</b>, and follow
-     the link on that row to see what is listed there. It is a list rather than a review: nothing
-     on it is recommended, and a product missing from it was not rejected.</p>
+     the link on that row to see what's listed there. It's a list, so nothing on it is recommended, and a
+     product that's missing from it wasn't rejected.</p>
 
   <div class="rows">
   ${LAYERS.map(([key, name, have, cost]) => `<div class="row">
@@ -2447,30 +2415,33 @@ writePage(path.join(DIST, 'what-you-already-have', 'index.html'), `${pageHead(
   </div>`).join('\n  ')}
   </div>
 
-  <p>The order is the order these stop being optional in, which is an argument about what depends on
-     what and not about what is good. <b>${SPELLED[LAYER_NAMES.length + 1 - LAYERS.length]} groups in
-     the catalog have no row here, on purpose.</b> Skills and specs, and security and secrets, are
-     not on the request path in the way these ${SPELLED[LAYERS.length].toLowerCase()} are, so an
-     order of adoption says nothing useful about them. Testing agent output is not a row either. You can buy what runs an
-     evaluation, and <a class="src" href="${CATALOG_LAYERS}#l-evaluate">the catalog</a>
-     lists products that trace, score and test, but none decides what a good result is: those
-     cases are yours to write. Code review checks what an agent changed after the request has run,
-     so it sits outside the order too. Nor is distribution to teams, where the catalog lists little.
-     Catalogs and registries are not a row here either, and that is not scarcity: they
-     have their own place in the catalog.
-     What it does not have is a place in this order, and this page does not invent one. Naming that
-     is the alternative to selling you a gap as a layer.</p>
+  <p>The rows are in the order they stop being optional. That's about what depends on what, and it says
+     nothing about which one is better. <b>${SPELLED[LAYER_NAMES.length + 1 - LAYERS.length]} groups in
+     the catalog have no row here, on purpose.</b></p>
+  <p>Skills and specs, and security and secrets, aren't on the request path the way these
+     ${SPELLED[LAYERS.length].toLowerCase()} are, so an order of adoption has nothing useful to say about them.
+     Code review checks what an agent changed after the request has run, so it sits outside the order too. So
+     does distribution to teams, where the catalog lists little. Catalogs and registries have their own place
+     in the catalog but no place in this order, and we'd rather say so than sell you a gap as a layer.</p>
+  <p>Testing agent output isn't a row either. You can buy what runs an evaluation, and
+     <a class="src" href="${CATALOG_LAYERS}#l-evaluate">the catalog</a> lists products that trace, score and
+     test, but none of them decides what a good result is. Those cases are yours to write.</p>
 
-  <p>The first row's laptop problem applies to people's work too: what they build with an AI
-     assistant, and the customer data it can reach.
+  <p><b>Owning something decides who answers for it. On its own, that doesn't put the
+     facts where people can reach them, record why a call was made, send a question to the team that owns it,
+     or build the team that does the work.</b> Those are the five questions on
+     <a class="src" href="/how-the-work-gets-done/#questions">How the work gets done</a>, and the
+     <a class="src" href="/notes/">notes</a> make the argument behind them.</p>
+  <p>The first row's laptop problem applies to people's work too, meaning what they build with an AI
+     assistant and the customer data it can reach.
      <a class="src" href="${CATALOG_ENVIRONMENT}">Why AI work needs an environment</a>
      <span class="sep">&middot;</span>
      <a class="src" href="${CATALOG_PLATFORM}">The requirements</a></p>
 
   <div class="foot">
-    <p>None of this has been measured against an organization, and the ordering is reasoned from
-       what depends on what. If a row is wrong, or the order is wrong where you are,
-       <a class="src" href="mailto:${EMAIL}">say so</a>, and today I read it myself.</p>
+    <p>We haven't measured any of this against an organization. The order is reasoned from what depends on
+       what. If a row is wrong, or the order is wrong where you are,
+       <a class="src" href="mailto:${EMAIL}">say so</a>. Today I read it myself.</p>
     <p class="linkrow"><a class="src" href="${CATALOG_LAYERS}">The catalog</a>
        <span class="sep">&middot;</span><a class="src" href="${CATALOG_CUSTOMER_DATA}">Customer data, by cloud and model</a>
        <span class="sep">&middot;</span><a class="src" href="/notes/">Read the notes</a>
@@ -2952,9 +2923,7 @@ writePage(path.join(DIST, 'what-you-already-have', 'options', 'index.html'), `${
   'The options at each layer',
   'This list has moved into the Crinaro catalog.',
   'https://crinaro.ai/what-you-already-have/options/', '').replace('</head>',
-  `<meta http-equiv="refresh" content="0; url=${CATALOG_LAYERS}">\n</head>`)}
-<body>
-<div class="note-wrap">
+  `<link rel="canonical" href="${CATALOG_LAYERS}">\n<meta http-equiv="refresh" content="0; url=${CATALOG_LAYERS}">\n</head>`)}
   <h1>The options at each layer</h1>
   <p>This list has moved into the catalog:
      <a class="src" href="${CATALOG_LAYERS}">the products at each layer</a>.</p>
@@ -3130,60 +3099,61 @@ const customerDataHtml = `${pageHead(
 console.log('       customer data — built, not written: it lives in the catalog');
 
 const ADOPTION_BODY = [
-  [`Pick one thing your customers ask for: a claim, a permit, a booking change. Follow it from the
+  [`Pick one thing your customers ask for, like an insurance claim, a permit or a booking change. Follow it from the
     request to the result, and mark every handoff, every wait and every point where someone decides.
-    Mark too where the same kind of request goes to different teams that decide it differently. Draw
-    the way you build and change your own products as well: for software, that is its delivery
-    lifecycle. That map is what the other four steps&nbsp;change.`,
-   `Of the 6% of respondents McKinsey counts as getting significant value from AI, nearly three in
-    four report redesigning the work itself. One in four of the rest&nbsp;do.`,
+    Mark the places where the same kind of request goes to different teams, above all where they decide it differently.
+    Then draw how you build and change your own products, too. For software, that's the delivery lifecycle.
+    The other four steps change what's on this&nbsp;map.`,
+   ``,
    [[SOAI, "McKinsey, The state of AI in 2026, p.&nbsp;18"], ['/how-the-work-gets-done/', 'How to draw one path'], [CATALOG_LAYERS, 'What exists at each layer']]],
-  [`At each decision point, name who decides: a person, a team, or a team of agents that a named
-    person answers for. Where step 1 found two teams deciding the same thing, each in a way that works
-    for its own project, pick one owner and retire the other way. That happens in software, and in operations too. While you are learning, people keep the decisions and agents take the lookups
+  [`At each decision point, name who decides. It can be a person, a team, or a team of agents that a named
+    person answers for. Step 1 may have shown you two departments each deciding whether the same claim is covered,
+    in a way that works for its own project. Pick one owner and retire the other way, unless the business needs both. This happens in software, and in
+    operations too. While you're learning, let people keep the decisions and give agents the lookups
     and&nbsp;handoffs.`,
-   `Then list what each decision needs to know, and where that information lives today. A decision
-    made without the facts is a guess, whoever makes it. Anthropic's study of how businesses use its
+   `Then list what each decision needs to know, and where that information lives today. If you decide without the facts,
+    you're guessing, and that's true for people and agents alike. Anthropic's study of how businesses use its
     models suggests that complex work may be held back more by access to information than by what the
     model can&nbsp;do.`,
    [[ANTHROPIC_EI, "Anthropic Economic Index, September 2025"],
-    ['/notes/' + NOTE_ANSWER.slug + '/', NOTE_ANSWER.title], ['/how-the-work-gets-done/#ninety-days', 'The first ninety days']]],
-  [`Take stock of the tools you already pay for. Find what each one already covers for your agent teams,
-    close the gaps one at a time, and move the work over in&nbsp;stages.`,
-   `The catalog lists tools for each part of an agent setup. The platform requirements set out what the shared
-    place in step 4 has to&nbsp;do.`,
-   [['/what-you-already-have/', 'What you already have'], [CATALOG_LAYERS, 'See the catalog'],
+    ['/notes/' + NOTE_ANSWER.slug + '/', NOTE_ANSWER.title], ['/how-the-work-gets-done/#questions', 'The five questions']]],
+  [`Take stock of the tools you already pay for. Find out what each one covers for your agent teams, then
+    close the gaps one at a time and move the work over in&nbsp;stages.`,
+   `<a class="src" href="/what-you-already-have/">What you already have</a> is a checklist to hand to whoever runs your
+    platform. The catalog lists tools for each part of an agent setup. The platform requirements tell you what the
+    shared place in step 4 has to&nbsp;do.`,
+   [[CATALOG_LAYERS, 'See the catalog'],
     [CATALOG_PLATFORM, 'Platform requirements']]],
-  [`Letting people try AI on services you have approved is a quick way to find uses, and it can leave
-    the best work on one laptop.
-    Decide early how good work gets shared: a library where people publish what works for others to
-    reuse, a small central team that makes the best of it reliable and keeps it safe, or&nbsp;both.`,
-   `At first, work that uses no customer data can stay on staff computers, provided people there
-    cannot reach customer data in production. Once others rely on
-    the work, the work runs on a schedule, or it needs customer data, it needs a shared place
-    with&nbsp;controls.`,
+  [`Letting people try AI on services you've approved is a quick way to find uses for it. The catch is that
+    the best work can end up on one laptop, so decide early how good work gets shared. You could run a
+    library where people publish what works for others to reuse, or a small central team that makes the best
+    of it reliable and keeps it safe. You can also do&nbsp;both.`,
+   `At first, work that uses no customer data can stay on staff computers, as long as people can't reach
+    customer data in production from there. It needs a shared place with controls once others rely on it, once
+    it runs on a schedule, or once it needs customer&nbsp;data.`,
    [[CATALOG_ENVIRONMENT, 'Why AI work needs an environment']]],
-  [`Record each decision as a request moves: who made it, on what information, why, and what
-    happened next. That shows where AI helped and where it did not. Counting licenses shows&nbsp;neither.`,
-   `Start where an agent prepares a decision, and later where it makes one: without the record, nobody can say who
-    answered for the outcome. To know whether a change paid off, time and count the same request
-    before and&nbsp;after.`,
-   [['/how-the-work-gets-done/#ninety-days', 'The first ninety days']]],
+  [`Record each decision as a request moves: who made it, on what information, why, and what happened
+    next. That shows you where AI helped and where it didn't. Counting licenses won't show you&nbsp;either.`,
+   `Start where an agent prepares a decision, and later add the places where it makes one. Without the
+    record, nobody can say who answered for the outcome. To know whether a change paid off, time and count
+    the same request before and&nbsp;after.</p>
+        <p>Time saved isn't money yet. It reaches your plan when a delivery date comes forward, the same team handles
+    more requests, or an old system's contract ends. Decide which one you expect before you&nbsp;start.`,
+   [['/adoption/#ninety-days', 'The first ninety days']]],
 ];
 const adoptionHtml = workHtml.split('<main>')[0]
-  .replace('<title>How the work gets done · Crinaro.AI</title>', '<title>Adopting AI · Crinaro.AI</title>')
+  .replace('<title>How the work gets done · Crinaro.AI</title>', '<title>AI adoption · Crinaro.AI</title>')
   .replace(/content="Draw one path through your organization[^"]*"/g,
     'content="Adopting AI is an organizational change. Five steps for an executive: draw the work, name who decides, build on what you have, choose how AI spreads, and watch the decisions."')
-  .replace('<meta property="og:title" content="How the work gets done">', '<meta property="og:title" content="Adopting AI">')
+  .replace('<meta property="og:title" content="How the work gets done">', '<meta property="og:title" content="AI adoption">')
   .replace('https://crinaro.ai/how-the-work-gets-done/', 'https://crinaro.ai/adoption/')
   .replace(/<h1>How the work&nbsp;gets done\.<\/h1>\s*<p>[\s\S]*?<\/p>/,
 `<h1>Adopting AI is an organizational change.</h1>
-    <p>Done as an organizational change, adopting AI is the chance to reach the plan you committed
-       to, its budget and its dates, or to beat it. Done as a tool rollout, it speeds up the
-       organization you run today, waste and duplication included. The difference is redesigning
-       the work: <a class="src" href="${SOAI}">three in four of the organizations getting real value
-       from AI did</a>. Five steps do it; the first two come before you scale anything, and the
-       third builds on what you already pay for.</p>`)
+    <p>If you treat it that way, it's a chance to reach the plan you committed to, on its budget and its dates,
+       or to beat it. If you treat it as a tool rollout, you speed up the organization you run today, waste and
+       duplication included. <a class="src" href="${SOAI}">Nearly three in four</a> of the organizations getting
+       real value from AI say they redesigned the work. That doesn't guarantee the result, but it's the part
+       you&nbsp;control.</p>`)
   + `<main>
 
 <section class="paper">
@@ -3191,17 +3161,16 @@ const adoptionHtml = workHtml.split('<main>')[0]
     <div class="head narrow">
       <p class="eyebrow">Five steps</p>
       <h2>Run it like any change to how you&nbsp;work.</h2>
-      <p>Design agent teams the way you design any team: decide what each one owns and what it needs
-         (step 2) and where it runs (steps 3 and&nbsp;4).</p>
+      <p>AI often starts in IT and engineering and stays there. The real value comes when service, operations,
+         finance and everyone else who handles a request can use it too. Do the first two steps before you scale anything. Below them is a plan that takes one
+         customer request through all five in ninety&nbsp;days.</p>
     </div>
     <div class="narrow steps">
-      ${ADOPTION_STEPS.map(([t], i) => { const [a, b, links] = ADOPTION_BODY[i]; return `<div class="step panel">
+      ${ADOPTION_STEPS.map(([t], i) => { const [a, b, links] = ADOPTION_BODY[i]; return `<div class="step panel" id="step-${i + 1}">
         <span class="num" aria-hidden="true">${i + 1}</span>
         <div>
-        <p class="eyebrow">Step ${i + 1}</p>
-        <h3>${t}</h3>
-        <p>${a}</p>
-        <p>${b}</p>
+        <h3><span class="ext-vh">Step ${i + 1}: </span>${t}</h3>
+        ${b ? `<div class="sides"><p>${a}</p><p>${b}</p></div>` : `<p>${a}</p>`}
         <p class="links">${links.map(([h, l]) => `<a class="src" href="${h}">${l}</a>`).join(' <span class="sep">&middot;</span> ')}</p>
         </div>
       </div>`; }).join('\n      ')}
@@ -3209,40 +3178,38 @@ const adoptionHtml = workHtml.split('<main>')[0]
   </div>
 </section>
 
-<section class="band" id="questions">
+${NINETY_SECTION}
+
+<section id="start">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">The five questions</p>
-      <h2>Asked of every team, people or&nbsp;agents.</h2>
-      <p>You already answer these for every team of people you run. Ask them of each agent team as
-         well. The steps answer them for the whole organization: who owns each decision, where its
-         facts come from and who does the work (step 2), who builds the team (step 4), and how a
-         decision gets made (step 5).</p>
+      <p class="eyebrow">What it takes from you</p>
+      <h2>Somebody has to own what's nobody's&nbsp;job.</h2>
+      <p>If you can look after the platform you have, keep building on it and still hit your financial
+         goals, keep going. If you can't, or you want to beat them, changing how the work gets done takes three things from&nbsp;you.</p>
     </div>
-    <div class="verts">
-      ${ANSWERS.map((a, i) => `<div class="vert"><b>${QUESTIONS[i]}</b><span>${a}</span></div>`).join('\n      ')}
+    <div class="asks">
+      <div><p class="eyebrow">An owner</p>
+        <p>When KPMG <a class="src" href="https://kpmg.com/content/dam/kpmgsites/xx/pdf/2026/06/global-ai-pulse-q2.pdf">asked 2,145 leaders</a>
+           for its June 2026 report, only about a third said the roles, responsibilities and processes for governing AI were very
+           clear and well managed. Start with one executive who owns AI and its controls. Then decide who owns
+           the design, meaning each process, each system and the data behind&nbsp;it.</p></div>
+      <div><p class="eyebrow">A budget</p>
+        <p>Fund the people who build the agent teams and answer for them, the platform they run on, and the
+           work of removing what you already have twice. Allow for delivery dates that now depend on other teams. If you treat any of
+           this as free, the cost doesn't go away. It just gets harder to&nbsp;see.</p></div>
+      <div><p class="eyebrow">One number</p>
+        <p>Count how many systems need the same change to deliver one thing the business asked for, and report it
+           beside the plan. If you deliver faster and the count stays the same, you're running today's
+           organization faster. If the count falls year over year, that's a sign the redesign is&nbsp;working.</p>
+        <p class="links"><a class="src" href="/notes/${NOTE_COUNT.slug}/">${NOTE_COUNT.title}</a></p></div>
     </div>
-    <div class="head narrow" style="margin-top:2.6rem">
-      <p>The measure: the number of systems you change to deliver one thing the business asked for
-         goes down, year&nbsp;over&nbsp;year.
-         <a class="src" href="/notes/${NOTE_COUNT.slug}/">${NOTE_COUNT.title}</a></p>
-    </div>
+    <p class="note">${mailLine}</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="head narrow">
-      <p class="eyebrow">The detail</p>
-      <h2>Where to go&nbsp;next.</h2>
-      <p>Why costs can rise when agents go in, with McKinsey's figures, is on the
-         <a class="src" href="/#where-you-are">home page</a>. How to draw one path and what to decide in the first
-         ninety days is on <a class="src" href="/how-the-work-gets-done/">How the work gets done</a>.
-         If a step here does not hold in your organization, write and say why:
-         <a class="src" href="mailto:${EMAIL}?subject=Crinaro">${EMAIL}</a>.</p>
-    </div>
-  </div>
-</section>
+
+
 
 </main>
 ` + '<footer>' + workHtml.split('<footer>')[1];
@@ -3252,13 +3219,428 @@ writePage(path.join(DIST, 'adoption', 'index.html'), adoptionHtml.replace('</sty
   .steps .step h3 { margin:.2rem 0 .6rem; }
   .steps .step p + p { margin-top:.7rem; }
   .steps .links a { white-space:nowrap; }
-  .verts { display:grid; grid-template-columns:1fr; gap:0; border-top:1px solid var(--navy-2); }
-  .vert { display:grid; grid-template-columns:1fr; gap:.2rem; padding:1.15rem 0; border-bottom:1px solid var(--navy-2); }
-  @media (min-width:44rem) { .vert { grid-template-columns:12rem 1fr; gap:2rem; align-items:baseline; } }
-  .vert > b { font-family:var(--head); font-size:1.15rem; font-weight:500; color:#FFFFFF; text-wrap:balance; }
-  .vert span { color:var(--rblue); }
+  .months .links a { white-space:normal; }
 </style>`));
 console.log('       dist/adoption/ — the five steps for the whole organization');
+
+const widePage = ({ slug, title, desc, h1, lede, main }) => {
+  const url = `https://crinaro.ai/${slug}/`;
+  const page = workHtml.split('<main>')[0]
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${title} · Crinaro.AI</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${desc}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${title}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${desc}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, () => `<meta property="og:url" content="${url}">`)
+    .replace(/<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>/, () => `<h1>${h1}</h1>\n    <p>${lede}</p>`)
+    + `<main>\n${main}\n</main>\n<footer>` + workHtml.split('<footer>')[1];
+  fs.mkdirSync(path.join(DIST, slug), { recursive: true });
+  writePage(path.join(DIST, slug, 'index.html'), page);
+  console.log(`       dist/${slug}/`);
+};
+
+const RISKS = [
+  ['Customer data goes where nobody can trace it',
+   'Which AI services receive customer data today, and who approved each one? Can anyone reach it in production from a&nbsp;laptop?',
+   'Limit what people can reach from their own computers, and approve which AI services may take customer&nbsp;data.',
+   [[CATALOG_CUSTOMER_DATA, 'Customer data, by cloud and model']]],
+  ['People use AI services nobody approved',
+   'Do people use a personal AI account for work, or could&nbsp;they?',
+   'Give them an approved service that does the job, and name who approves each new&nbsp;one.',
+   [[CATALOG_ENVIRONMENT, 'Why AI work needs an environment']]],
+  ['Work others rely on runs on one laptop',
+   'What stops when its owner takes&nbsp;leave?',
+   'Move it to a shared place once others rely on it, it runs on a schedule, or it needs customer&nbsp;data.',
+   [[CATALOG_ENVIRONMENT, 'Why AI work needs an environment']]],
+  ['Nobody can say who decided',
+   'For one decision an agent prepared: who made it, on what information, and&nbsp;why?',
+   'Record each decision as it is made, and name a person who answers for every agent&nbsp;team.',
+   [['/how-the-work-gets-done/#questions', 'The five questions']]],
+  ['You can\'t show it to an auditor',
+   'Which AI services fall under your obligations, such as HIPAA or PCI, and what would you&nbsp;show?',
+   'Match each obligation to the control that meets it and the record that proves&nbsp;it.',
+   [[CATALOG_CUSTOMER_DATA, 'Customer data, by cloud and model']]],
+  ['Nobody is watching the spend',
+   'What did each team spend on AI last month, and who would notice if it&nbsp;doubled?',
+   'Give each agent team a budget and a limit, and one owner who sees the&nbsp;bill.',
+   [[CATALOG_PLATFORM, 'Platform requirements']]],
+];
+widePage({
+  slug: 'risks', title: 'Risks',
+  desc: 'Six risks AI brings into an organization, a question to ask about each one, what reduces it, and the platform your agents need.',
+  h1: 'Know what your agents can reach, then decide what else to trust them&nbsp;with.',
+  lede: `Each risk here comes with a question you can ask
+       this week, and what reduces the&nbsp;risk.`,
+  main: `
+<section class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Six risks</p>
+      <h2>Ask these six&nbsp;questions.</h2>
+    </div>
+    <div class="cols panels pick">
+      ${RISKS.map(([risk, ask, closes, links]) => `<div class="col">
+        <h3>${risk}</h3>
+        <p><span class="lbl2">Ask:</span> ${ask}</p>
+        <p><span class="lbl2">What reduces it:</span> ${closes}</p>
+        ${linkRow(links)}</div>`).join('\n      ')}
+    </div>
+    <p class="note" id="ai-readiness">Start with the computers people already use. We're rebuilding AI readiness, a free plugin, so
+       that it does one thing. It would show one person what the AI tools on their computer can reach, and the
+       risk of&nbsp;it. This version isn't released&nbsp;yet.
+       <a class="src" href="/what-we-are-building/#ai-readiness">What it would show, and what it wouldn't do</a></p>
+  </div>
+</section>
+
+<section class="band" id="platform">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">The platform</p>
+      <h2>Your agents need a platform&nbsp;too.</h2>
+      <p>You already run a platform for what you sell. Your agents can start on staff computers, as long as
+         people can't reach customer data in production from there. To scale, they need a platform of their
+         own, with controls and a budget line. It has to settle three&nbsp;things.</p>
+    </div>
+    <div class="asks">
+      <div><p class="eyebrow">Where they run</p>
+        <p>A shared place, so the work carries on when its owner is away and each run is kept apart
+           from the&nbsp;others.</p>
+        ${linkRow([[CATALOG_ENVIRONMENT, 'Why AI work needs an environment']])}</div>
+      <div><p class="eyebrow">What they can reach</p>
+        <p>The AI models you've approved, and the company knowledge each decision rests on. Each agent
+           team gets what its work needs and no&nbsp;more.</p>
+        ${linkRow([['/what-you-already-have/', 'What you already have']])}</div>
+      <div><p class="eyebrow">What gets checked</p>
+        <p>The checks before anything goes live, and a record of who decided what. Your security
+           lead sets the checks, and an owner reads the&nbsp;record.</p>
+        ${linkRow([[CATALOG_PLATFORM, 'Platform requirements']])}</div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Next</p>
+      <h2>Then take the five&nbsp;steps.</h2>
+      <p>The five steps on <a class="src" href="/adoption/">AI adoption</a> start with drawing the work and naming who
+         decides, and they end with a record of each decision. Finding out who can reach customer data comes in
+         the first month of <a class="src" href="/adoption/#ninety-days">the first ninety&nbsp;days</a>. ${mailLine}</p>
+    </div>
+  </div>
+</section>
+` });
+
+const PRODUCT = [
+  ['Decide what to build',
+   'Drafting requirements from what customers asked for, what each system does today, and why past decisions were made, if somebody wrote it&nbsp;down.',
+   'Agreeing on what it\'s worth: which result, for whom, and the number that will show&nbsp;it.', []],
+  ['Break it down',
+   'Reading the software and listing what a change may&nbsp;touch.',
+   'Knowing who owns each part. That isn\'t in the software, so somebody has to write it&nbsp;down.',
+   [['/notes/the-last-hop/', 'The last hop nobody wrote down']]],
+  ['Build it',
+   'Writing and changing software from a clear written&nbsp;request.',
+   'Owning it after the deadline. If you build faster in a place nobody answers for, you\'ve got one more thing to&nbsp;maintain.',
+   [[`/notes/${NOTE.slug}/`, 'Why do we have five user APIs']]],
+  ['Check it',
+   'Running the tests, and comparing each change with what was asked&nbsp;for.',
+   'Deciding what a good result is, and who says&nbsp;yes.',
+   [['/notes/same-request-same-answer/', 'Same request, same answer']]],
+  ['Fix it',
+   'Finding where a defect starts, and proposing the&nbsp;fix.',
+   'Keeping the promise you made to the customer, and deciding which fix comes&nbsp;first.', []],
+  ['Learn from it',
+   'Listing what each request changed, next to the repeats people expected before it&nbsp;started.',
+   'Acting on the repeats, so the next request changes fewer&nbsp;systems.',
+   [[`/notes/${NOTE_COUNT.slug}/`, NOTE_COUNT.title]]],
+];
+widePage({
+  slug: 'velocity', title: 'Velocity',
+  desc: 'What AI helps product and engineering teams with today, what has not changed, and why value and ownership come first.',
+  h1: 'AI speeds up the building. Value and ownership still&nbsp;decide.',
+  lede: `Building is one stage of six. If it speeds up and the others don't, your customer waits just as long.
+       Agents can help at every stage now. When people agree on what's worth building and who answers for it,
+       the time you save can reach the delivery&nbsp;date.`,
+  main: `
+<section class="band">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Before the agents</p>
+      <h2>Align on value, then&nbsp;ownership.</h2>
+      <p>If product and engineering disagree on either one, agents deliver the disagreement&nbsp;faster.</p>
+    </div>
+    <div class="asks">
+      <div><p class="eyebrow">Value</p>
+        <p>One result the business asked for, and the number that will show it. Product, engineering
+           and whoever funds the work agree on both before it&nbsp;starts.</p>
+        ${linkRow([['/adoption/#ninety-days', 'The first ninety days']])}</div>
+      <div><p class="eyebrow">Ownership</p>
+        <p>One team answerable for each part of the product, long after the current deadline, with
+           the authority and the budget to look after&nbsp;it.</p>
+        ${linkRow([['/how-the-work-gets-done/#questions', 'The five questions']])}</div>
+      <div><p class="eyebrow">The written request</p>
+        <p>When the result is wrong, fix what was asked for or how the agent is instructed. Both are written down,
+           so the next person gets the correction too, and you can test against&nbsp;it.</p>
+        ${linkRow([['/notes/prompting-to-specifying/', 'From prompting to specifying']])}</div>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Stage by stage</p>
+      <h2>What AI helps with, and what hasn't&nbsp;changed.</h2>
+    </div>
+    ${PRODUCT.map(([stage, helps, same, links]) => `<div class="pair">
+      <h3>${stage}</h3>
+      <div><p class="eyebrow">AI helps today</p><p>${helps}</p></div>
+      <div><p class="eyebrow">Still the same</p><p>${same}</p>${links.length ? linkRow(links) : ''}</div>
+    </div>`).join('\n    ')}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Next</p>
+      <h2>Draw one&nbsp;path.</h2>
+      <p><a class="src" href="/how-the-work-gets-done/">How the work gets done</a> shows how to follow one request and
+         where the agents go. <a class="src" href="${CATALOG_LAYERS}">The catalog</a> lists the products at
+         each&nbsp;layer. ${mailLine}</p>
+    </div>
+  </div>
+</section>
+` });
+
+const SAME_RESULT = [
+  ['How it started',
+   'Each company came with its own systems, its own data and its own way of&nbsp;working.',
+   'Each project was paid to reach its goal, and it left its own system&nbsp;behind.'],
+  ['Why it stayed',
+   'The deal closed and attention moved on. Combining the systems was often work nobody had&nbsp;funded.',
+   'The project ended, and its team was left owning whatever it had touched. Nobody had a budget to retire the old&nbsp;system.'],
+  ['What you pay for',
+   'Two contracts, two teams, and two answers about the same&nbsp;customer.',
+   'You make one change in several places, and nobody dares switch the old systems&nbsp;off.'],
+];
+const INTEGRATE = [
+  ['Put it on one foundation',
+   'Bring the infrastructure into line first, in the cloud and in your own data centers. Until it all runs the same way, you may have to do later steps more than&nbsp;once.',
+   'where each system runs, and who answers for&nbsp;it.'],
+  ['Give everyone one way to sign in',
+   'Grant access in one place and remove it in one place, for staff and for agents. Don\'t wait for this step to check who can reach what. Find that out in the first month of <a class="src" href="/adoption/#ninety-days">the ninety-day plan</a>, and close what shouldn\'t be open. This step makes it&nbsp;last.',
+   'who approves access, and how fast it ends when somebody&nbsp;leaves.'],
+  ['Bring every computer under one setup',
+   'Give every computer the same protection, the same support, and the same rules about which AI services people can&nbsp;use.',
+   'one standard, and the date the old one&nbsp;ends.'],
+  ['Combine the products, and retire the copies',
+   'Start by asking whether the business needs both. Ask it of operations too: if two departments each check the same claim, do you need both checks? Where two systems do the same job for the same customers, choose the one that&nbsp;stays. Move customers and data to it, keep the records you have to keep, and switch the other off. The saving arrives when its contracts and support end, so that\'s the date to&nbsp;report.',
+   'which one stays, and who pays to move everybody to it. If you keep both, write down&nbsp;why.'],
+];
+widePage({
+  slug: 'integration', title: 'Integration',
+  desc: 'Acquisitions and years of projects leave the same thing behind: several systems doing one job. What AI changes, four steps in order, and what to ask before you buy.',
+  h1: 'Bought or built, you\'re paying for it&nbsp;twice.',
+  lede: `Acquisitions and years of projects leave you with the same thing: several systems doing one job, and
+       technical debt that grows every year it waits. The way out is the same too, and it's a chance to run the
+       business you meant to buy, or meant to&nbsp;build.`,
+  main: `
+<section class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Two roads</p>
+      <h2>Different start, same&nbsp;result.</h2>
+    </div>
+    ${SAME_RESULT.map(([row, bought, built]) => `<div class="pair">
+      <h3>${row}</h3>
+      <div><p class="eyebrow">You bought companies</p><p>${bought}</p></div>
+      <div><p class="eyebrow">You ran projects for years</p><p>${built}</p></div>
+    </div>`).join('\n    ')}
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">What AI changes</p>
+      <h2>AI can help you combine them, or help you add&nbsp;more.</h2>
+    </div>
+    <div class="asks">
+      <div><p class="eyebrow">What gets easier</p>
+        <p>Reading old software nobody remembers, comparing what two systems do, and drafting the tests
+           that show the move&nbsp;worked.</p>
+        ${linkRow([['/velocity/', 'What AI helps with today']])}</div>
+      <div><p class="eyebrow">What gets worse</p>
+        <p>It's cheaper now to ask the team that owns something, and it's cheaper to build your own. Only asking
+           still reaches somebody who can say no. And an agent uses whichever copy it's given, right or&nbsp;wrong.</p>
+        ${linkRow([[`/notes/${NOTE.slug}/`, 'Why do we have five user APIs']])}</div>
+      <div><p class="eyebrow">What stays yours</p>
+        <p>Saying which one stays. Agents can lay the two side by side, but only somebody with the
+           authority and the budget can end&nbsp;one.</p>
+        ${linkRow([['/adoption/#step-2', 'Name who decides']])}</div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Four steps</p>
+      <h2>Take it in this&nbsp;order.</h2>
+      <p>After an acquisition, start with the first step. If your duplicates came from years of projects, some of
+         the first three may be done already, and the work is in the fourth. Either way, draw how the work runs
+         today before you move any of&nbsp;it.</p>
+    </div>
+    <div class="narrow steps">
+      ${INTEGRATE.map(([t, body, decide], i) => `<div class="step panel">
+        <span class="num" aria-hidden="true">${i + 1}</span>
+        <div>
+        <h3><span class="ext-vh">Step ${i + 1}: </span>${t}</h3>
+        <p>${body}</p>
+        <p style="margin-top:.7rem"><span class="lbl2">You decide:</span> ${decide}</p>
+        </div>
+      </div>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="before-you-buy">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Before the next one</p>
+      <h2>Three questions before you buy, or&nbsp;build.</h2>
+      <p>They're all cheaper to answer before the money is&nbsp;committed.</p>
+    </div>
+    <div class="cols panels">
+      <div class="col"><p class="eyebrow">People</p>
+        <p>Who knows how it works, and will they still be here in a year? If it lives in one
+           person's head, write it down&nbsp;first.</p></div>
+      <div class="col"><p class="eyebrow">Process</p>
+        <p>Whose way of working will it follow, theirs or yours? Decide that for each process, and name who owns&nbsp;it.</p></div>
+      <div class="col"><p class="eyebrow">Technology</p>
+        <p>Which of these do we already have, and which one stays? Put the cost of retiring the other one in
+           the&nbsp;plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Next</p>
+      <h2>Fund it as its own&nbsp;work.</h2>
+      <p>Naming one owner stops the next copy, but it doesn't remove the ones you have. No project will do that
+         on the side, because a project has its own goal. So give it an owner, a budget and a date. Then report the day each old contract ends and the cost that goes with&nbsp;it. That's money you can put toward the
+         plan you committed to. Step 1 of <a class="src" href="/adoption/">AI adoption</a> shows how to draw the
+         work and mark every place it's done&nbsp;twice. ${mailLine}</p>
+    </div>
+  </div>
+</section>
+` });
+
+widePage({
+  slug: 'what-we-are-building', title: 'What we are building',
+  desc: 'Tools you can use today, three agent teams that try this approach on our own work, a plugin being rebuilt, and two more that are designed and not built.',
+  h1: "What we're building, and how we test&nbsp;it.",
+  lede: `The parts you can use today come first. Then the three agent teams that try this approach on our own
+       work, the plugin we're rebuilding, and two more we've designed and haven't&nbsp;built.`,
+  main: `<section id="building" class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Published</p>
+      <h2>Tools you can use&nbsp;today.</h2>
+      <p>Before you buy anything, it helps to know what's already out there, what a platform for agents has
+         to do, and where shared AI work should live. We've published something on each. All three come from
+         AI-SDLC, our private reference for how a whole organization delivers work once agents are doing
+         part of&nbsp;it.</p>
+    </div>
+    <div class="cols tools">
+      <div class="col"><div class="rule"></div>
+        <h3>What's out there, layer by layer</h3>
+        <p>The catalog lists the tools at each layer, what each one covers, and the compliance its maker
+           states, such as HIPAA or ISO 27001. Every row shows the date it was read. It's a list, and nothing in it is&nbsp;ranked.</p>
+        <p class="links"><a class="src" href="${CATALOG_LAYERS}">See the catalog</a></p></div>
+      <div class="col"><div class="rule"></div>
+        <h3>A platform for your agent teams</h3>
+        <p>Give it a budget line of its own. It covers where your agents work, the models and company
+           knowledge they use, and the checks before anything goes live. The requirements spell out what it
+           has to&nbsp;do.</p>
+        <p class="links"><a class="src" href="${CATALOG_PLATFORM}">The requirements</a></p></div>
+      <div class="col"><div class="rule"></div>
+        <h3>Where shared AI work should live</h3>
+        <p>People build useful things with AI, and the work can sit on one laptop until its owner leaves and takes it with them. If they can reach live customer data from that laptop, some of it may be in
+           there too. The walkthrough shows which gaps no product in the catalog fills, and where we can help
+           you&nbsp;decide.</p>
+        <p class="links"><a class="src" href="${CATALOG_ENVIRONMENT}">The walkthrough</a>
+           <span class="nb"><span class="sep">&middot;</span> <a class="src" href="${CATALOG_CUSTOMER_DATA}">Customer data, by cloud and model</a></span></p></div>
+    </div>
+  </div>
+</section>
+${TEAMS_SECTION}
+<section id="ai-readiness" class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Being built</p>
+      <h2>See what AI can reach from one&nbsp;computer.</h2>
+      <p>We're rebuilding AI readiness, a free plugin in our public marketplace, so that it does one thing.
+         This version isn't released&nbsp;yet.</p>
+    </div>
+    <div class="cols panels">
+      <div class="col"><p class="eyebrow">It would show</p>
+        <p>The services AI is connected to, the folders it can read, which known sign-in files it finds, and
+           other AI tools. Each thing it shows would come with one change you could make to reduce the risk. It would
+           also say what it didn't check, such as the Mac's&nbsp;Keychain.</p></div>
+      <div class="col"><p class="eyebrow">It would leave to you</p>
+        <p>Every change. It wouldn't alter a setting, give you a score or recommend a&nbsp;product.</p></div>
+      <div class="col"><p class="eyebrow">It would not do</p>
+        <p>Open a document or a sign-in file, show any key it meets in a settings file, or send anything to&nbsp;us. The AI provider still processes
+           the conversation, under the terms of the account in&nbsp;use.</p></div>
+    </div>
+    <p class="note" style="margin-top:1.8rem">It would run in the Claude desktop app, on a Mac first. The version
+       in the marketplace today does something else. It's a longer assessment that follows one
+       customer request, and the new version will replace&nbsp;it.</p>
+  </div>
+</section>
+${PLANNED_SECTION}
+<section class="paper">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Next</p>
+      <h2>Start with the five&nbsp;steps.</h2>
+      <p>You don't need any of this to begin. <a class="src" href="/adoption/">AI adoption</a> has the five steps
+         and the ninety-day plan, and <a class="src" href="/risks/">Risks</a> has six questions to ask this week.
+         ${mailLine}</p>
+    </div>
+  </div>
+</section>
+` });
+
+writePage(path.join(DIST, '404.html'), `${pageHead(
+  'Page not found',
+  'There is no page at this address. Links to the main pages of Crinaro.AI.',
+  '', '  .routes { list-style:none; margin:0; padding:0; }\n  .routes li { margin:0 0 .9rem; }')
+  .replace('<meta property="og:url" content="">\n', '')}
+  <h1>There's no page at this address</h1>
+  <p class="standfirst">The link may be old, or there may be a typo in the address. Here are the main pages.</p>
+  <ul class="routes">
+    <li><a class="src" href="/">Home</a></li>
+    <li><a class="src" href="/adoption/">AI adoption: the five steps</a></li>
+    <li><a class="src" href="/risks/">Risks, and what to put in place</a></li>
+    <li><a class="src" href="/velocity/">Velocity: product and engineering</a></li>
+    <li><a class="src" href="/integration/">Integration: acquisitions and years of projects</a></li>
+    <li><a class="src" href="/what-you-already-have/">What you already have</a></li>
+    <li><a class="src" href="/how-the-work-gets-done/">How the work gets done</a></li>
+    <li><a class="src" href="/what-we-are-building/">What we're building</a></li>
+    <li><a class="src" href="/notes/">Notes</a></li>
+    <li><a class="src" href="https://crinaro.ai/catalog/">The catalog</a></li>
+  </ul>
+</div>
+</body>
+</html>`);
+console.log('       dist/404.html');
 
 fs.writeFileSync(path.join(DIST, 'CNAME'), 'crinaro.ai\n');
 
@@ -3274,6 +3656,8 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
   `  <url><loc>https://crinaro.ai/notes/</loc><changefreq>monthly</changefreq></url>\n` +
   `  <url><loc>https://crinaro.ai/how-the-work-gets-done/</loc><changefreq>monthly</changefreq></url>\n` +
   `  <url><loc>https://crinaro.ai/adoption/</loc><changefreq>monthly</changefreq></url>\n` +
+  ['risks', 'velocity', 'integration', 'what-we-are-building'].map(p =>
+    `  <url><loc>https://crinaro.ai/${p}/</loc><changefreq>monthly</changefreq></url>\n`).join('') +
   `  <url><loc>https://crinaro.ai/what-you-already-have/</loc><changefreq>monthly</changefreq></url>\n` +
   NOTES.map(n =>
     `  <url><loc>https://crinaro.ai/notes/${n.slug}/</loc><lastmod>${n.date}</lastmod></url>\n`).join('') +
@@ -3281,7 +3665,7 @@ fs.writeFileSync(path.join(DIST, 'sitemap.xml'),
 
 const pageCount = (function count(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).reduce((n, e) =>
-    n + (e.isDirectory() ? count(path.join(dir, e.name)) : (e.name.endsWith('.html') ? 1 : 0)), 0);
+    n + (e.isDirectory() ? count(path.join(dir, e.name)) : (e.name.endsWith('.html') && e.name !== '404.html' ? 1 : 0)), 0);
 })(DIST);
 
 fs.writeFileSync(path.join(DIST, 'README.md'), [
@@ -3297,8 +3681,12 @@ fs.writeFileSync(path.join(DIST, 'README.md'), [
   '| `index.html` | The claim, the question the page answers, and the routes into the rest |',
   '| `notes/` | The written pieces, each argued at length |',
   '| `what-you-already-have/` | Where to start, and what an empty layer costs |',
-  '| `adoption/` | Adopting AI: five steps for the whole organization |',
-  '| `how-the-work-gets-done/` | The pattern for putting agents to work, the first ninety days, and the agent teams that test part of it |',
+  '| `adoption/` | Adopting AI: five steps, the first ninety days, and what it takes |',
+  '| `risks/` | Six risks, the platform agents need, and the AI readiness plugin |',
+  '| `velocity/` | What AI helps with today, and what is still the same |',
+  '| `integration/` | Acquisitions and years of projects: combining duplicate systems |',
+  '| `what-we-are-building/` | Tools to use today, the agent teams that test part of this, and the plugins being built |',
+  '| `how-the-work-gets-done/` | How to draw one path, where agents fit, and the five questions for every agent team |',
   '| `email/` | The email signature images |',
   '| `src/` | The generators and the logo SVGs |',
   '',
