@@ -54,6 +54,7 @@ const EXT_CSS = `<style>.ext-m { font-size:.78em; margin-left:.1em; vertical-ali
   .ext-vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }</style>`;
 const MENU = [
   ['/adoption/', 'AI adoption'],
+  ['/risks/', 'Risks'],
   ['https://crinaro.ai/catalog/', 'Catalog'],
   ['/notes/', 'Notes'],
 ];
@@ -61,7 +62,7 @@ const MENU_CSS = `<style>.menu { background:#0B2545; border-bottom:1px solid #29
   .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
   .menu .home { margin-right:auto; display:block; }
   .menu .home svg { display:block; width:13rem; height:auto; }
-  .menu .bar a, .menu button { font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
+  .menu .bar a, .menu button { white-space:nowrap; font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
   .menu .bar .to { padding:.35rem 0; border-bottom:2px solid transparent; }
   .menu .to:hover, .menu .to[aria-current] { border-bottom-color:#4FA98A; }
   .menu button { background:#143456; border:1px solid #4FA98A; border-radius:0; padding:.5rem 1rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
@@ -76,20 +77,20 @@ const MENU_CSS = `<style>.menu { background:#0B2545; border-bottom:1px solid #29
   }
   .menu .panel ul { list-style:none; margin:0 auto; padding:0 1.5rem; max-width:62rem; box-sizing:border-box; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; }
   .menu .panel li { grid-column:span 2; }
-  .menu .panel li:nth-child(-n+2) { grid-column:span 3; }
+  .menu .panel li:nth-child(n+4) { grid-column:span 3; }
   .menu .panel li { margin:0; }
   .menu .panel a { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; padding:1rem 1.1rem; background:#F2F6F8; border-left:4px solid #1F6047; color:#0B2545; text-decoration:none; }
   .menu .panel a:hover, .menu .panel a[aria-current] { background:#DDEBE5; }
   .menu .panel b { font-family:var(--head); font-weight:500; font-size:1.02rem; line-height:1.4; text-wrap:balance; }
   .menu .panel span { font-size:.88rem; color:#1F6047; }
   .menu .panel .extra { display:none; }
-  @media (max-width:52rem) {
+  @media (max-width:58rem) {
     .menu .bar .to, .menu .long { display:none; }
     .menu .short { display:inline; }
     .menu .bar { gap:1rem; }
     .menu .panel { padding:1rem 0 1.4rem; }
     .menu .panel ul { grid-template-columns:1fr; gap:.5rem; }
-    .menu .panel li, .menu .panel li:nth-child(-n+2) { grid-column:auto; }
+    .menu .panel li, .menu .panel li:nth-child(n+4) { grid-column:auto; }
     .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
     .menu .panel .extra { display:block; }
   }</style>`;
@@ -830,7 +831,33 @@ const CSS = `${FONTS}
   .shock .src-note { font-size:.85rem; margin-top:1.6rem; max-width:none; }
   @media (min-width:52rem) { .shock .three-up { grid-template-columns:repeat(3,1fr); } }
   .angles { display:grid; grid-template-columns:1fr; gap:1.2rem; }
-  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col:nth-child(-n+2) { grid-column:span 3; } }
+  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col.aside { grid-column:1 / -1; } }
+  .angles .col.aside { border-left-color:#5B84A9; }
+  .fork { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  @media (min-width:52rem) { .fork { grid-template-columns:1fr 1fr; gap:1.6rem; } }
+  .band .fork > div { display:flex; flex-direction:column; gap:.8rem; padding:1.6rem 1.6rem 1.5rem; border-top:6px solid; color:var(--ink,#0B2545); }
+  .band .fork h3 { font-family:var(--head); font-weight:500; font-size:1.3rem; color:#0B2545; }
+  .band .fork p { color:#2B415E; margin:0; }
+  .band .fork .eyebrow { font-weight:700; }
+  .band .fork .links { margin-top:auto; }
+  .band .fork .src { color:#1B5C46; white-space:normal; }
+  .fork .worse { background:#FDF1EA; border-color:#B4431C; }
+  .band .fork .worse .eyebrow { color:#A23A16; }
+  .fork .better { background:#EAF4EF; border-color:#4FA98A; }
+  .band .fork .better .eyebrow { color:#1B5C46; }
+  .copies { display:flex; align-items:center; gap:1rem; min-height:5.2rem; }
+  .copies .n { display:grid; grid-template-columns:repeat(3,auto); gap:.45rem; }
+  .copies .n:first-child { grid-template-columns:auto; }
+  .copies i { display:block; width:2.4rem; height:1.5rem; border:2px solid #5B6E80; background:#FFFFFF; }
+  .worse .copies .n:last-child i { border-color:#B4431C; background:#F3C9B6; }
+  .better .copies .n:last-child i { border-color:#1B5C46; background:#A9D6C4; width:3.6rem; height:2.2rem; }
+  .copies b { font-family:var(--head); font-weight:500; font-size:.9rem; color:#0B2545; }
+  .copies b::after { content:" \\2192"; }
+  .phase { margin-top:2rem; }
+  .phase + .phase { margin-top:2.6rem; }
+  .phase .ph { font-family:var(--head); font-weight:500; font-size:1.35rem; margin:.2rem 0 1rem; }
+  .phase .steps { display:grid; grid-template-columns:1fr; gap:1rem; }
+  .phase .steps .step.panel { margin-top:0; }
   .angles .col { display:flex; flex-direction:column; gap:.6rem; background:#FFFFFF; border-left:4px solid var(--green); padding:1.5rem 1.6rem; }
   .angles .eyebrow { color:var(--green); font-weight:700; margin:0; }
   .angles h3 { font-family:var(--head); font-weight:500; font-size:1.25rem; line-height:1.35; text-wrap:balance; }
@@ -842,8 +869,9 @@ const CSS = `${FONTS}
   .steps .step .sides p + p + p { grid-column:1 / -1; margin-top:.4rem; }
   @media (min-width:60rem) {
     .steps .sides { grid-template-columns:1fr 1fr; gap:2.2rem; }
-    #steps .steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-    #steps .steps .step.panel { margin-top:0; }
+    .phase .steps.n3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .phase .steps.n3 .step.panel { grid-template-columns:minmax(0,1fr); align-content:start; }
+    .phase .steps.n3 .num { margin-bottom:.6rem; }
   }
   .pair { padding:1.1rem 0; }
   section:not(.band):not(.paper) .asks > div { background:var(--ground); border-top-color:var(--green); }
@@ -896,6 +924,7 @@ const CSS = `${FONTS}
   #planned .cols + .after { margin-top:2.1rem; }
   .cols.months .col .links { margin:.35rem 0 0; }
   .cols.months .rule { align-self:start; }
+  .months .links a { white-space:normal; }
   .figure { margin:2.2rem 0 .9rem; font-family:var(--head); font-weight:500; }
   .note.figcap { margin-top:.8rem; }
   .flow.stream { margin:0; }
@@ -1666,22 +1695,24 @@ const NINETY_SECTION = `
 <section class="band" id="ninety-days">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">The first ninety days</p>
-      <h2>One path, your&nbsp;own&nbsp;people,<br>three decisions.</h2>
-      <p>One path is a single customer request, followed from start to finish. It's small enough to start with
-         the people you have, and it shows you whether to fund the next one. Each month ends with something you
+      <p class="eyebrow">Step 4: the first ninety&nbsp;days</p>
+      <h2>Ninety days, one path,<br>three&nbsp;decisions.</h2>
+      <p>One path is a single customer request, followed from start to finish. It shows you which copies you're paying
+         for, and it's small enough to start with the people you&nbsp;have. Each month ends with something you
          can show whoever approves the&nbsp;money.</p>
     </div>
     <div class="cols months panels">
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Days 1 to 30</p>
         <h3>Who owns the path?</h3>
-        <p>Draw it, and name one owner for the outcome. Put a name against every step, every system
+        <p>Draw it, and name one owner for the outcome. Agree with whoever funds the work on the number that
+           will show the result. Put a name against every step, every system
            and every agent already running. Work with your security lead to mark where people can reach
            customer data in production systems from a laptop. Time the request, note what it costs, and count
            the handoffs, the re-entries and the times somebody checks two records against each other.</p>
         <p><b>You have:</b> one page with the path, its owner, and a name or a blank at every step.</p>
         <div>
+        <p class="links"><a class="src" href="/velocity/#align">How to agree on value and ownership</a></p>
         <p class="links"><a class="src" href="${CATALOG_ENVIRONMENT}">Why AI work needs an environment</a></p></div></div>
       <div class="col"><div class="rule"></div>
         <p class="eyebrow">Days 31 to 60</p>
@@ -1721,7 +1752,7 @@ const TEAMS_SECTION = `
       <p class="eyebrow">How we test it</p>
       <h2>Three teams of agents, three different problems.</h2>
       <p>Each team keeps one thing maintained after it was built. That tests one part of
-         <a class="src" href="/adoption/#ninety-days">the ninety-day plan</a>, that the owner&nbsp;stays. None of them tests a path across departments, or the ninety days. The
+         <a class="src" href="/integration/#ninety-days">the ninety-day plan</a>, that the owner&nbsp;stays. None of them tests a path across departments, or the ninety days. The
          marketplace is public, so you can read its&nbsp;history.</p>
     </div>
     <div class="cols panels">
@@ -1746,7 +1777,7 @@ const PLANNED_SECTION = `
     <div class="head narrow">
       <p class="eyebrow">Planned, not released</p>
       <h2>Two more, designed.</h2>
-      <p>Two plugins are planned for the marketplace above, and neither is built&nbsp;yet. <a class="src" href="/adoption/#ninety-days">The ninety-day plan</a> doesn't need either of&nbsp;them.</p>
+      <p>Two plugins are planned for the marketplace above, and neither is built&nbsp;yet. <a class="src" href="/integration/#ninety-days">The ninety-day plan</a> doesn't need either of&nbsp;them.</p>
     </div>
     <div class="cols four planned panels">
       <div class="col"><div class="rule"></div>
@@ -1790,13 +1821,13 @@ const ADOPTION_STEPS = [
 
 const PROBLEMS = [
   ['We\'ve spent on AI and can\'t see the&nbsp;return.',
-   'Five steps any department can use, and a ninety-day plan that times one request before and&nbsp;after.',
+   'Five steps any department can use, and the owner, the budget and the number they take from&nbsp;you.',
    '/adoption/', 'AI adoption'],
   ['We\'re paying for the same thing&nbsp;twice.',
-   'It happens after acquisitions, and after years of projects. Here\'s how to combine what you have and retire the&nbsp;rest.',
+   'It happens after acquisitions, and after years of projects. Four steps to combine what you have, and a ninety-day plan to start the hard&nbsp;one.',
    '/integration/', 'Integration'],
   ['We\'re building faster but not delivering&nbsp;sooner.',
-   'Why the time you save may not reach the customer, where AI helps today, and what hasn\'t&nbsp;changed.',
+   'How to agree on what the work is worth and who owns it, so the time AI saves can reach the&nbsp;customer.',
    '/velocity/', 'Velocity'],
   ['I can\'t tell you where our customer data&nbsp;goes.',
    'Six questions you can ask this week, what lowers each risk, and the platform your agents will&nbsp;need.',
@@ -1889,20 +1920,39 @@ ${CSS}
 <section id="angles" class="paper">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">Start from your problem</p>
-      <h2>Which of these is&nbsp;yours?</h2>
+      <p class="eyebrow">Three approaches</p>
+      <h2>Improve how your organization runs and&nbsp;delivers.</h2>
       <p>Start with whatever is between you and that&nbsp;plan.</p>
     </div>
     <div class="angles">
-      ${PROBLEMS.map(([say, what, href, label], i) => `<div class="col"${i === 0 ? ' id="adoption"' : ''}>
+      ${PROBLEMS.map(([say, what, href, label], i) => i === 3 ? '' : `<div class="col${i === 4 ? ' aside' : ''}"${i === 0 ? ' id="adoption"' : ''}>
         <p class="eyebrow">${label}</p>
         <h3>${say}</h3>
         <p>${what}</p>
-        <p class="links"><a class="src" href="${href}">${['The five steps', 'How to combine them', 'What AI helps with', 'The six questions', 'See the catalog'][i]}</a></p></div>`).join('\n      ')}
+        <p class="links"><a class="src" href="${href}">${['The five steps', 'The four steps', 'Value, then ownership', '', 'See the catalog'][i]}</a></p></div>`).join('\n      ')}
     </div>
     <p class="note" id="building">Whichever you pick, count how many systems need the same change to deliver one thing the business
        asked for. That number should fall, year over&nbsp;year. We test part of this on our own work first:
        <a class="src" href="/what-we-are-building/">what we're building, and how we test it</a>.</p>
+  </div>
+</section>
+
+<section id="know" class="band">
+  <div class="wrap">
+    <div class="head narrow">
+      <p class="eyebrow">Risks to know about</p>
+      <h2>Could you answer these&nbsp;today?</h2>
+      <p>They apply whether or not you've started an AI&nbsp;program.</p>
+    </div>
+    <div class="asks">
+      <div><p class="eyebrow">Customer data</p>
+        <p>Which AI services receive customer data today, and who approved each&nbsp;one?</p></div>
+      <div><p class="eyebrow">Personal accounts</p>
+        <p>Do people use a personal AI account for work, or could&nbsp;they?</p></div>
+      <div><p class="eyebrow">One laptop</p>
+        <p>What has somebody built with AI that would stop if they took&nbsp;leave?</p></div>
+    </div>
+    <p style="margin-top:1.6rem"><a class="src" href="/risks/">All six questions, and what reduces each risk</a></p>
   </div>
 </section>
 
@@ -2017,8 +2067,10 @@ ${WORK_SECTIONS}
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">Next</p>
-      <h2>Then give it ninety&nbsp;days.</h2>
-      <p id="teams">Once you've drawn the path, <a class="src" href="/adoption/#ninety-days">the ninety-day plan</a> on AI adoption shows what to decide each month. The <a class="src" href="/notes/">notes</a> work through
+      <h2>Then name who&nbsp;decides.</h2>
+      <p id="teams">Once you've drawn the path, go to <a class="src" href="/adoption/#step-2">step 2 of AI&nbsp;adoption</a>. If the path shows
+         work you're paying for twice, <a class="src" href="/integration/#ninety-days">the ninety-day plan</a> on Integration shows what
+         to decide each&nbsp;month. The <a class="src" href="/notes/">notes</a> work through
          ownership and duplication at length, and
          <a class="src" href="/what-we-are-building/#teams">three agent teams</a> test part of this on our own
          work. If a step here doesn't hold in your organization, that's worth an email:
@@ -3139,7 +3191,7 @@ const ADOPTION_BODY = [
     the same request before and&nbsp;after.</p>
         <p>Time saved isn't money yet. It reaches your plan when a delivery date comes forward, the same team handles
     more requests, or an old system's contract ends. Decide which one you expect before you&nbsp;start.`,
-   [['/adoption/#ninety-days', 'The first ninety days']]],
+   []],
 ];
 const adoptionHtml = workHtml.split('<main>')[0]
   .replace('<title>How the work gets done · Crinaro.AI</title>', '<title>AI adoption · Crinaro.AI</title>')
@@ -3162,8 +3214,7 @@ const adoptionHtml = workHtml.split('<main>')[0]
       <p class="eyebrow">Five steps</p>
       <h2>Run it like any change to how you&nbsp;work.</h2>
       <p>AI often starts in IT and engineering and stays there. The real value comes when service, operations,
-         finance and everyone else who handles a request can use it too. Do the first two steps before you scale anything. Below them is a plan that takes one
-         customer request through all five in ninety&nbsp;days.</p>
+         finance and everyone else who handles a request can use it too. Do the first two steps before you scale&nbsp;anything.</p>
     </div>
     <div class="narrow steps">
       ${ADOPTION_STEPS.map(([t], i) => { const [a, b, links] = ADOPTION_BODY[i]; return `<div class="step panel" id="step-${i + 1}">
@@ -3171,14 +3222,16 @@ const adoptionHtml = workHtml.split('<main>')[0]
         <div>
         <h3><span class="ext-vh">Step ${i + 1}: </span>${t}</h3>
         ${b ? `<div class="sides"><p>${a}</p><p>${b}</p></div>` : `<p>${a}</p>`}
-        <p class="links">${links.map(([h, l]) => `<a class="src" href="${h}">${l}</a>`).join(' <span class="sep">&middot;</span> ')}</p>
+        ${links.length ? linkRow(links) : ''}
         </div>
       </div>`; }).join('\n      ')}
     </div>
+    <p class="note" id="ninety-days">If step 1 turns up work you're paying for twice, <a class="src" href="/integration/#ninety-days">the
+       ninety-day plan</a> on Integration takes one customer request and works through&nbsp;it.</p>
   </div>
 </section>
 
-${NINETY_SECTION}
+
 
 <section id="start">
   <div class="wrap">
@@ -3219,7 +3272,7 @@ writePage(path.join(DIST, 'adoption', 'index.html'), adoptionHtml.replace('</sty
   .steps .step h3 { margin:.2rem 0 .6rem; }
   .steps .step p + p { margin-top:.7rem; }
   .steps .links a { white-space:nowrap; }
-  .months .links a { white-space:normal; }
+  
 </style>`));
 console.log('       dist/adoption/ — the five steps for the whole organization');
 
@@ -3325,8 +3378,8 @@ widePage({
       <p class="eyebrow">Next</p>
       <h2>Then take the five&nbsp;steps.</h2>
       <p>The five steps on <a class="src" href="/adoption/">AI adoption</a> start with drawing the work and naming who
-         decides, and they end with a record of each decision. Finding out who can reach customer data comes in
-         the first month of <a class="src" href="/adoption/#ninety-days">the first ninety&nbsp;days</a>. ${mailLine}</p>
+         decides, and they end with a record of each decision. Don't wait for any of them to find out who can reach customer data. Ask your
+         security lead this week. <a class="src" href="/integration/#ninety-days">The ninety-day plan</a> has it in the first month&nbsp;too. ${mailLine}</p>
     </div>
   </div>
 </section>
@@ -3364,27 +3417,32 @@ widePage({
        Agents can help at every stage now. When people agree on what's worth building and who answers for it,
        the time you save can reach the delivery&nbsp;date.`,
   main: `
-<section class="band">
+<section class="band" id="align">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">Before the agents</p>
       <h2>Align on value, then&nbsp;ownership.</h2>
-      <p>If product and engineering disagree on either one, agents deliver the disagreement&nbsp;faster.</p>
+      <p>If product and engineering disagree on either one, agents deliver the disagreement faster. These are also the
+         two agreements that settle which duplicate stays, in <a class="src" href="/integration/#step-4">step 4 of&nbsp;Integration</a>.</p>
     </div>
     <div class="asks">
       <div><p class="eyebrow">Value</p>
         <p>One result the business asked for, and the number that will show it. Product, engineering
            and whoever funds the work agree on both before it&nbsp;starts.</p>
-        ${linkRow([['/adoption/#ninety-days', 'The first ninety days']])}</div>
+        <p><b>Ask:</b> Where we have two of something, which one does that number depend&nbsp;on?</p>
+        </div>
       <div><p class="eyebrow">Ownership</p>
         <p>One team answerable for each part of the product, long after the current deadline, with
-           the authority and the budget to look after&nbsp;it.</p>
-        ${linkRow([['/how-the-work-gets-done/#questions', 'The five questions']])}</div>
+           the authority and the budget to look after it. If two teams both claim a part, whoever funds them both decides,
+           and writes down&nbsp;why.</p>
+        <p><b>Ask:</b> Who can say no to a second copy, and will they still answer for this one next&nbsp;year?</p>
+        </div>
       <div><p class="eyebrow">The written request</p>
         <p>When the result is wrong, fix what was asked for or how the agent is instructed. Both are written down,
            so the next person gets the correction too, and you can test against&nbsp;it.</p>
         ${linkRow([['/notes/prompting-to-specifying/', 'From prompting to specifying']])}</div>
     </div>
+    <p style="margin-top:1.6rem"><a class="src" href="/integration/#ninety-days">Use the first two in the ninety-day plan</a></p>
   </div>
 </section>
 
@@ -3408,7 +3466,7 @@ widePage({
       <p class="eyebrow">Next</p>
       <h2>Draw one&nbsp;path.</h2>
       <p><a class="src" href="/how-the-work-gets-done/">How the work gets done</a> shows how to follow one request and
-         where the agents go. <a class="src" href="${CATALOG_LAYERS}">The catalog</a> lists the products at
+         where the agents go, with five questions to ask about every agent&nbsp;team. <a class="src" href="${CATALOG_LAYERS}">The catalog</a> lists the products at
          each&nbsp;layer. ${mailLine}</p>
     </div>
   </div>
@@ -3431,18 +3489,18 @@ const INTEGRATE = [
    'Bring the infrastructure into line first, in the cloud and in your own data centers. Until it all runs the same way, you may have to do later steps more than&nbsp;once.',
    'where each system runs, and who answers for&nbsp;it.'],
   ['Give everyone one way to sign in',
-   'Grant access in one place and remove it in one place, for staff and for agents. Don\'t wait for this step to check who can reach what. Find that out in the first month of <a class="src" href="/adoption/#ninety-days">the ninety-day plan</a>, and close what shouldn\'t be open. This step makes it&nbsp;last.',
+   'Grant access in one place and remove it in one place, for staff and for agents. Don\'t wait for this step to check who can reach what. Ask your security lead now, and close what shouldn\'t be&nbsp;open. This step makes it&nbsp;last.',
    'who approves access, and how fast it ends when somebody&nbsp;leaves.'],
   ['Bring every computer under one setup',
    'Give every computer the same protection, the same support, and the same rules about which AI services people can&nbsp;use.',
    'one standard, and the date the old one&nbsp;ends.'],
   ['Combine the products, and retire the copies',
-   'Start by asking whether the business needs both. Ask it of operations too: if two departments each check the same claim, do you need both checks? Where two systems do the same job for the same customers, choose the one that&nbsp;stays. Move customers and data to it, keep the records you have to keep, and switch the other off. The saving arrives when its contracts and support end, so that\'s the date to&nbsp;report.',
+   'Start by asking whether the business needs both. Ask it of operations too: if two departments each check the same insurance claim, do you need both&nbsp;checks? Where two systems do the same job for the same customers, choose the one that&nbsp;stays. Move customers and data to it, keep the records you have to keep, and switch the other off. The saving arrives when its contracts and support end, so that\'s the date to&nbsp;report.',
    'which one stays, and who pays to move everybody to it. If you keep both, write down&nbsp;why.'],
 ];
 widePage({
   slug: 'integration', title: 'Integration',
-  desc: 'Acquisitions and years of projects leave the same thing behind: several systems doing one job. What AI changes, four steps in order, and what to ask before you buy.',
+  desc: 'Acquisitions and years of projects leave the same thing behind: several systems doing one job. How AI magnifies it, four steps in order, and a ninety-day plan for deciding which duplicates go.',
   h1: 'Bought or built, you\'re paying for it&nbsp;twice.',
   lede: `Acquisitions and years of projects leave you with the same thing: several systems doing one job, and
        technical debt that grows every year it waits. The way out is the same too, and it's a chance to run the
@@ -3462,26 +3520,32 @@ widePage({
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="magnify">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">What AI changes</p>
-      <h2>AI can help you combine them, or help you add&nbsp;more.</h2>
+      <h2>AI magnifies whatever is creating the&nbsp;duplicates.</h2>
+      <p>If nobody deals with the cause, you get more copies, sooner. If somebody does, the same tools help
+         you take them&nbsp;out.</p>
     </div>
-    <div class="asks">
-      <div><p class="eyebrow">What gets easier</p>
-        <p>Reading old software nobody remembers, comparing what two systems do, and drafting the tests
-           that show the move&nbsp;worked.</p>
-        ${linkRow([['/velocity/', 'What AI helps with today']])}</div>
-      <div><p class="eyebrow">What gets worse</p>
-        <p>It's cheaper now to ask the team that owns something, and it's cheaper to build your own. Only asking
-           still reaches somebody who can say no. And an agent uses whichever copy it's given, right or&nbsp;wrong.</p>
+    <div class="fork">
+      <div class="worse">
+        <p class="eyebrow"><span aria-hidden="true">&#9650;</span> It gets worse</p>
+        <h3>You leave the cause in&nbsp;place</h3>
+        <div class="copies" role="img" aria-label="Two copies today become six with AI"><span class="n"><i></i><i></i></span><b>with AI</b><span class="n"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <p>It's cheaper now to ask the team that owns something, and it's cheaper to build your own. Only asking reaches
+           somebody who can say no. And an agent uses whichever copy it's given, right or&nbsp;wrong.</p>
         ${linkRow([[`/notes/${NOTE.slug}/`, 'Why do we have five user APIs']])}</div>
-      <div><p class="eyebrow">What stays yours</p>
-        <p>Saying which one stays. Agents can lay the two side by side, but only somebody with the
-           authority and the budget can end&nbsp;one.</p>
-        ${linkRow([['/adoption/#step-2', 'Name who decides']])}</div>
+      <div class="better">
+        <p class="eyebrow"><span aria-hidden="true">&#10003;</span> It gets easier</p>
+        <h3>You name an owner&nbsp;first</h3>
+        <div class="copies" role="img" aria-label="Two copies today become one with AI"><span class="n"><i></i><i></i></span><b>with AI</b><span class="n"><i></i></span></div>
+        <p>Agents can read old software nobody remembers, compare what two systems do, and draft the tests that
+           show the move&nbsp;worked.</p>
+        ${linkRow([['/velocity/', 'What AI helps with today']])}</div>
     </div>
+    <p class="note">Saying which copy stays is still yours. Agents can lay the two side by side, but only somebody with the
+       authority and the budget can end&nbsp;one. The pictures are an&nbsp;illustration.</p>
   </div>
 </section>
 
@@ -3490,23 +3554,30 @@ widePage({
     <div class="head narrow">
       <p class="eyebrow">Four steps</p>
       <h2>Take it in this&nbsp;order.</h2>
-      <p>After an acquisition, start with the first step. If your duplicates came from years of projects, some of
-         the first three may be done already, and the work is in the fourth. Either way, draw how the work runs
-         today before you move any of&nbsp;it.</p>
+      <p>Steps 1 to 3 bring two companies onto one footing. Step 4 is where the duplicates go, and it's the same work
+         whether you bought them or built&nbsp;them.</p>
     </div>
-    <div class="narrow steps">
-      ${INTEGRATE.map(([t, body, decide], i) => `<div class="step panel">
-        <span class="num" aria-hidden="true">${i + 1}</span>
+    ${[[0, 3, 'If you bought a company', 'The integration project'], [3, 4, 'Whether you bought or built', 'Taking out the duplicates']].map(([a, b, who, what]) => `<div class="phase">
+      <p class="eyebrow">${who}</p>
+      <h3 class="ph">${what}</h3>
+      <div class="steps n${b - a}">
+      ${INTEGRATE.slice(a, b).map(([t, body, decide], k) => `<div class="step panel" id="step-${a + k + 1}">
+        <span class="num" aria-hidden="true">${a + k + 1}</span>
         <div>
-        <h3><span class="ext-vh">Step ${i + 1}: </span>${t}</h3>
+        <h3><span class="ext-vh">Step ${a + k + 1}: </span>${t}</h3>
         <p>${body}</p>
         <p style="margin-top:.7rem"><span class="lbl2">You decide:</span> ${decide}</p>
         </div>
       </div>`).join('\n      ')}
-    </div>
+      </div>
+    </div>`).join('\n    ')}
+    <p class="note">If you ran projects for years, check that steps 1 to 3 are done, then go to step 4. It turns on two things
+       people have to agree about, what the work is worth and who owns it.
+       <a class="src" href="/velocity/#align">How to align on both</a>.</p>
   </div>
 </section>
 
+${NINETY_SECTION}
 <section class="paper" id="before-you-buy">
   <div class="wrap">
     <div class="head narrow">
@@ -3610,8 +3681,8 @@ ${PLANNED_SECTION}
     <div class="head narrow">
       <p class="eyebrow">Next</p>
       <h2>Start with the five&nbsp;steps.</h2>
-      <p>You don't need any of this to begin. <a class="src" href="/adoption/">AI adoption</a> has the five steps
-         and the ninety-day plan, and <a class="src" href="/risks/">Risks</a> has six questions to ask this week.
+      <p>You don't need any of this to begin. <a class="src" href="/adoption/">AI adoption</a> has the five steps,
+         <a class="src" href="/integration/">Integration</a> has the ninety-day plan, and <a class="src" href="/risks/">Risks</a> has six questions to ask this week.
          ${mailLine}</p>
     </div>
   </div>
@@ -3645,6 +3716,33 @@ console.log('       dist/404.html');
 fs.writeFileSync(path.join(DIST, 'CNAME'), 'crinaro.ai\n');
 
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
+
+const MENU_JS = ['// The crinaro.ai menu, for other sites on crinaro.ai. Generated; do not edit or copy.',
+  '// Use: <script src="/menu.js" defer></script>',
+  '//      <crinaro-menu current="/catalog/">plain links, shown if this file does not load</crinaro-menu>',
+  '// Put it first in <body>: the panel opens below the top of the page.',
+  ''].join('\n') + `(() => {
+  if (customElements.get('crinaro-menu')) return;
+  const css = ${JSON.stringify((`:host { display:block !important; margin:0 !important; padding:0 !important; border:0 !important; }
+  .reset { all:initial; display:block; font:17px/1.65 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+    --head:Poppins,Futura,"Century Gothic","Avenir Next",Avenir,"Trebuchet MS",sans-serif; }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  ` + MENU_CSS.replace(/<\/?style>/g, '')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n'))};
+  const html = ${JSON.stringify(`<div class="reset">${menuFor(undefined)}</div>`)};
+  customElements.define('crinaro-menu', class extends HTMLElement {
+    connectedCallback() {
+      if (this.shadowRoot) return;
+      const root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<style>' + css + '</style>' + html;
+      const at = this.getAttribute('current');
+      if (at) for (const a of root.querySelectorAll('a')) {
+        if (new URL(a.href, 'https://crinaro.ai').pathname === at) a.setAttribute('aria-current', 'page');
+      }
+    }
+  });
+})();
+`;
+fs.writeFileSync(path.join(DIST, 'menu.js'), MENU_JS);
 
 fs.writeFileSync(path.join(DIST, 'robots.txt'),
   'User-agent: *\nAllow: /\n\nSitemap: https://crinaro.ai/sitemap.xml\n'
@@ -3681,13 +3779,14 @@ fs.writeFileSync(path.join(DIST, 'README.md'), [
   '| `index.html` | The claim, the question the page answers, and the routes into the rest |',
   '| `notes/` | The written pieces, each argued at length |',
   '| `what-you-already-have/` | Where to start, and what an empty layer costs |',
-  '| `adoption/` | Adopting AI: five steps, the first ninety days, and what it takes |',
+  '| `adoption/` | Adopting AI: five steps, and what they take from an executive |',
   '| `risks/` | Six risks, the platform agents need, and the AI readiness plugin |',
-  '| `velocity/` | What AI helps with today, and what is still the same |',
-  '| `integration/` | Acquisitions and years of projects: combining duplicate systems |',
+  '| `velocity/` | Aligning on value and ownership, and what AI helps with today |',
+  '| `integration/` | Acquisitions and years of projects: four steps, and ninety days on the duplicates |',
   '| `what-we-are-building/` | Tools to use today, the agent teams that test part of this, and the plugins being built |',
   '| `how-the-work-gets-done/` | How to draw one path, where agents fit, and the five questions for every agent team |',
   '| `email/` | The email signature images |',
+  '| `menu.js` | The site menu as a component, for the catalog |',
   '| `src/` | The generators and the logo SVGs |',
   '',
   `${SPELLED[pageCount] || pageCount} pages in all. Everything at the repo root is generated output.`,

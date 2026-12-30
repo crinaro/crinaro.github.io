@@ -183,7 +183,33 @@
   .shock .src-note { font-size:.85rem; margin-top:1.6rem; max-width:none; }
   @media (min-width:52rem) { .shock .three-up { grid-template-columns:repeat(3,1fr); } }
   .angles { display:grid; grid-template-columns:1fr; gap:1.2rem; }
-  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col:nth-child(-n+2) { grid-column:span 3; } }
+  @media (min-width:52rem) { .angles { grid-template-columns:repeat(6,1fr); } .angles .col { grid-column:span 2; } .angles .col.aside { grid-column:1 / -1; } }
+  .angles .col.aside { border-left-color:#5B84A9; }
+  .fork { display:grid; grid-template-columns:1fr; gap:1.4rem; }
+  @media (min-width:52rem) { .fork { grid-template-columns:1fr 1fr; gap:1.6rem; } }
+  .band .fork > div { display:flex; flex-direction:column; gap:.8rem; padding:1.6rem 1.6rem 1.5rem; border-top:6px solid; color:var(--ink,#0B2545); }
+  .band .fork h3 { font-family:var(--head); font-weight:500; font-size:1.3rem; color:#0B2545; }
+  .band .fork p { color:#2B415E; margin:0; }
+  .band .fork .eyebrow { font-weight:700; }
+  .band .fork .links { margin-top:auto; }
+  .band .fork .src { color:#1B5C46; white-space:normal; }
+  .fork .worse { background:#FDF1EA; border-color:#B4431C; }
+  .band .fork .worse .eyebrow { color:#A23A16; }
+  .fork .better { background:#EAF4EF; border-color:#4FA98A; }
+  .band .fork .better .eyebrow { color:#1B5C46; }
+  .copies { display:flex; align-items:center; gap:1rem; min-height:5.2rem; }
+  .copies .n { display:grid; grid-template-columns:repeat(3,auto); gap:.45rem; }
+  .copies .n:first-child { grid-template-columns:auto; }
+  .copies i { display:block; width:2.4rem; height:1.5rem; border:2px solid #5B6E80; background:#FFFFFF; }
+  .worse .copies .n:last-child i { border-color:#B4431C; background:#F3C9B6; }
+  .better .copies .n:last-child i { border-color:#1B5C46; background:#A9D6C4; width:3.6rem; height:2.2rem; }
+  .copies b { font-family:var(--head); font-weight:500; font-size:.9rem; color:#0B2545; }
+  .copies b::after { content:" \2192"; }
+  .phase { margin-top:2rem; }
+  .phase + .phase { margin-top:2.6rem; }
+  .phase .ph { font-family:var(--head); font-weight:500; font-size:1.35rem; margin:.2rem 0 1rem; }
+  .phase .steps { display:grid; grid-template-columns:1fr; gap:1rem; }
+  .phase .steps .step.panel { margin-top:0; }
   .angles .col { display:flex; flex-direction:column; gap:.6rem; background:#FFFFFF; border-left:4px solid var(--green); padding:1.5rem 1.6rem; }
   .angles .eyebrow { color:var(--green); font-weight:700; margin:0; }
   .angles h3 { font-family:var(--head); font-weight:500; font-size:1.25rem; line-height:1.35; text-wrap:balance; }
@@ -196,8 +222,9 @@
   .steps .step .sides p + p + p { grid-column:1 / -1; margin-top:.4rem; }
   @media (min-width:60rem) {
     .steps .sides { grid-template-columns:1fr 1fr; gap:2.2rem; }
-    #steps .steps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-    #steps .steps .step.panel { margin-top:0; }
+    .phase .steps.n3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .phase .steps.n3 .step.panel { grid-template-columns:minmax(0,1fr); align-content:start; }
+    .phase .steps.n3 .num { margin-bottom:.6rem; }
   }
   .pair { padding:1.1rem 0; }
   section:not(.band):not(.paper) .asks > div { background:var(--ground); border-top-color:var(--green); }
@@ -256,6 +283,7 @@
   #planned .cols + .after { margin-top:2.1rem; }
   .cols.months .col .links { margin:.35rem 0 0; }
   .cols.months .rule { align-self:start; }
+  .months .links a { white-space:normal; }
   .figure { margin:2.2rem 0 .9rem; font-family:var(--head); font-weight:500; }
   .note.figcap { margin-top:.8rem; }
   .flow.stream { margin:0; }
@@ -384,7 +412,7 @@
   .steps .step h3 { margin:.2rem 0 .6rem; }
   .steps .step p + p { margin-top:.7rem; }
   .steps .links a { white-space:nowrap; }
-  .months .links a { white-space:normal; }
+  
 </style>
 <link rel="canonical" href="https://crinaro.ai/adoption/">
 <style>.ext-m { font-size:.78em; margin-left:.1em; vertical-align:.08em; text-decoration:none; }
@@ -393,7 +421,7 @@
   .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
   .menu .home { margin-right:auto; display:block; }
   .menu .home svg { display:block; width:13rem; height:auto; }
-  .menu .bar a, .menu button { font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
+  .menu .bar a, .menu button { white-space:nowrap; font-family:var(--head); font-size:.95rem; line-height:1.4; color:#FFFFFF; text-decoration:none; }
   .menu .bar .to { padding:.35rem 0; border-bottom:2px solid transparent; }
   .menu .to:hover, .menu .to[aria-current] { border-bottom-color:#4FA98A; }
   .menu button { background:#143456; border:1px solid #4FA98A; border-radius:0; padding:.5rem 1rem; cursor:pointer; display:flex; align-items:center; gap:.6rem; }
@@ -408,20 +436,20 @@
   }
   .menu .panel ul { list-style:none; margin:0 auto; padding:0 1.5rem; max-width:62rem; box-sizing:border-box; display:grid; grid-template-columns:repeat(6,1fr); gap:1rem; }
   .menu .panel li { grid-column:span 2; }
-  .menu .panel li:nth-child(-n+2) { grid-column:span 3; }
+  .menu .panel li:nth-child(n+4) { grid-column:span 3; }
   .menu .panel li { margin:0; }
   .menu .panel a { box-sizing:border-box; height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:.6rem; padding:1rem 1.1rem; background:#F2F6F8; border-left:4px solid #1F6047; color:#0B2545; text-decoration:none; }
   .menu .panel a:hover, .menu .panel a[aria-current] { background:#DDEBE5; }
   .menu .panel b { font-family:var(--head); font-weight:500; font-size:1.02rem; line-height:1.4; text-wrap:balance; }
   .menu .panel span { font-size:.88rem; color:#1F6047; }
   .menu .panel .extra { display:none; }
-  @media (max-width:52rem) {
+  @media (max-width:58rem) {
     .menu .bar .to, .menu .long { display:none; }
     .menu .short { display:inline; }
     .menu .bar { gap:1rem; }
     .menu .panel { padding:1rem 0 1.4rem; }
     .menu .panel ul { grid-template-columns:1fr; gap:.5rem; }
-    .menu .panel li, .menu .panel li:nth-child(-n+2) { grid-column:auto; }
+    .menu .panel li, .menu .panel li:nth-child(n+4) { grid-column:auto; }
     .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
     .menu .panel .extra { display:block; }
   }</style>
@@ -440,6 +468,7 @@
 </svg></a>
   <button type="button" popovertarget="problems"><span class="long">Start from your problem</span><span class="short">Menu</span></button>
   <a class="to" href="/adoption/" aria-current="page">AI adoption</a>
+  <a class="to" href="/risks/">Risks</a>
   <a class="to" href="https://crinaro.ai/catalog/">Catalog</a>
   <a class="to" href="/notes/">Notes</a></div>
 <div class="panel" id="problems" popover><ul><li><a href="/adoption/" aria-current="page"><b>We've spent on AI and can't see the&nbsp;return.</b><span>AI adoption</span></a></li><li><a href="/integration/"><b>We're paying for the same thing&nbsp;twice.</b><span>Integration</span></a></li><li><a href="/velocity/"><b>We're building faster but not delivering&nbsp;sooner.</b><span>Velocity</span></a></li><li><a href="/risks/"><b>I can't tell you where our customer data&nbsp;goes.</b><span>Risks</span></a></li><li><a href="https://crinaro.ai/catalog/"><b>I need to know what to&nbsp;buy.</b><span>Catalog</span></a></li>
@@ -464,8 +493,7 @@
       <p class="eyebrow">Five steps</p>
       <h2>Run it like any change to how you&nbsp;work.</h2>
       <p>AI often starts in IT and engineering and stays there. The real value comes when service, operations,
-         finance and everyone else who handles a request can use it too. Do the first two steps before you scale anything. Below them is a plan that takes one
-         customer request through all five in ninety&nbsp;days.</p>
+         finance and everyone else who handles a request can use it too. Do the first two steps before you scale&nbsp;anything.</p>
     </div>
     <div class="narrow steps">
       <div class="step panel" id="step-1">
@@ -529,64 +557,15 @@
     the same request before and&nbsp;after.</p>
         <p>Time saved isn't money yet. It reaches your plan when a delivery date comes forward, the same team handles
     more requests, or an old system's contract ends. Decide which one you expect before you&nbsp;start.</p></div>
-        <p class="links"><a class="src" href="/adoption/#ninety-days">The first ninety days</a></p>
+        
         </div>
       </div>
     </div>
+    <p class="note" id="ninety-days">If step 1 turns up work you're paying for twice, <a class="src" href="/integration/#ninety-days">the
+       ninety-day plan</a> on Integration takes one customer request and works through&nbsp;it.</p>
   </div>
 </section>
 
-
-<section class="band" id="ninety-days">
-  <div class="wrap">
-    <div class="head narrow">
-      <p class="eyebrow">The first ninety days</p>
-      <h2>One path, your&nbsp;own&nbsp;people,<br>three decisions.</h2>
-      <p>One path is a single customer request, followed from start to finish. It's small enough to start with
-         the people you have, and it shows you whether to fund the next one. Each month ends with something you
-         can show whoever approves the&nbsp;money.</p>
-    </div>
-    <div class="cols months panels">
-      <div class="col"><div class="rule"></div>
-        <p class="eyebrow">Days 1 to 30</p>
-        <h3>Who owns the path?</h3>
-        <p>Draw it, and name one owner for the outcome. Put a name against every step, every system
-           and every agent already running. Work with your security lead to mark where people can reach
-           customer data in production systems from a laptop. Time the request, note what it costs, and count
-           the handoffs, the re-entries and the times somebody checks two records against each other.</p>
-        <p><b>You have:</b> one page with the path, its owner, and a name or a blank at every step.</p>
-        <div>
-        <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/why-an-environment/">Why AI work needs an environment</a></p></div></div>
-      <div class="col"><div class="rule"></div>
-        <p class="eyebrow">Days 31 to 60</p>
-        <h3>Which copies do we&nbsp;need?</h3>
-        <p>Where two systems hold the same thing, ask whether the business needs both. If it doesn't, name
-           the one that counts and who retires the other. Settle with compliance which steps are
-           controls, and take out a handoff that only carries information. Then decide who builds
-           and checks the agents, where they run and what that costs, and ask for the&nbsp;money.</p>
-        <p><b>You have:</b> a decision on each duplicate you found, and a costed request for a place for agents to&nbsp;run.</p>
-        <div>
-        <p class="links"><a class="src" href="/notes/who-owns-the-answer/">Who owns the answer</a></p>
-        <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/engineering-platform/">Platform requirements</a></p>
-        <p class="links"><a class="src" href="/what-you-already-have/">What you already have</a></p></div></div>
-      <div class="col"><div class="rule"></div>
-        <p class="eyebrow">Days 61 to 90</p>
-        <h3>Do we fund the next one?</h3>
-        <p>Put agents, new or already running, on the lookups and handoffs that are left. People
-           keep the decisions. Time and count the same things again, and put the cost of building,
-           running and checking the agents beside them. Record each decision and why it was made. If nothing moved, stop and find out&nbsp;why.</p>
-        <p><b>You have:</b> a before and an after in your own numbers.</p>
-        <div>
-        <p class="links"><a class="src" href="https://crinaro.ai/catalog/views/by-layer/">The catalog</a></p>
-        <p class="links"><a class="src" href="/notes/count-the-changes/">The count, year over year</a></p></div></div>
-    </div>
-    <p class="note">This ninety-day plan is a proposal, and we haven't measured it in any
-       organization. Where a regulator, a security review or a budget cycle has to clear the agents,
-       open that on day one. The last thirty days wait for it, and so does any agent you'd use before then. Retiring a duplicate is separate work with its own
-       budget, so look for the number of systems that need the same change to fall year over year.
-       The owner stays after day ninety.</p>
-  </div>
-</section>
 
 
 

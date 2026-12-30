@@ -10,13 +10,14 @@ GitHub Pages serves this repo root as it stands, and the pages fetch nothing fro
 | `index.html` | The claim, the question the page answers, and the routes into the rest |
 | `notes/` | The written pieces, each argued at length |
 | `what-you-already-have/` | Where to start, and what an empty layer costs |
-| `adoption/` | Adopting AI: five steps, the first ninety days, and what it takes |
+| `adoption/` | Adopting AI: five steps, and what they take from an executive |
 | `risks/` | Six risks, the platform agents need, and the AI readiness plugin |
-| `velocity/` | What AI helps with today, and what is still the same |
-| `integration/` | Acquisitions and years of projects: combining duplicate systems |
+| `velocity/` | Aligning on value and ownership, and what AI helps with today |
+| `integration/` | Acquisitions and years of projects: four steps, and ninety days on the duplicates |
 | `what-we-are-building/` | Tools to use today, the agent teams that test part of this, and the plugins being built |
 | `how-the-work-gets-done/` | How to draw one path, where agents fit, and the five questions for every agent team |
 | `email/` | The email signature images |
+| `menu.js` | The site menu as a component, for the catalog |
 | `src/` | The generators and the logo SVGs |
 
 Nineteen pages in all. Everything at the repo root is generated output.
