@@ -58,7 +58,7 @@ const MENU = [
   ['https://crinaro.ai/catalog/', 'Catalog'],
   ['/notes/', 'Notes'],
 ];
-const MENU_CSS = `<style>.menu { background:#0B2545; border-bottom:1px solid #29466B; position:relative; }
+const MENU_CSS = `.menu { background:#0B2545; border-bottom:1px solid #29466B; position:relative; }
   .menu .bar { box-sizing:border-box; height:4.25rem; margin:0 auto; padding:0 1.5rem; max-width:62rem; display:flex; align-items:center; gap:2rem; }
   .menu .home { margin-right:auto; display:block; }
   .menu .home svg { display:block; width:13rem; height:auto; }
@@ -93,24 +93,75 @@ const MENU_CSS = `<style>.menu { background:#0B2545; border-bottom:1px solid #29
     .menu .panel li, .menu .panel li:nth-child(n+4) { grid-column:auto; }
     .menu .panel a { padding:.7rem .9rem; gap:.15rem; }
     .menu .panel .extra { display:block; }
-  }</style>`;
+  }`;
+const menuHtml = () => `<nav class="menu" aria-label="Main"><div class="bar"><a class="home" href="/" aria-label="Crinaro.AI home">${
+  svg('crinaro-ai-horizontal-reversed.svg').replace(/viewBox="[^"]*"/, 'viewBox="30 10 610 64"')}</a>
+  <button type="button" popovertarget="problems"><span class="long">Start from your problem</span><span class="short">Menu</span></button>
+  ${MENU.map(([h, t]) => `<a class="to" href="${h}">${t}</a>`).join('\n  ')}</div>
+<div class="panel" id="problems" popover><ul>${PROBLEMS.map(([q, , h, t]) =>
+    `<li><a href="${h}"><b>${q}</b><span>${t}</span></a></li>`).join('')}
+  <li class="extra"><a href="/notes/"><b>I want to read the thinking behind&nbsp;it.</b><span>Notes</span></a></li></ul></div></nav>`;
+
+const menuJs = () => ['// The crinaro.ai menu, for every page on crinaro.ai. Generated; do not edit or copy.',
+  '// Use: <script src="/menu.js" defer></script>',
+  '//      <crinaro-menu current="/catalog/">plain links, shown if this file does not load</crinaro-menu>',
+  '// Put it first in <body>: the panel opens below the top of the page.',
+  ''].join('\n') + `(() => {
+  if (customElements.get('crinaro-menu')) return;
+  const css = ${JSON.stringify((`:host { display:block !important; margin:0 !important; padding:0 !important; border:0 !important; }
+  .reset { all:initial; display:block; font:17px/1.65 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+    --head:Poppins,Futura,"Century Gothic","Avenir Next",Avenir,"Trebuchet MS",sans-serif; }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  ` + MENU_CSS).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n'))};
+  const html = ${JSON.stringify(`<div class="reset">${menuHtml()}</div>`)};
+  customElements.define('crinaro-menu', class extends HTMLElement {
+    connectedCallback() {
+      if (this.shadowRoot) return;
+      const root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<style>' + css + '</style>' + html;
+      const at = this.getAttribute('current');
+      if (!at) return;
+      const home = root.querySelector('a.home');
+      if (at === '/') {
+        home.replaceWith(Object.assign(document.createElement('span'), { className: 'home' }));
+        return;
+      }
+      for (const a of root.querySelectorAll('a')) {
+        if (new URL(a.href, 'https://crinaro.ai').pathname === at) a.setAttribute('aria-current', 'page');
+      }
+      const here = q => root.querySelector(q + ' [aria-current]');
+      if (here('.panel') && !here('.bar')) root.querySelector('button').className = 'here';
+    }
+  });
+})();
+`;
+let menuV;   // made on the first page, because PROBLEMS is declared further down
+const menuVersion = () => {
+  if (!menuV) {
+    const js = menuJs();
+    menuV = require('crypto').createHash('sha256').update(js).digest('hex').slice(0, 10);
+    fs.writeFileSync(path.join(DIST, 'menu.js'), js);
+  }
+  return menuV;
+};
+const menuTag = p => {
+  const up = path.basename(p) === '404.html' ? '/' : '../'.repeat(path.relative(DIST, p).split(path.sep).length - 1);
+  return `<script src="${up}menu.js?v=${menuVersion()}"></script>`;
+};
 const menuFor = url => {
   const at = url && url.replace('https://crinaro.ai', '');
-  const cur = h => at === h ? ' aria-current="page"' : '';
-  const inPanel = PROBLEMS.some(([, , h]) => h === at) && !MENU.some(([h]) => h === at);
-  const mark = at === '/' ? '<span class="home"></span>'
-    : `<a class="home" href="/" aria-label="Crinaro.AI home">${svg('crinaro-ai-horizontal-reversed.svg').replace(/viewBox="[^"]*"/, 'viewBox="30 10 610 64"')}</a>`;
-  return `<nav class="menu" aria-label="Main"><div class="bar">${mark}
-  <button type="button" popovertarget="problems"${inPanel ? ' class="here"' : ''}><span class="long">Start from your problem</span><span class="short">Menu</span></button>
-  ${MENU.map(([h, t]) => `<a class="to" href="${h}"${cur(h)}>${t}</a>`).join('\n  ')}</div>
-<div class="panel" id="problems" popover><ul>${PROBLEMS.map(([q, , h, t]) =>
-    `<li><a href="${h}"${cur(h)}><b>${q}</b><span>${t}</span></a></li>`).join('')}
-  <li class="extra"><a href="/notes/"${cur('/notes/')}><b>I want to read the thinking behind&nbsp;it.</b><span>Notes</span></a></li></ul></div></nav>`;
+  const places = [['/', 'Crinaro.AI'], ...MENU, ...PROBLEMS.map(([, , h, t]) => [h, t])
+    .filter(([h]) => !MENU.some(([m]) => m === h))];
+  return `<crinaro-menu${at ? ` current="${at}"` : ''}><nav aria-label="Main">${
+    places.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' ')}</nav></crinaro-menu>`;
 };
+const MENU_HOST_CSS = `<style>crinaro-menu { display:block; min-height:calc(4.25rem + 1px); background:#0B2545; }
+  crinaro-menu nav { display:flex; flex-wrap:wrap; gap:.6rem 1.8rem; align-items:center; max-width:62rem; min-height:4.25rem; margin:0 auto; padding:.8rem 1.5rem; box-sizing:border-box; }
+  crinaro-menu a { font-family:var(--head); font-size:.95rem; color:#FFFFFF; }</style>`;
 const writePage = (p, html) => {
   const at = html.match(/<meta property="og:url" content="([^"]+)">/);
   const canonical = at && !html.includes('rel="canonical"') ? `<link rel="canonical" href="${at[1]}">\n` : '';
-  const out = externalLinks(html).replace('</head>', `${canonical}${EXT_CSS}\n${MENU_CSS}\n</head>`)
+  const out = externalLinks(html).replace('</head>', `${canonical}${EXT_CSS}\n${MENU_HOST_CSS}\n${menuTag(p)}\n</head>`)
     .replace('<body>', () => `<body>\n${menuFor(at && at[1])}`)
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<style>([\s\S]*?)<\/style>/g,
@@ -3717,33 +3768,6 @@ fs.writeFileSync(path.join(DIST, 'CNAME'), 'crinaro.ai\n');
 
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
-const MENU_JS = ['// The crinaro.ai menu, for other sites on crinaro.ai. Generated; do not edit or copy.',
-  '// Use: <script src="/menu.js" defer></script>',
-  '//      <crinaro-menu current="/catalog/">plain links, shown if this file does not load</crinaro-menu>',
-  '// Put it first in <body>: the panel opens below the top of the page.',
-  ''].join('\n') + `(() => {
-  if (customElements.get('crinaro-menu')) return;
-  const css = ${JSON.stringify((`:host { display:block !important; margin:0 !important; padding:0 !important; border:0 !important; }
-  .reset { all:initial; display:block; font:17px/1.65 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif; -webkit-font-smoothing:antialiased;
-    --head:Poppins,Futura,"Century Gothic","Avenir Next",Avenir,"Trebuchet MS",sans-serif; }
-  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-  ` + MENU_CSS.replace(/<\/?style>/g, '')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n'))};
-  const html = ${JSON.stringify(`<div class="reset">${menuFor(undefined)}</div>`)};
-  customElements.define('crinaro-menu', class extends HTMLElement {
-    connectedCallback() {
-      if (this.shadowRoot) return;
-      const root = this.attachShadow({ mode: 'open' });
-      root.innerHTML = '<style>' + css + '</style>' + html;
-      const at = this.getAttribute('current');
-      if (at) for (const a of root.querySelectorAll('a')) {
-        if (new URL(a.href, 'https://crinaro.ai').pathname === at) a.setAttribute('aria-current', 'page');
-      }
-    }
-  });
-})();
-`;
-fs.writeFileSync(path.join(DIST, 'menu.js'), MENU_JS);
-
 fs.writeFileSync(path.join(DIST, 'robots.txt'),
   'User-agent: *\nAllow: /\n\nSitemap: https://crinaro.ai/sitemap.xml\n'
   + 'Sitemap: https://crinaro.ai/catalog/sitemap.xml\n');
@@ -3786,7 +3810,7 @@ fs.writeFileSync(path.join(DIST, 'README.md'), [
   '| `what-we-are-building/` | Tools to use today, the agent teams that test part of this, and the plugins being built |',
   '| `how-the-work-gets-done/` | How to draw one path, where agents fit, and the five questions for every agent team |',
   '| `email/` | The email signature images |',
-  '| `menu.js` | The site menu as a component, for the catalog |',
+  '| `menu.js` | The menu, as a component every page loads |',
   '| `src/` | The generators and the logo SVGs |',
   '',
   `${SPELLED[pageCount] || pageCount} pages in all. Everything at the repo root is generated output.`,

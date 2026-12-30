@@ -17,7 +17,7 @@ GitHub Pages serves this repo root as it stands, and the pages fetch nothing fro
 | `what-we-are-building/` | Tools to use today, the agent teams that test part of this, and the plugins being built |
 | `how-the-work-gets-done/` | How to draw one path, where agents fit, and the five questions for every agent team |
 | `email/` | The email signature images |
-| `menu.js` | The site menu as a component, for the catalog |
+| `menu.js` | The menu, as a component every page loads |
 | `src/` | The generators and the logo SVGs |
 
 Nineteen pages in all. Everything at the repo root is generated output.

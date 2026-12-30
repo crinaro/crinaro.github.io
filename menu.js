@@ -1,4 +1,4 @@
-// The crinaro.ai menu, for other sites on crinaro.ai. Generated; do not edit or copy.
+// The crinaro.ai menu, for every page on crinaro.ai. Generated; do not edit or copy.
 // Use: <script src="/menu.js" defer></script>
 //      <crinaro-menu current="/catalog/">plain links, shown if this file does not load</crinaro-menu>
 // Put it first in <body>: the panel opens below the top of the page.
@@ -12,9 +12,17 @@
       const root = this.attachShadow({ mode: 'open' });
       root.innerHTML = '<style>' + css + '</style>' + html;
       const at = this.getAttribute('current');
-      if (at) for (const a of root.querySelectorAll('a')) {
+      if (!at) return;
+      const home = root.querySelector('a.home');
+      if (at === '/') {
+        home.replaceWith(Object.assign(document.createElement('span'), { className: 'home' }));
+        return;
+      }
+      for (const a of root.querySelectorAll('a')) {
         if (new URL(a.href, 'https://crinaro.ai').pathname === at) a.setAttribute('aria-current', 'page');
       }
+      const here = q => root.querySelector(q + ' [aria-current]');
+      if (here('.panel') && !here('.bar')) root.querySelector('button').className = 'here';
     }
   });
 })();
