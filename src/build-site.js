@@ -225,8 +225,8 @@ const assets = [
   ['The plugin marketplace', 'Public · installable',
   'This is one of the places we test the AI-SDLC reference, and the one in public. We add plugins as we ' +
    'work through problems. So far there\'s an agent team that helps whoever installs it find their next ' +
-   'opportunity, full-time or contract, and build their network. There\'s AI readiness, which follows one ' +
-   'customer request and reports who owns each step and where the gaps are. The others build and ' +
+   'opportunity, full-time or contract, and build their network. There\'s AI readiness, which shows ' +
+   'what the AI tools on a Mac can reach. The others build and ' +
    'publish a personal site, connect several mailboxes, and save architecture students time on production work.',
    'https://github.com/crinaro/marketplace', 'Read the marketplace'],
 ];
@@ -1797,7 +1797,7 @@ const NINETY_SECTION = `
 </section>
 `;
 const TEAMS_SECTION = `
-<section id="teams">
+<section id="teams" class="paper">
   <div class="wrap">
     <div class="head narrow">
       <p class="eyebrow">How we test it</p>
@@ -1813,7 +1813,7 @@ const TEAMS_SECTION = `
     </div>
     <p class="note">The marketplace is kept by six agent definitions in a private repository, so you
        can't read them: ${factoryRoles}. None of them writes features. They check and
-       maintain what's already there. What they maintain is public: today, four plugins carrying twenty-nine installable agents, a fifth with none,
+       maintain what's already there. What they maintain is public: today, three plugins carrying eighteen installable agents, two more with none,
        their documentation, and a version history you can walk back. That's one product run
        this way, and it doesn't tell you how a whole organization would&nbsp;do.</p>
     <p class="note">The reference isn't on a schedule, and we don't say it's current. The parts
@@ -3388,10 +3388,10 @@ widePage({
         <p><span class="lbl2">What reduces it:</span> ${closes}</p>
         ${linkRow(links)}</div>`).join('\n      ')}
     </div>
-    <p class="note" id="ai-readiness">Start with the computers people already use. We're rebuilding AI readiness, a free plugin, so
-       that it does one thing. It would show one person what the AI tools on their computer can reach, and the
-       risk of&nbsp;it. This version isn't released&nbsp;yet.
-       <a class="src" href="/what-we-are-building/#ai-readiness">What it would show, and what it wouldn't do</a></p>
+    <p class="note" id="ai-readiness">Start with the computers people already use. AI readiness, our free plugin, shows one person
+       what the AI tools on their Mac can reach, with a change they can make for each thing it finds. It works
+       only on a Mac for&nbsp;now.
+       <a class="src" href="/what-we-are-building/#ai-readiness">What it shows, and what it doesn't do</a></p>
   </div>
 </section>
 
@@ -3665,10 +3665,10 @@ ${NINETY_SECTION}
 
 widePage({
   slug: 'what-we-are-building', title: 'What we are building',
-  desc: 'Tools you can use today, three agent teams that try this approach on our own work, a plugin being rebuilt, and two more that are designed and not built.',
+  desc: 'Tools you can use today, including a free check of what AI can reach on a Mac, three agent teams that try this approach on our own work, and two plugins that are designed and not built.',
   h1: "What we're building, and how we test&nbsp;it.",
   lede: `The parts you can use today come first. Then the three agent teams that try this approach on our own
-       work, the plugin we're rebuilding, and two more we've designed and haven't&nbsp;built.`,
+       work, and two plugins we've designed and haven't&nbsp;built.`,
   main: `<section id="building" class="paper">
   <div class="wrap">
     <div class="head narrow">
@@ -3701,31 +3701,33 @@ widePage({
     </div>
   </div>
 </section>
-${TEAMS_SECTION}
-<section id="ai-readiness" class="paper">
+<section id="ai-readiness">
   <div class="wrap">
     <div class="head narrow">
-      <p class="eyebrow">Being built</p>
-      <h2>See what AI can reach from one&nbsp;computer.</h2>
-      <p>We're rebuilding AI readiness, a free plugin in our public marketplace, so that it does one thing.
-         This version isn't released&nbsp;yet.</p>
+      <p class="eyebrow">Free, in our marketplace</p>
+      <h2>See what AI can reach from one&nbsp;Mac.</h2>
+      <p>AI readiness is a plugin for Claude Code. It asks before it looks, takes a few seconds, and writes a
+         private report on that&nbsp;Mac. <a class="src" href="https://github.com/crinaro/marketplace/tree/main/plugins/ai-readiness">Read how it works</a></p>
     </div>
     <div class="cols panels">
-      <div class="col"><p class="eyebrow">It would show</p>
-        <p>The services AI is connected to, the folders it can read, which known sign-in files it finds, and
-           other AI tools. Each thing it shows would come with one change you could make to reduce the risk. It would
-           also say what it didn't check, such as the Mac's&nbsp;Keychain.</p></div>
-      <div class="col"><p class="eyebrow">It would leave to you</p>
-        <p>Every change. It wouldn't alter a setting, give you a score or recommend a&nbsp;product.</p></div>
-      <div class="col"><p class="eyebrow">It would not do</p>
-        <p>Open a document or a sign-in file, show any key it meets in a settings file, or send anything to&nbsp;us. The AI provider still processes
-           the conversation, under the terms of the account in&nbsp;use.</p></div>
+      <div class="col"><p class="eyebrow">It shows</p>
+        <p>What AI can do without asking you, what can send information out, and which sign-in files an AI tool
+           could read. Each one comes with a change you can&nbsp;make.</p></div>
+      <div class="col"><p class="eyebrow">It can do, if you say yes</p>
+        <p>Turn off a plugin, block a server AI connects to, or keep Claude's file tools out of a kind of sign-in file. You
+           see the exact change first. It can also search for saved passwords and keys, and the AI sees only how
+           many it&nbsp;found.</p></div>
+      <div class="col"><p class="eyebrow">It doesn't do</p>
+        <p>Give you a score, say you're safe, or send anything to us. The AI provider still
+           processes the conversation, which includes how many of each thing it found, the names of your
+           Claude connectors, and the names of anything you ask it to&nbsp;change.</p></div>
     </div>
-    <p class="note" style="margin-top:1.8rem">It would run in the Claude desktop app, on a Mac first. The version
-       in the marketplace today does something else. It's a longer assessment that follows one
-       customer request, and the new version will replace&nbsp;it.</p>
+    <p class="note" style="margin-top:1.8rem">It works only on a Mac for now, and covers Claude, Codex and Grok Build. It can't
+       see everything, including the Mac's own password store, and the secret search misses some. On a work computer, your
+       organization's rules decide whether you may run&nbsp;it.</p>
   </div>
 </section>
+${TEAMS_SECTION}
 ${PLANNED_SECTION}
 <section class="paper">
   <div class="wrap">
